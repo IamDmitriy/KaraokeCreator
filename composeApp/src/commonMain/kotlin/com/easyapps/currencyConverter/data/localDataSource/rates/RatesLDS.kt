@@ -1,0 +1,23 @@
+package com.easyapps.currencyConverter.data.localDataSource.rates
+
+import kotlinx.coroutines.flow.Flow
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
+import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+
+interface RatesLDS {
+    val baseCurrencyCodeFlow: Flow<String?>
+    val baseCurrencyValueFlow: Flow<Double>
+    val localCurrenciesFlow: Flow<List<CurrencyLocal>>
+    val cachedRateInfoRemoteFlow: Flow<RateInfoRemote?>
+
+    fun setNewPinedOrder(code: String, newOrder: Int)
+    fun setNewPinedOrder(
+        code: String,
+        insteadOfCode: String?
+    )
+
+    fun saveBaseCurrencyCode(code: String)
+    fun saveRateInfoRemote(rateInfoRemote: RateInfoRemote)
+    fun newBaseCurrencyValue(newValue: Double)
+    fun switchPinCurrency(code: String)
+}

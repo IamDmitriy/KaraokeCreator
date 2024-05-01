@@ -1,0 +1,12 @@
+package com.easyapps.currencyConverter.core.common.textWrapper
+
+import com.easyapps.currencyConverter.core.common.language.getLanguageValue
+import com.easyapps.currencyConverter.di.KoinHelper
+
+data class LangMapTextWrapper(private val langMap: Map<String?, String?>?) : TextWrapper {
+
+    override fun unwrap(): String {
+        val curLang = KoinHelper.languageRepository().getCurLanguage()
+        return langMap.getLanguageValue(language = curLang) ?: ""
+    }
+}

@@ -1,4 +1,4 @@
-package com.easyapps.currency_converter
+package com.easyapps.currencyConverter
 
 import App
 import android.os.Bundle
@@ -6,10 +6,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.easyapps.currencyConverter.core.di.initKoin
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        initKoin()
 
         setContent {
             App()
