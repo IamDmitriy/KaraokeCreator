@@ -68,6 +68,7 @@ ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-c
 # Common
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 # Android
 androidApplication = { id = "com.android.application", version.ref = "agp" }
