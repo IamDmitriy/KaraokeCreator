@@ -1,5 +1,4 @@
 package com.easyapps.currencyConverter.ui.rates
-// TODO изменить имя пакета на сom.easyapps.currency_converter
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
