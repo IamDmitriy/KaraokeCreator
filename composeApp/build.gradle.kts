@@ -68,7 +68,7 @@ kotlin {
 
             implementation(libs.coroutines.android)
             implementation(libs.ktor.client.android)
-
+            implementation(libs.koin.android)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.ios)

@@ -1,5 +1,14 @@
 package com.easyapps.currencyConverter.data.localDataSource.rates
 
+import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
+import com.easyapps.currencyConverter.core.common.textWrapper.LangMapTextWrapper
+import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
+import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.SavableModel
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
+import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -8,18 +17,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
-import com.easyapps.currencyConverter.core.common.textWrapper.LangMapTextWrapper
-import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.SavableModel
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
-import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import kotlin.coroutines.CoroutineContext
 
 // Пока не сохраняем это в память
-class RatesLDSImpl : RatesLDS, CoroutineScope {
+class RatesLDSImpl(
+    storageDirProvider: StorageDirProvider
+) : RatesLDS, CoroutineScope {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 

@@ -1,10 +1,10 @@
 package com.easyapps.currencyConverter.di
 
-import org.koin.dsl.module
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.builder.RatesRDSBuilder
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
+import org.koin.dsl.module
 
 private val localDataSourceModule = module {
     single {
@@ -31,4 +31,4 @@ private val repositoryModule = module {
     }
 }
 
-val dataModule = localDataSourceModule + remoteDataSourceModule + repositoryModule
+val dataModules = localDataSourceModule + remoteDataSourceModule + repositoryModule

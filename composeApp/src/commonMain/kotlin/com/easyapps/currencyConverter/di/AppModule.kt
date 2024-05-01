@@ -1,19 +1,11 @@
 package com.easyapps.currencyConverter.di
 
-import org.koin.dsl.module
+import org.koin.core.module.Module
 
-
-val commonModule = module {
-    single {
-        TestSingleClass()
-    }
-}
-
-class TestSingleClass(
-    val x: Int = 1
-)
-
-val testModule = commonModule
+expect fun getPlatformModules(): List<Module>
 
 // Common App Definitions
-val appModule = testModule + uiModule + domainModule + dataModule
+val appModules = uiModule +
+        domainModule +
+        dataModules +
+        getPlatformModules()

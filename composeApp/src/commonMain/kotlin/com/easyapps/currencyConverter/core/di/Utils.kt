@@ -1,10 +1,10 @@
 package com.easyapps.currencyConverter.core.di
 
+import com.easyapps.currencyConverter.di.appModules
 import org.koin.core.context.startKoin
-import com.easyapps.currencyConverter.di.appModule
 
 fun initKoin() {
     startKoin {
-        modules(appModule)
+        modules(appModules)
     }
 }
