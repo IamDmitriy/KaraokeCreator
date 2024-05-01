@@ -1,14 +1,15 @@
 package com.easyapps.currencyConverter.di
 
 import com.easyapps.currencyConverter.core.common.utils.StorageDirAndroidImpl
-import org.koin.android.ext.koin.androidApplication
+import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 private val commonModule = module {
-    single {
+    single<StorageDirProvider> {
         StorageDirAndroidImpl(
-            application = androidApplication()
+            context = androidContext()
         )
     }
 }

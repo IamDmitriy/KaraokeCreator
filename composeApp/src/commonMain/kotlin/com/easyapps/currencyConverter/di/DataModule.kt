@@ -8,7 +8,9 @@ import org.koin.dsl.module
 
 private val localDataSourceModule = module {
     single {
-        RatesLDSImpl()
+        RatesLDSImpl(
+            storageDirProvider = get()
+        )
     }
 }
 

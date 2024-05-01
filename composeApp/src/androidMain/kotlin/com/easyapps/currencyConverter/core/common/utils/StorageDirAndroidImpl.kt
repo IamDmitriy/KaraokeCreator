@@ -1,9 +1,9 @@
 package com.easyapps.currencyConverter.core.common.utils
 
-import android.app.Application
+import android.content.Context
 
 class StorageDirAndroidImpl(
-    application: Application
+    context: Context
 ) : StorageDirProvider {
-    override val storageDir: String = application.filesDir.path
+    override val storageDir: String = context.filesDir.path
 }

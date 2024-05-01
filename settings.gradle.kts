@@ -12,9 +12,6 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-
-        // Репозитория KStore
-        maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
     }
 }
 

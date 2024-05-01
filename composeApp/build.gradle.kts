@@ -40,6 +40,7 @@ kotlin {
             // implementation("org.jetbrains.kotlin:kotlin-stdlib-common") ? нужна вообще она
 
             // Сохранение файлов
+            implementation(libs.kstore)
             implementation(libs.kstore.file)
 
             // Работа с датой и временем

@@ -8,15 +8,20 @@ import com.easyapps.currencyConverter.data.localDataSource.rates.models.Currency
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.SavableModel
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
-import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
+import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
+import io.github.xxfast.kstore.KStore
+import io.github.xxfast.kstore.extensions.updatesOrEmpty
+import io.github.xxfast.kstore.file.storeOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import okio.Path.Companion.toPath
 import kotlin.coroutines.CoroutineContext
 
 // Пока не сохраняем это в память
@@ -40,15 +45,49 @@ class RatesLDSImpl(
         )
     )
 
-    private var savedModelsFlow: MutableStateFlow<List<SavableModel>> =
-        MutableStateFlow(value = emptyList())
+    private val savableModelsStore: KStore<List<SavableModel>> = storeOf(
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_savableModels").toPath()
+    )
+    private val cachedRateInfoRemoteStore: KStore<RateInfoRemote> = storeOf(
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_cachedRateInfoRemote").toPath()
+    )
+    private val baseCurrencyCodeStore: KStore<String> = storeOf(
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyCode").toPath()
+    )
+    private val baseCurrencyValueStore: KStore<Double> = storeOf(
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyValueStore").toPath(),
+        default = 0.0
+    )
 
-    override val baseCurrencyCodeFlow: MutableStateFlow<String?> = MutableStateFlow(value = null)
+    private val savedModelsFlow: Flow<List<SavableModel>> = savableModelsStore
+        .updatesOrEmpty
+        .stateIn(
+            scope = this,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = emptyList()
+        )
 
-    override val baseCurrencyValueFlow: MutableStateFlow<Double> = MutableStateFlow(value = 1.0)
+    override val baseCurrencyCodeFlow: Flow<String?> = baseCurrencyCodeStore
+        .updates
+        .stateIn(
+            scope = this,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = null
+        )
 
-    override val cachedRateInfoRemoteFlow: MutableStateFlow<RateInfoRemote?> =
-        MutableStateFlow(value = null)
+    override val baseCurrencyValueFlow: Flow<Double?> = baseCurrencyValueStore
+        .updates
+        .map {
+            log("baseCurrencyValueFlow map = $it", STORAGE_DEBUG_TAG)
+            it
+        }.stateIn(
+            scope = this,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = null
+        )
+
+    override val cachedRateInfoRemoteFlow: Flow<RateInfoRemote?> = cachedRateInfoRemoteStore
+        .updates
 
     override val localCurrenciesFlow: Flow<List<CurrencyLocal>> =
         savedModelsFlow.map { savableModelList ->
@@ -73,38 +112,40 @@ class RatesLDSImpl(
         }
 
     override fun saveBaseCurrencyCode(code: String) {
-        baseCurrencyCodeFlow.value = code
+        launch { baseCurrencyCodeStore.set(value = code) }
     }
 
     override fun saveRateInfoRemote(rateInfoRemote: RateInfoRemote) {
-        cachedRateInfoRemoteFlow.value = rateInfoRemote
+        launch { cachedRateInfoRemoteStore.set(rateInfoRemote) }
     }
 
     override fun switchPinCurrency(code: String) {
         launch {
-            mutex.withLock {
-                val newList = savedModelsFlow.value.toMutableList()
-                val oldModel = newList.find {
-                    it.code.equals(other = code, ignoreCase = true)
-                }
-
-                if (oldModel != null) {
-                    newList.remove(oldModel)
-                } else {
-                    newList.add(
-                        SavableModel(
-                            code = code,
-                            isPinned = true,
-                            pinnedOrder = -1
-                        )
-                    )
-                }
-
-                savedModelsFlow.value = newList
-                    .sortedBy { it.pinnedOrder }
-                    .mapIndexed { index, savableModel ->
-                        savableModel.copy(pinnedOrder = index)
+            mutex.withLock { // Возможно тут мутекс не нужен
+                savableModelsStore.update { curList ->
+                    val newList = curList?.toMutableList() ?: mutableListOf()
+                    val oldModel = newList.find {
+                        it.code.equals(other = code, ignoreCase = true)
                     }
+
+                    if (oldModel != null) {
+                        newList.remove(oldModel)
+                    } else {
+                        newList.add(
+                            SavableModel(
+                                code = code,
+                                isPinned = true,
+                                pinnedOrder = -1
+                            )
+                        )
+                    }
+
+                    newList
+                        .sortedBy { it.pinnedOrder }
+                        .mapIndexed { index, savableModel ->
+                            savableModel.copy(pinnedOrder = index)
+                        }
+                }
             }
         }
     }
@@ -113,77 +154,67 @@ class RatesLDSImpl(
         code: String,
         insteadOfCode: String?
     ) {
-        log("RatesLDS setNewPinedOrder", REORDER_DEBUG_TAG)
         launch {
-            log("RatesLDS setNewPinedOrder launch", REORDER_DEBUG_TAG)
-            log("mutex.isLocked = ${mutex.isLocked}", REORDER_DEBUG_TAG)
             mutex.withLock {
-                log("RatesLDS setNewPinedOrder mutex", REORDER_DEBUG_TAG)
-                val oldList = savedModelsFlow.value
-                log("oldList = $oldList", REORDER_DEBUG_TAG)
-                val insteadOfModel = savedModelsFlow.value.find {
-                    it.code.equals(
-                        other = insteadOfCode,
-                        ignoreCase = true
+                savableModelsStore.update { l ->
+                    val oldList = l ?: emptyList()
+                    val insteadOfModel = oldList.find {
+                        it.code.equals(
+                            other = insteadOfCode,
+                            ignoreCase = true
+                        )
+                    }
+
+                    val newOrder = insteadOfModel
+                        ?.pinnedOrder
+                        ?: oldList.size
+
+                    val newList = reorderList(
+                        code = code,
+                        oldList = oldList,
+                        newOrder = newOrder
                     )
+
+                    newList
                 }
-
-                log("insteadOfModel = $insteadOfModel", REORDER_DEBUG_TAG)
-
-                val newOrder = insteadOfModel
-                    ?.pinnedOrder
-                    ?: oldList.size
-
-                log("newOrder = $newOrder", REORDER_DEBUG_TAG)
-
-                log(
-                    """
-                    RatesLDSImpl
-                    code = $code
-                    insteadOfModel = $insteadOfModel
-                    newOrder = $newOrder
-                """.trimIndent(), REORDER_DEBUG_TAG
-                )
-
-                log("setNewPinedOrderNotBlocking вызываем", REORDER_DEBUG_TAG)
-                setNewPinedOrderNotBlocking(
-                    code = code,
-                    newOrder = newOrder
-                )
             }
         }
     }
 
     override fun setNewPinedOrder(
         code: String,
-        newOrder: Int,
-
-        ) {
+        newOrder: Int
+    ) {
         launch {
             mutex.withLock {
-                setNewPinedOrderNotBlocking(
-                    code = code,
-                    newOrder = newOrder
-                )
+                savableModelsStore.update { l ->
+                    val oldList = l ?: emptyList()
+
+                    reorderList(
+                        code = code,
+                        oldList = oldList,
+                        newOrder = newOrder
+                    )
+
+                }
             }
         }
     }
 
     override fun newBaseCurrencyValue(newValue: Double) {
-        baseCurrencyValueFlow.value = newValue
+        log("newBaseCurrencyValue = $newValue", STORAGE_DEBUG_TAG)
+        launch { baseCurrencyValueStore.set(newValue) }
     }
 
-    // Mutex должны использовать вызывающие функции
-    private fun setNewPinedOrderNotBlocking(
+    private fun reorderList(
+        oldList: List<SavableModel>,
         code: String,
         newOrder: Int
-    ) {
-        log("setNewPinedOrderNotBlocking внутри", REORDER_DEBUG_TAG)
-        val oldList = savedModelsFlow.value
+    ): List<SavableModel> {
         var newList = oldList.toMutableList()
         val oldModel = newList.find {
             it.code.equals(other = code, ignoreCase = true)
-        } ?: return
+        } ?: return oldList
 
         newList.remove(oldModel)
 
@@ -201,15 +232,7 @@ class RatesLDSImpl(
                 savableModel.copy(pinnedOrder = index)
             }.toMutableList()
 
-        log(
-            """
-                    RatesLDSImpl
-                    oldList = $oldList
-                    newList = $newList
-                """.trimIndent(), REORDER_DEBUG_TAG
-        )
-
-        savedModelsFlow.value = newList
+        return newList
     }
 
 }

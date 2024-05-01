@@ -1,13 +1,5 @@
 package com.easyapps.currencyConverter.data.repository.rates
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.Resource
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
@@ -21,6 +13,14 @@ import com.easyapps.currencyConverter.data.remoteDataSource.rates.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.DEFAULT_CURRENCY_CODE
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
 class RatesRepositoryImpl(
@@ -49,7 +49,7 @@ class RatesRepositoryImpl(
         val localCurrencies = array[1] as List<CurrencyLocal>
         val cachedRateInfoRemote = array[2] as RateInfoRemote?
         val baseCurrencyCode = array[3] as String?
-        val baseCurrencyValue = array[4] as Double
+        val baseCurrencyValue = array[4] as Double?
         val searchQuery = array[5] as String
 
         val resource: Resource<RatesInfoData> = when (rateInfoRemoteFlow.value.status) {

@@ -1,12 +1,12 @@
 package com.easyapps.currencyConverter.data.localDataSource.rates
 
-import kotlinx.coroutines.flow.Flow
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+import kotlinx.coroutines.flow.Flow
 
 interface RatesLDS {
     val baseCurrencyCodeFlow: Flow<String?>
-    val baseCurrencyValueFlow: Flow<Double>
+    val baseCurrencyValueFlow: Flow<Double?>
     val localCurrenciesFlow: Flow<List<CurrencyLocal>>
     val cachedRateInfoRemoteFlow: Flow<RateInfoRemote?>
 
