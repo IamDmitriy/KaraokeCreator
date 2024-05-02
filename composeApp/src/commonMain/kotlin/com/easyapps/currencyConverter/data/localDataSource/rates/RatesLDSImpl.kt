@@ -55,8 +55,7 @@ class RatesLDSImpl(
         file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyCode").toPath()
     )
     private val baseCurrencyValueStore: KStore<Double> = storeOf(
-        file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyValueStore").toPath(),
-        default = 0.0
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyValueStore").toPath()
     )
 
     private val savedModelsFlow: Flow<List<SavableModel>> = savableModelsStore

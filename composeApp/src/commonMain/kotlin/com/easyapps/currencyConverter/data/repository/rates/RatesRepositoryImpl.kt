@@ -52,7 +52,9 @@ class RatesRepositoryImpl(
         val baseCurrencyValue = array[4] as Double?
         val searchQuery = array[5] as String
 
-        val resource: Resource<RatesInfoData> = when (rateInfoRemoteFlow.value.status) {
+        baseCurrencyValue ?: return@combine Resource.loading<RatesInfoData>(data = null)
+
+        val resource: Resource<RatesInfoData> = when (rateInfoRemoteResource.status) {
             ResourceStatus.ERROR -> Resource.error(
                 throwable = rateInfoRemoteResource.requireError(),
                 data = cachedRateInfoRemote?.let {
@@ -87,10 +89,6 @@ class RatesRepositoryImpl(
                     rateInfoRemote = rateInfoRemote,
                     baseCurrencyValue = baseCurrencyValue,
                     searchQuery = searchQuery
-                )
-
-                ratesLDS.saveRateInfoRemote(
-                    rateInfoRemote = rateInfoRemote
                 )
 
                 Resource.success(
@@ -154,6 +152,9 @@ class RatesRepositoryImpl(
                 ratesRDS.getCurrencyInfo()
             }.onSuccess {
                 rateInfoRemoteFlow.emit(value = Resource.success(data = it))
+                ratesLDS.saveRateInfoRemote(
+                    rateInfoRemote = it
+                )
             }.onFailureWithoutCancellationException {
                 rateInfoRemoteFlow.emit(value = Resource.error(throwable = it))
             }

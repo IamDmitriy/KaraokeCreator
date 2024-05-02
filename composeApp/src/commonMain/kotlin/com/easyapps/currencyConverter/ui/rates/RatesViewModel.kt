@@ -6,6 +6,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
+import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
+import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.data.repository.rates.CurrencyData
+import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
+import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
+import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
+import com.easyapps.currencyConverter.ui.rates.models.BaseListItem
+import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
+import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
+import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
 import com.ionspin.kotlin.bignum.decimal.RoundingMode
 import com.ionspin.kotlin.bignum.decimal.toBigDecimal
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +30,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
@@ -26,17 +38,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
-import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
-import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
-import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.data.repository.rates.CurrencyData
-import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
-import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
-import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.rates.models.BaseListItem
-import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
-import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
-import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
 import kotlin.coroutines.CoroutineContext
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -73,7 +74,6 @@ class RatesViewModel(
                     ratesInfoData = ratesInfoResource.requireData()
                 )
             }
-
         }.stateIn(
             scope = this,
             started = SharingStarted.WhileSubscribed(),
@@ -101,12 +101,23 @@ class RatesViewModel(
 
         snapshotFlow {
             searchQueryInputValue
-        }.debounce(500)
+        }.debounce(200)
             .mapLatest {
                 ratesRepository.newSearchQuery(newValue = it)
             }.launchIn(
                 scope = mainCoroutineScope
             )
+
+        ratesRepository.rateInfoResourceFlow.onEach {
+            if (it.status != ResourceStatus.LOADING) {
+                baseCurrencyInputValue = ratesRepository
+                    .successRatesInfoData
+                    ?.baseCurrency
+                    ?.value
+                    ?.toString()
+                    ?: ""
+            }
+        }.launchIn(this)
 
     }
 
@@ -141,7 +152,6 @@ class RatesViewModel(
     }
 
     override fun onItemReordered2(startIndex: Int, endIndex: Int) {
-
         when (val uiState = uiStateFlow.value) {
             is RatesScreenUiState.Error,
             RatesScreenUiState.Loading -> Unit
