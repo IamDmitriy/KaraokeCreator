@@ -13,6 +13,7 @@ import com.easyapps.currencyConverter.data.remoteDataSource.rates.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.DEFAULT_CURRENCY_CODE
 import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
+import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +53,7 @@ class RatesRepositoryImpl(
         val baseCurrencyValue = array[4] as Double?
         val searchQuery = array[5] as String
 
+        log("RatesRepositoryImpl array baseCurrencyValue = $baseCurrencyValue", STORAGE_DEBUG_TAG)
         baseCurrencyValue ?: return@combine Resource.loading<RatesInfoData>(data = null)
 
         val resource: Resource<RatesInfoData> = when (rateInfoRemoteResource.status) {
@@ -174,6 +176,7 @@ class RatesRepositoryImpl(
         val withoutSort = mutableListOf<CurrencyData>()
 
         var index = rateInfoRemote.rateItemsRemote.size
+
         rateInfoRemote.rateItemsRemote.forEach { rate ->
             val currencyCode = rate.code
 
@@ -213,7 +216,10 @@ class RatesRepositoryImpl(
         }.toMutableList()
 
         var baseCurrency = currencies.find {
-            it.code.equals(other = baseCurrencyCode ?: DEFAULT_CURRENCY_CODE, ignoreCase = true)
+            it.code.equals(
+                other = baseCurrencyCode ?: DEFAULT_CURRENCY_CODE,
+                ignoreCase = true
+            )
         }!!
         currencies.remove(baseCurrency)
 
@@ -239,6 +245,10 @@ class RatesRepositoryImpl(
         if (!baseCurrencySelectedAlready) {
             baseCurrency = baseCurrency.copy(rate = 1.0)
         }
+
+        baseCurrency = baseCurrency.copy(
+            value = baseCurrencyValue
+        )
 
         if (hasSearchQuery) {
             result = result.filter {

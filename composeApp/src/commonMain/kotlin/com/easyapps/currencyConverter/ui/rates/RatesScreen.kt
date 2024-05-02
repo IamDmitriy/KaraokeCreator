@@ -28,7 +28,7 @@ fun RatesScreen() {
     RatesScreenContent(
         uiState = uiState,
         listener = viewModel,
-        baseCurrencyValueInputState = viewModel.baseCurrencyInputValue,
+        baseCurrencyValueInputState = viewModel.baseCurrencyInputValue ?: "",
         searchQueryInputValue = viewModel.searchQueryInputValue
     )
 }
@@ -99,11 +99,8 @@ fun RatesScreenContentSuccess(
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },
             onItemSwiped = { listener.onItemSwiped(it) },
-            onItemReordered = { item, insteadOf ->
-                listener.onItemReordered(item, insteadOf)
-            },
             onItemReordered2 = { startIndex, endIndex ->
-                listener.onItemReordered2(startIndex, endIndex)
+                listener.onItemReordered(startIndex, endIndex)
             }
         )
         BaseRateDialog(
