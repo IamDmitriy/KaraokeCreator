@@ -47,7 +47,9 @@ class RatesViewModel(
             log(ratesInfoResource)
             when (ratesInfoResource.status) {
                 ResourceStatus.ERROR -> RatesScreenUiState.Error(
-                    errorText = ratesInfoResource.error?.message ?: "Unknown error"
+                    errorText = (ratesInfoResource.error?.message ?: "Unknown error").apply {
+                        log(this)
+                    }
                 )
 
                 ResourceStatus.LOADING -> RatesScreenUiState.Loading

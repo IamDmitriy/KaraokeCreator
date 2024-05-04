@@ -150,7 +150,7 @@ class RatesRepositoryImpl(
                 rateInfoRemoteFlow.emit(value = Resource.loading())
                 ratesRDS.getCurrencyInfo()
             }.onSuccess {
-                log("onSuccess")
+                log("onSuccess = $it")
                 rateInfoRemoteFlow.emit(value = Resource.success(data = it))
                 ratesLDS.saveRateInfoRemote(
                     rateInfoRemote = it

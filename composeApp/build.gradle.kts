@@ -77,6 +77,11 @@ kotlin {
             implementation(libs.coroutines.android)
             implementation(libs.ktor.client.android)
             implementation(libs.koin.android)
+
+            implementation(project.dependencies.platform(libs.firebase.android.bom))
+            implementation(dependencyNotation = libs.firebase.android.analytics)
+            implementation(dependencyNotation = libs.firebase.android.crashlytics)
+
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.ios)

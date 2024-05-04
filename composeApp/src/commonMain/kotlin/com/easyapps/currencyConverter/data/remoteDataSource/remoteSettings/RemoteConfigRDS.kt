@@ -43,7 +43,7 @@ class RemoteConfigRDSImpl : RemoteConfigRDS, CoroutineScope {
                 remoteConfig.settings {
                     // минимальный интервал обнволения
                     if (isDebug()) {
-                        minimumFetchIntervalInSeconds = 3600 // раз в час
+                        minimumFetchIntervalInSeconds = 0 // раз в час
                     }
                 }
 

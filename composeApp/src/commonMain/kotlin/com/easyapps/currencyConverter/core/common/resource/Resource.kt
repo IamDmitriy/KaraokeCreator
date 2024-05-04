@@ -28,11 +28,11 @@ class Resource<T> private constructor(
             )
         }
 
-        fun <T> loading(data: T? = null): Resource<T> {
+        fun <T> loading(data: T? = null, error: Throwable? = null): Resource<T> {
             return Resource(
                 status = ResourceStatus.LOADING,
                 data = data,
-                error = Exception() // TODO Зачем тут был InternetConnectionException
+                error = error
             )
         }
 
@@ -40,7 +40,7 @@ class Resource<T> private constructor(
             return Resource(
                 status = ResourceStatus.SUCCESS,
                 data = data,
-                error = Exception()
+                error = null
             )
         }
     }

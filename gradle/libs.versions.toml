@@ -75,7 +75,8 @@ ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "k
 koin-android = { module = "io.insert-koin:koin-android" }
 
 firebase-android-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-android-bom" }
-firebase-android-crashlytics-ktx = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-android-crashlytics= { module = "com.google.firebase:firebase-crashlytics" }
+firebase-android-analytics = { module = "com.google.firebase:firebase-analytics" }
 
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }
