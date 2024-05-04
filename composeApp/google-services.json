@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "482267256399",
+    "project_id": "currencyconverter-4267a",
+    "storage_bucket": "currencyconverter-4267a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:482267256399:android:749a36e3c9e3ddbc47fc3a",
+        "android_client_info": {
+          "package_name": "com.easyapps.currencyConverter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

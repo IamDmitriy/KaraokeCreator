@@ -4,12 +4,12 @@ import ComposeApp
 @main
 struct iOSApp: App {
     init() {
-        UtilsKt.doInitKoin()
+        AppInitializerKt.doInitApp()
     }
 
-	var body: some Scene {
-		WindowGroup {
-			ContentView()
-		}
-	}
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
 }

@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.crashlytics)
 
 }
 
@@ -62,6 +64,11 @@ kotlin {
 
             // Большие числа
             implementation(libs.binnum)
+
+            // Firebase сервисы
+            api(libs.gitlive.firebase.kotlin.crashlytics)
+            api(libs.gitlive.firebase.kotlin.remoteConfig)
+            api(libs.gitlive.firebase.kotlin.storage)
         }
         androidMain.dependencies {
             implementation(libs.compose.ui.tooling.preview)

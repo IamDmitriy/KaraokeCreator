@@ -28,4 +28,7 @@ dependencyResolutionManagement {
     }
 }
 
-include(":composeApp")
+include(
+    ":composeApp",
+    ":updaterApp:app"
+)
