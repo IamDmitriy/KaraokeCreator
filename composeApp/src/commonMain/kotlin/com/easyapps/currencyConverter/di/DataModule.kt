@@ -1,10 +1,22 @@
 package com.easyapps.currencyConverter.di
 
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.builder.RatesRDSBuilder
+import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
+import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.remoteconfig.remoteConfig
+import dev.gitlive.firebase.storage.storage
 import org.koin.dsl.module
+
+private val otherModule = module {
+    single {
+        Firebase.storage
+    }
+    single {
+        Firebase.remoteConfig
+    }
+}
 
 private val localDataSourceModule = module {
     single {
@@ -16,7 +28,9 @@ private val localDataSourceModule = module {
 
 private val remoteDataSourceModule = module {
     single {
-        RatesRDSBuilder().build()
+        RatesRDSStorageBuilder().build(
+            firebaseStorage = get()
+        )
     }
 }
 

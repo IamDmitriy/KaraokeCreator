@@ -1,7 +1,7 @@
 package com.easyapps.currencyConverter.ui.rates
 
 import com.easyapps.currencyConverter.core.ui.toUi
-import com.easyapps.currencyConverter.data.repository.rates.CurrencyData
+import com.easyapps.currencyConverter.data.repository.rates.RateItem
 import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
 import com.easyapps.currencyConverter.ui.rates.models.BaseListItem
 import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
@@ -45,7 +45,7 @@ class RatesContentMapper {
 
         val sourceData = "Курсы валют, API: https://www.cbr-xml-daily.ru/"
 
-        val x = ratesInfoData.currencies.groupBy { it.isPinned }
+        val x = ratesInfoData.rateItems.groupBy { it.isPinned }
         val pinned = x[true]?.map { it.toUi() } ?: emptyList()
         val unpinned = x[false]?.map { it.toUi() } ?: emptyList()
 
@@ -71,12 +71,12 @@ class RatesContentMapper {
 
         return RatesScreenUiState.Success(
             listItems = result,
-            baseRateItemUiState = ratesInfoData.baseCurrency.toUi(),
+            baseRateItemUiState = ratesInfoData.baseRateItem.toUi(),
             infoText = "$lastUpdateText\n$sourceData"
         )
     }
 
-    private fun CurrencyData.toUi(): RateItemUiState {
+    private fun RateItem.toUi(): RateItemUiState {
         return RateItemUiState(
             code = code,
             name = nameTW.unwrap(),

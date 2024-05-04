@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
+// TODO чисто для теста
 interface FirebaseStorageRDS
 
 class FirebaseStorageRDSImpl : FirebaseStorageRDS, CoroutineScope {

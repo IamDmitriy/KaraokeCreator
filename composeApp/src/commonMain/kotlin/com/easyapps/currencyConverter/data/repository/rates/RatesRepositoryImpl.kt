@@ -4,14 +4,12 @@ import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.Resource
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
 import com.easyapps.currencyConverter.core.common.resource.successData
-import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.onFailureWithoutCancellationException
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.RatesRDS
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.DEFAULT_CURRENCY_CODE
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
+import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +28,8 @@ class RatesRepositoryImpl(
 ) : RatesRepository, CoroutineScope {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
+
+    private val mapper = RatesInfoMapper()
 
     private val rateInfoRemoteFlow: MutableStateFlow<Resource<RateInfoRemote>> = MutableStateFlow(
         value = Resource.loading()
@@ -60,7 +60,7 @@ class RatesRepositoryImpl(
             ResourceStatus.ERROR -> Resource.error(
                 throwable = rateInfoRemoteResource.requireError(),
                 data = cachedRateInfoRemote?.let {
-                    mapSuccessData(
+                    mapper.mapSuccessData(
                         localCurrencies = localCurrencies,
                         baseCurrencyCode = baseCurrencyCode,
                         rateInfoRemote = it,
@@ -72,7 +72,7 @@ class RatesRepositoryImpl(
 
             ResourceStatus.LOADING -> Resource.loading(
                 data = cachedRateInfoRemote?.let {
-                    mapSuccessData(
+                    mapper.mapSuccessData(
                         localCurrencies = localCurrencies,
                         baseCurrencyCode = baseCurrencyCode,
                         rateInfoRemote = it,
@@ -85,7 +85,7 @@ class RatesRepositoryImpl(
             ResourceStatus.SUCCESS -> {
                 val rateInfoRemote = rateInfoRemoteResource.requireData()
 
-                val successData = mapSuccessData(
+                val successData = mapper.mapSuccessData(
                     localCurrencies = localCurrencies,
                     baseCurrencyCode = baseCurrencyCode,
                     rateInfoRemote = rateInfoRemote,
@@ -148,7 +148,7 @@ class RatesRepositoryImpl(
             runCatching {
                 log("запрос")
                 rateInfoRemoteFlow.emit(value = Resource.loading())
-                ratesRDS.getCurrencyInfo()
+                ratesRDS.getRateInfo()
             }.onSuccess {
                 log("onSuccess = $it")
                 rateInfoRemoteFlow.emit(value = Resource.success(data = it))
@@ -160,107 +160,6 @@ class RatesRepositoryImpl(
                 log(it)
             }
         }
-    }
-
-    private fun mapSuccessData(
-        localCurrencies: List<CurrencyLocal>,
-        rateInfoRemote: RateInfoRemote,
-        baseCurrencyCode: String?,
-        baseCurrencyValue: Double,
-        searchQuery: String
-    ): RatesInfoData {
-        val hasSearchQuery = searchQuery.isNotBlank()
-
-        val withSort = mutableListOf<CurrencyData>()
-        val withoutSort = mutableListOf<CurrencyData>()
-
-        var index = rateInfoRemote.rateItemsRemote.size
-
-        rateInfoRemote.rateItemsRemote.forEach { rate ->
-            val currencyCode = rate.code
-
-            val localCurrency = localCurrencies.find {
-                it.code.equals(other = currencyCode, ignoreCase = true)
-            }
-
-            val hasSort = localCurrency?.order
-            val rateValue = rate.value
-            if (hasSort != null) {
-                withSort.add(
-                    CurrencyData(
-                        code = currencyCode,
-                        rate = rateValue,
-                        order = localCurrency.order,
-                        nameTW = localCurrency.nameTW ?: rate.name.toTextWrapper(),
-                        value = rateValue,
-                        isPinned = localCurrency.isPinned
-                    )
-                )
-            } else {
-                withoutSort.add(
-                    CurrencyData(
-                        code = currencyCode,
-                        rate = rateValue,
-                        order = index++,
-                        nameTW = localCurrency?.nameTW ?: rate.name.toTextWrapper(),
-                        value = rateValue,
-                        isPinned = false
-                    )
-                )
-            }
-        }
-
-        val currencies = (withSort + withoutSort).sortedBy {
-            it.order
-        }.toMutableList()
-
-        var baseCurrency = currencies.find {
-            it.code.equals(
-                other = baseCurrencyCode ?: DEFAULT_CURRENCY_CODE,
-                ignoreCase = true
-            )
-        }!!
-        currencies.remove(baseCurrency)
-
-        val baseCurrencySelectedAlready = baseCurrency.rate == 1.0
-
-        var result = if (baseCurrencySelectedAlready) {
-            // Значит выбранная валюта уже базовая
-            currencies.map {
-                it.copy(
-                    value = it.rate * baseCurrencyValue
-                )
-            }
-        } else {
-            currencies.map {
-                val newRate = it.rate / baseCurrency.rate
-                it.copy(
-                    rate = newRate,
-                    value = newRate * baseCurrencyValue
-                )
-            }
-        }
-
-        if (!baseCurrencySelectedAlready) {
-            baseCurrency = baseCurrency.copy(rate = 1.0)
-        }
-
-        baseCurrency = baseCurrency.copy(
-            value = baseCurrencyValue
-        )
-
-        if (hasSearchQuery) {
-            result = result.filter {
-                it.code.contains(other = searchQuery, ignoreCase = true)
-                        || it.nameTW.unwrap().contains(other = searchQuery, ignoreCase = true)
-            }
-        }
-
-        return RatesInfoData(
-            lastUpdateMs = rateInfoRemote.lastUpdateMS,
-            currencies = result,
-            baseCurrency = baseCurrency
-        )
     }
 
 }

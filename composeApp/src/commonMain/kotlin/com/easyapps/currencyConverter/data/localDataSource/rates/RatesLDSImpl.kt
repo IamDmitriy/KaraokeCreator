@@ -7,7 +7,7 @@ import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.SavableModel
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
 import io.github.xxfast.kstore.KStore
 import io.github.xxfast.kstore.extensions.updatesOrEmpty
@@ -101,7 +101,7 @@ class RatesLDSImpl(
                 result.add(
                     CurrencyLocal(
                         code = savableModel.code,
-                        order = savableModel.pinnedOrder,
+                        pinnedOrder = savableModel.pinnedOrder,
                         nameTW = staticModel?.nameTW,
                         isPinned = savableModel.isPinned
                     )

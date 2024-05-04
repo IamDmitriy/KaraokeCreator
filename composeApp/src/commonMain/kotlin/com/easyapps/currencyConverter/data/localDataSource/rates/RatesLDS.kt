@@ -1,7 +1,7 @@
 package com.easyapps.currencyConverter.data.localDataSource.rates
 
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
-import com.easyapps.currencyConverter.data.remoteDataSource.rates.models.RateInfoRemote
+import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import kotlinx.coroutines.flow.Flow
 
 interface RatesLDS {

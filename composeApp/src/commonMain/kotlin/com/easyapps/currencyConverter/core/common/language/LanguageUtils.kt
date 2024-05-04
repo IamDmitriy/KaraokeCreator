@@ -15,4 +15,12 @@ fun <T> Map<String?, T>?.getLanguageValue(language: Language): T? {
       ?: this[DEFAULT_LANGUAGE.remoteKey]*/
 }
 
+fun <T> Map<String, T>.getLanguageValue(language: Language): T? {
+
+    return this[language.code]
+    // TODO прокачать метод
+    /*  ?: this[language.supportedLanguage.defaultRemoteKey]
+      ?: this[DEFAULT_LANGUAGE.remoteKey]*/
+}
+
 expect fun getPlatformLanguageCode(): String
