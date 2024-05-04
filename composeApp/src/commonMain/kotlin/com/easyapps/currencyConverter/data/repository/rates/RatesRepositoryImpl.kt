@@ -109,10 +109,6 @@ class RatesRepositoryImpl(
     override val successRatesInfoData: RatesInfoData?
         get() = rateInfoResourceFlow.successData
 
-    init {
-        loadData()
-    }
-
     override fun setOrder(currencyCode: String, newOrder: Int) {
         ratesLDS.setNewPinedOrder(
             code = currencyCode,
@@ -150,15 +146,18 @@ class RatesRepositoryImpl(
     override fun loadData() {
         launch {
             runCatching {
+                log("запрос")
                 rateInfoRemoteFlow.emit(value = Resource.loading())
                 ratesRDS.getCurrencyInfo()
             }.onSuccess {
+                log("onSuccess")
                 rateInfoRemoteFlow.emit(value = Resource.success(data = it))
                 ratesLDS.saveRateInfoRemote(
                     rateInfoRemote = it
                 )
             }.onFailureWithoutCancellationException {
                 rateInfoRemoteFlow.emit(value = Resource.error(throwable = it))
+                log(it)
             }
         }
     }

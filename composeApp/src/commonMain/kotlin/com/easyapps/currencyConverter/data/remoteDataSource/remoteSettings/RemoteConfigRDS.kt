@@ -12,9 +12,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
-interface RemoteSettingsRDS
+interface RemoteConfigRDS
 
-class RemoteSettingsRDSImpl : RemoteSettingsRDS, CoroutineScope {
+class RemoteConfigRDSImpl : RemoteConfigRDS, CoroutineScope {
 
     companion object {
         const val my_first_test_key = "my_first_test_key"
@@ -30,29 +30,32 @@ class RemoteSettingsRDSImpl : RemoteSettingsRDS, CoroutineScope {
 
     private fun start() {
         launch {
-            val remoteConfig: FirebaseRemoteConfig = Firebase.remoteConfig
+            runCatching {
+                val remoteConfig: FirebaseRemoteConfig = Firebase.remoteConfig
 
-            // Устанавливаем дефолты
-            remoteConfig.setDefaults(
-                my_first_test_key to true,
-                my_second_test_key to true,
-                ab_test_key to "app_default"
-            )
+                // Устанавливаем дефолты
+                remoteConfig.setDefaults(
+                    my_first_test_key to true,
+                    my_second_test_key to true,
+                    ab_test_key to "app_default"
+                )
 
-            remoteConfig.settings {
-                // минимальный интервал обнволения
-                if (isDebug()) {
-                    minimumFetchIntervalInSeconds = 3600 // раз в час
+                remoteConfig.settings {
+                    // минимальный интервал обнволения
+                    if (isDebug()) {
+                        minimumFetchIntervalInSeconds = 3600 // раз в час
+                    }
                 }
-            }
 
-            val result = remoteConfig.fetchAndActivate()
-            log("fetch result =$result", FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
+                val result = remoteConfig.fetchAndActivate()
+                log("fetch result =$result", FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
 
-            remoteConfig.all.forEach {
+                remoteConfig.all.forEach {
+                    log(it.value.asString(), FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
+                }
+            }.onFailure {
                 log(it, FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
             }
-
         }
     }
 }

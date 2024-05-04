@@ -115,7 +115,13 @@ class RatesLDSImpl(
     }
 
     override fun saveRateInfoRemote(rateInfoRemote: RateInfoRemote) {
-        launch { cachedRateInfoRemoteStore.set(rateInfoRemote) }
+        launch {
+            runCatching {
+                cachedRateInfoRemoteStore.set(rateInfoRemote)
+            }.onFailure {
+                log(it)
+            }
+        }
     }
 
     override fun switchPinCurrency(code: String) {

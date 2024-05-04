@@ -4,7 +4,7 @@ import ComposeApp
 @main
 struct iOSApp: App {
     init() {
-        AppInitializerKt.doInitApp()
+        AppInitializerIOSKt.doInitAppIOS()
     }
 
     var body: some Scene {
