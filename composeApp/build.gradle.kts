@@ -70,6 +70,7 @@ kotlin {
             api(libs.gitlive.firebase.kotlin.remoteConfig)
             api(libs.gitlive.firebase.kotlin.storage)
         }
+
         androidMain.dependencies {
             implementation(libs.compose.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
@@ -83,6 +84,7 @@ kotlin {
             implementation(dependencyNotation = libs.firebase.android.crashlytics)
 
         }
+
         iosMain.dependencies {
             implementation(libs.ktor.client.ios)
         }

@@ -1,9 +1,10 @@
 package com.easyapps.currencyConverter.app
 
-import com.easyapps.currencyConverter.data.remoteDataSource.remoteSettings.RemoteConfigRDSImpl
+import com.easyapps.currencyConverter.data.remoteDataSource.firebaseStorage.FirebaseStorageRDSImpl
 
 fun initApp() {
     // Тутт добавим общий код для инициализации
 
-    RemoteConfigRDSImpl()
+    //TODO TestRemoteConfigRDSImpl()
+    FirebaseStorageRDSImpl()
 }
