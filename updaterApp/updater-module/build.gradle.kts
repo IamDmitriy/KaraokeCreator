@@ -14,8 +14,14 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 
     implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.engine.cio)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.client.serialization.kotlinx.json)
+
+    implementation(libs.firebase.adminSdk)
+
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
 }
 
 tasks.test {

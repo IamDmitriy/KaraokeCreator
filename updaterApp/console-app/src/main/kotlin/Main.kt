@@ -1,7 +1,7 @@
-import com.easyapps.updaterModule.repository.UpdaterRepositoryBuilder
+import com.easyapps.updaterModule.UpdaterModuleApp
+import kotlinx.coroutines.runBlocking
 
-fun main() {
-    val updaterRepository = UpdaterRepositoryBuilder().build()
-
-    updaterRepository.update()
+fun main() = runBlocking {
+    val updaterRepository = UpdaterModuleApp.getUpdaterRepository()
+    updaterRepository.updateSync()
 }

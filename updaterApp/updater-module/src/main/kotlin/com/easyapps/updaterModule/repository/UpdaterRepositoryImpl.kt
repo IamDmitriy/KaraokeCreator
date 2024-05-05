@@ -1,6 +1,12 @@
 package com.easyapps.updaterModule.repository
 
-internal class UpdaterRepositoryImpl : UpdaterRepository {
+import com.easyapps.updaterModule.remoteDataSource.firebase.FirebaseRDS
+import com.easyapps.updaterModule.remoteDataSource.ratesInterface.RatesRDS
+
+internal class UpdaterRepositoryImpl(
+    private val ratesRDS: RatesRDS,
+    private val firebaseRDS: FirebaseRDS
+) : UpdaterRepository {
 
     override fun startUpdateTask() {
         TODO("Not yet implemented")
@@ -11,11 +17,12 @@ internal class UpdaterRepositoryImpl : UpdaterRepository {
     }
 
     override suspend fun updateSync() {
-
-
         // Идём в апишку и получаем данные - через RateApi
         // На выходе мы получаем финальные модельки, то есть весь мапинг будет внутри апишки
         // Теперь грузим всё в фаербэйс сторедж - опять же делаем это через FBRDS
+
+        val rateInfoRemote = ratesRDS.getRateInfo()
+        firebaseRDS.saveRateInfo(rateInfoRemote = rateInfoRemote)
     }
 
 }

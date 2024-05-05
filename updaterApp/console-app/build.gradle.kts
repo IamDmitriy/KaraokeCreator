@@ -14,6 +14,8 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 
     implementation(project(":updaterApp:updater-module"))
+
+    implementation(libs.coroutines.core)
 }
 
 tasks.test {
