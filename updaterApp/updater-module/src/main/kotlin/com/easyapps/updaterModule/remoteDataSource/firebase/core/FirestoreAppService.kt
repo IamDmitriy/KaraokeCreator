@@ -7,12 +7,10 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.cloud.FirestoreClient
 import com.google.firebase.cloud.StorageClient
-import java.io.FileInputStream
+import java.io.InputStream
 
 class FirestoreAppService(
-    appName: String,
-    bucketName: String,
-    val keyPath: String,
+    private val inputStream: InputStream,
     val fbProject: FbProject
 ) {
     val db: Firestore
@@ -20,14 +18,14 @@ class FirestoreAppService(
     val app: FirebaseApp
 
     init {
-        val serviceAccount = FileInputStream(keyPath)
+        val serviceAccount = inputStream
 
         val options: FirebaseOptions = FirebaseOptions.builder()
             .setCredentials(GoogleCredentials.fromStream(serviceAccount))
-            .setStorageBucket(bucketName)
+            .setStorageBucket(fbProject.bucketName)
             .build()
 
-        app = FirebaseApp.initializeApp(options, appName)
+        app = FirebaseApp.initializeApp(options, fbProject.projectName)
 
         db = FirestoreClient.getFirestore(app)
 

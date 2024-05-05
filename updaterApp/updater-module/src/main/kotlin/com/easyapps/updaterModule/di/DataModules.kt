@@ -2,7 +2,7 @@ package com.easyapps.updaterModule.di
 
 import com.easyapps.updaterModule.remoteDataSource.firebase.FirebaseRDSImpl
 import com.easyapps.updaterModule.remoteDataSource.firebase.core.FbProject
-import com.easyapps.updaterModule.remoteDataSource.firebase.core.FirestoreServicesHolder
+import com.easyapps.updaterModule.remoteDataSource.firebase.core.FirestoreAppService
 import com.easyapps.updaterModule.remoteDataSource.ratesCBRImpl.builder.RatesRDSCBRBuilder
 import com.easyapps.updaterModule.repository.UpdaterRepository
 import com.easyapps.updaterModule.repository.UpdaterRepositoryImpl
@@ -16,14 +16,13 @@ private val fbProject = FbProject(
 
 private val firebaseModule = module {
     single {
-        FirestoreServicesHolder(
-            // TODO тут надо подумать как мне запаковать это всё в билд
-            mapOf(
-                fbProject to "/Users/ohapkin/Desktop/M3/6. Programming/ObsidianStorage/11.Tech/02.Проекты/2. Активные/Конвертер валют/Firebase Admin Key/currencyconverter-admin-key.json"
+        this.javaClass.getResourceAsStream("/currencyconverter-admin-key.json")?.let { it1 ->
+            FirestoreAppService(
+                fbProject = fbProject,
+                inputStream = it1
             )
-        )
+        }
     }
-
 }
 
 private val remoteDataSourceModule = module {
@@ -33,8 +32,7 @@ private val remoteDataSourceModule = module {
 
     single {
         FirebaseRDSImpl(
-            firebaseAppService = get<FirestoreServicesHolder>()
-                .getServiceByProject(fbProject = fbProject)
+            firebaseAppService = get()
         )
     }
 

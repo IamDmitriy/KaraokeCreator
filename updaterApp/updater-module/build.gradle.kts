@@ -10,6 +10,11 @@ repositories {
     mavenCentral()
 }
 
+sourceSets.main {
+    kotlin.srcDir("src/local/kotlin")
+    resources.srcDir("src/local/res")
+}
+
 dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 
