@@ -1,22 +1,34 @@
 plugins {
-    alias(libs.plugins.jetbrainsCompose)
-    alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.androidApplication)
+    alias(libs.plugins.jetbrainsCompose)
+    id("org.jetbrains.kotlin.android")
 }
 
 android {
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-    namespace = "com.easyapps.updaterAndroid"
+    namespace = "com.example.updaterandroidapp"
+    compileSdk = 34
 
     defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
-        multiDexEnabled = true
+        applicationId = "com.example.updaterandroidapp"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
     }
 
-    buildFeatures {
-        compose = true
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
     }
 
     compileOptions {
@@ -28,19 +40,56 @@ android {
         targetCompatibility = javaVersion
     }
 
-    dependencies {
-        implementation(compose.ui)
-        implementation(compose.runtime)
-        implementation(compose.foundation)
-        implementation(compose.material)
-        implementation(compose.animation)
-        implementation(compose.components.resources)
-        implementation(compose.components.uiToolingPreview)
-        implementation(compose.uiUtil)
-
-        implementation(libs.compose.ui.tooling.preview)
-        implementation(libs.androidx.activity.compose)
-
-        // implementation(project(":updaterApp:updater-module"))
+    kotlinOptions {
+        jvmTarget = libs.versions.java.get()
     }
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.13"
+    }
+    compileOptions {
+        val javaVersion = JavaVersion.values().find {
+            it.majorVersion == libs.versions.java.get()
+        }!!
+
+        sourceCompatibility = javaVersion
+        targetCompatibility = javaVersion
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            exclude("META-INF/DEPENDENCIES")
+            exclude("META-INF/LICENSE")
+            exclude("META-INF/LICENSE.txt")
+            exclude("META-INF/license.txt")
+            exclude("META-INF/NOTICE")
+            exclude("META-INF/NOTICE.txt")
+            exclude("META-INF/notice.txt")
+            exclude("META-INF/ASL2.0")
+            exclude("META-INF/*.kotlin_module")
+            exclude("META-INF/INDEX.LIST")
+            exclude("META-INF/io.netty.versions.properties")
+        }
+    }
+}
+
+dependencies {
+    implementation(compose.ui)
+    implementation(compose.runtime)
+    implementation(compose.foundation)
+    implementation(compose.material3)
+    implementation(compose.animation)
+    implementation(compose.components.resources)
+    implementation(compose.components.uiToolingPreview)
+    implementation(compose.uiUtil)
+
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.androidx.activity.compose)
+
+    implementation(libs.firebase.adminSdk)
+
+    implementation(project(":updaterApp:updater-module"))
+    //implementation(project(":updaterApp:updater-module-2"))
 }
