@@ -1,5 +1,6 @@
 package com.easyapps.updaterModule.remoteDataSource.firebase.core
 
+import com.easyapps.updaterConsoleApp.remoteDataSource.firebase.core.FirestoreAppService
 import com.google.cloud.storage.BlobId
 import com.google.cloud.storage.BlobInfo
 import java.io.File

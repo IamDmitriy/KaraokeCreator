@@ -1,5 +1,6 @@
-package com.easyapps.updaterModule.remoteDataSource.firebase.core
+package com.easyapps.updaterConsoleApp.remoteDataSource.firebase.core
 
+import com.easyapps.updaterModule.remoteDataSource.firebase.core.FbProject
 import com.google.auth.oauth2.GoogleCredentials
 import com.google.cloud.firestore.Firestore
 import com.google.cloud.storage.Bucket

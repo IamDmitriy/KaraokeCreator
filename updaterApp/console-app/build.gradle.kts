@@ -10,12 +10,25 @@ repositories {
     mavenCentral()
 }
 
+sourceSets.main {
+    kotlin.srcDir("src/local/kotlin")
+    resources.srcDir("src/local/res")
+}
+
 dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 
     implementation(project(":updaterApp:updater-module"))
 
     implementation(libs.coroutines.core)
+
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+
+    implementation(libs.kotlinSerialization)
+
+    implementation(libs.firebase.adminSdk)
+
 }
 
 tasks.test {

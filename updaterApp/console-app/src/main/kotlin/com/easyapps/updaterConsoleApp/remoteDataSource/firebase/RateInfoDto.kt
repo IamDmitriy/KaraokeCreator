@@ -1,4 +1,4 @@
-package com.easyapps.updaterModule.remoteDataSource.firebase
+package com.easyapps.updaterConsoleApp.remoteDataSource.firebase
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
