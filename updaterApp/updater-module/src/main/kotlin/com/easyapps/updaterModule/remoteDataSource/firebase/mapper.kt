@@ -1,7 +1,5 @@
 package com.easyapps.updaterModule.remoteDataSource.firebase
 
-import com.easyapps.updaterConsoleApp.remoteDataSource.firebase.RateInfoDto
-import com.easyapps.updaterConsoleApp.remoteDataSource.firebase.RateItemDto
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.models.RateItemRemote
 

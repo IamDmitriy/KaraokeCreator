@@ -89,6 +89,8 @@ koin-android = { module = "io.insert-koin:koin-android" }
 firebase-android-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-android-bom" }
 firebase-android-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-android-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-android-storage = { module = "com.google.firebase:firebase-storage" }
+firebase-android-storage = { module = "com.firebaseui:firebase-ui-auth" }
 
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsCompose)
+    alias(libs.plugins.google.services)
     id("org.jetbrains.kotlin.android")
 }
 
@@ -9,7 +10,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.updaterandroidapp"
+        applicationId = "com.easyapps.updaterAndroidApp"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -88,8 +89,17 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.androidx.activity.compose)
 
-    implementation(libs.firebase.adminSdk)
-
     implementation(project(":updaterApp:updater-module"))
-    //implementation(project(":updaterApp:updater-module-2"))
+
+    implementation(libs.koin.core)
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+
+    implementation(platform(libs.firebase.android.bom))
+    implementation(libs.firebase.android.storage)
+
+    implementation(libs.kotlinSerialization)
+
+    implementation(libs.coroutines.core)
+    implementation(libs.coroutines.android)
 }
