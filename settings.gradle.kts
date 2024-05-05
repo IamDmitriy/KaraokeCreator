@@ -30,5 +30,6 @@ dependencyResolutionManagement {
 
 include(
     ":composeApp",
-    ":updaterApp:app"
+    ":updaterApp:console-app", // мб есть смысл назвать типо admin app
+    ":updaterApp:updater-module"
 )
