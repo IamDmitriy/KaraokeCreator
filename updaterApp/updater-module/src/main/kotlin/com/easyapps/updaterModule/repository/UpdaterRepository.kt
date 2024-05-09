@@ -3,6 +3,7 @@ package com.easyapps.updaterModule.repository
 interface UpdaterRepository {
     fun setSettings(settings: UpdaterSettings)
     fun startUpdateTask()
-    suspend fun updateSync()
+
     fun updateAsync()
+    suspend fun updateSync()
 }

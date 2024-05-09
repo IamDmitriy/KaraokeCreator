@@ -46,6 +46,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.13"
@@ -93,7 +94,7 @@ dependencies {
 
     implementation(libs.koin.core)
     implementation(libs.koin.android)
-    implementation(libs.koin.compose)
+    implementation(libs.koin.android.compose)
 
     implementation(platform(libs.firebase.android.bom))
     implementation(libs.firebase.android.storage)
@@ -103,4 +104,5 @@ dependencies {
 
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
+    implementation(libs.androidx.work.runtime.ktx)
 }
