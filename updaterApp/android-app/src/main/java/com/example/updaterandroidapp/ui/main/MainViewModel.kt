@@ -7,8 +7,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequest
+import androidx.work.PeriodicWorkRequest.Companion.MIN_PERIODIC_INTERVAL_MILLIS
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import com.example.updaterandroidapp.core.utils.Logger
+import com.example.updaterandroidapp.models.WORKER_DEBUG_TAG
 import com.example.updaterandroidapp.service.UpdateRatesWorker
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +26,7 @@ class MainViewModel(
 ) : ViewModel(), MainScreenListener {
 
     companion object {
-        private const val WORK_REQUEST_ID = "UpdateRatesTask"
+        private const val UNIQUE_TASK_NAME = "UpdateRatesTask"
 
         private const val UUID_KEY = "update_rates_worker_uuid"
     }
@@ -33,7 +36,11 @@ class MainViewModel(
     private val workManager = WorkManager.getInstance(application)
 
     val uiStateFlow: StateFlow<MainUiState> =
-        workManager.getWorkInfoByIdFlow(uuid).map { workInfo: WorkInfo? ->
+        workManager.getWorkInfosForUniqueWorkFlow(UNIQUE_TASK_NAME).map { workInfos ->
+            Logger.log("workInfos =$workInfos", WORKER_DEBUG_TAG)
+
+            val workInfo = workInfos.firstOrNull()
+
             // Как я понимаю задача не создана
             if (workInfo == null) {
                 return@map MainUiState.default
@@ -70,27 +77,27 @@ class MainViewModel(
         )
 
     override fun onButtonClicked() {
-        val workInfo = workManager.getWorkInfoById(uuid).get()
-
-        val myWorkRequest = PeriodicWorkRequest.Builder(
-            workerClass = UpdateRatesWorker::class.java,
-            repeatInterval = 1,
-            repeatIntervalTimeUnit = TimeUnit.MINUTES
-        )
-            .setInitialDelay(0, TimeUnit.MINUTES)
-            .setId(uuid)
-            .build()
+        val workInfo = workManager
+            .getWorkInfosForUniqueWork(UNIQUE_TASK_NAME)
+            .get()
+            .firstOrNull()
 
         if (workInfo == null || workInfo.state == WorkInfo.State.CANCELLED) {
+            val myWorkRequest = PeriodicWorkRequest.Builder(
+                workerClass = UpdateRatesWorker::class.java,
+                repeatInterval = MIN_PERIODIC_INTERVAL_MILLIS,
+                repeatIntervalTimeUnit = TimeUnit.MILLISECONDS
+            ).build()
+
             workManager.enqueueUniquePeriodicWork(
-                "update task",
+                UNIQUE_TASK_NAME,
                 ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
                 myWorkRequest
             )
             return
         }
 
-        workManager.cancelWorkById(uuid)
+        workManager.cancelUniqueWork(UNIQUE_TASK_NAME)
     }
 
     private fun getUUID(): UUID {

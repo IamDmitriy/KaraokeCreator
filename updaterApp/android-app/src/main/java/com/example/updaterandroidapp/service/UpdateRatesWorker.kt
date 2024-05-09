@@ -4,40 +4,35 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
-import androidx.work.CoroutineWorker
-import androidx.work.ListenableWorker
+import androidx.work.Worker
 import androidx.work.WorkerParameters
 import com.easyapps.updaterModule.UpdaterModuleApp
+import com.example.updaterandroidapp.R
 import com.example.updaterandroidapp.core.utils.Logger
+import com.example.updaterandroidapp.core.utils.hasPermission
 import com.example.updaterandroidapp.models.WORKER_DEBUG_TAG
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.withContext
 
 class UpdateRatesWorker(
     private val context: Context,
     params: WorkerParameters
-) : CoroutineWorker(
+) : Worker(
     /* context = */ context,
     /* workerParams = */ params
 ) {
 
-    override suspend fun doWork(): Result {
-        return withContext(Dispatchers.IO + Job()) {
-            try {
-                Logger.log("doWork", WORKER_DEBUG_TAG)
-                UpdaterModuleApp.getUpdaterRepository().updateSync()
-                sendNotification(context, "Успех")
-                Result.success()
-            } catch (throwable: Throwable) {
-                Logger.log(throwable, WORKER_DEBUG_TAG)
-                sendNotification(context, "Ошибка: ${throwable.message}")
-                Result.failure()
-            }
+    override fun doWork(): Result {
+        sendNotification(context, "start")
+        Logger.log("doWork", WORKER_DEBUG_TAG)
+        return try {
+            UpdaterModuleApp.getUpdaterRepository().updateAsync()
+            sendNotification(context, "Успех")
+            Result.success()
+        } catch (throwable: Throwable) {
+            Logger.log(throwable, WORKER_DEBUG_TAG)
+            sendNotification(context, "Ошибка: ${throwable.message}")
+            Result.failure()
         }
     }
 
@@ -65,17 +60,12 @@ class UpdateRatesWorker(
         // Построение уведомления
         val notification = NotificationCompat.Builder(context, channelId)
             .setContentText(message)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
 
         // Отображение уведомления
         notificationManager.notify(notificationId, notification)
-    }
-
-    fun Context.hasPermission(permission: String): Boolean {
-        return ContextCompat.checkSelfPermission(
-            this, permission
-        ) == PackageManager.PERMISSION_GRANTED
     }
 
 }

@@ -89,19 +89,19 @@ ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "k
 koin-android = { module = "io.insert-koin:koin-android" }
 koin-android-compose = { module = "io.insert-koin:koin-androidx-compose" }
 
-
 firebase-android-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-android-bom" }
 firebase-android-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-android-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-android-storage = { module = "com.google.firebase:firebase-storage" }
 firebase-android-auth = { module = "com.google.firebase:firebase-auth" }
 
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
+
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }
 
 # Desktop
 firebase-adminSdk = { group = "com.google.firebase", name = "firebase-admin", version.ref = "firebaseAdmin" }
-androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
 
 [plugins]
 # Common
