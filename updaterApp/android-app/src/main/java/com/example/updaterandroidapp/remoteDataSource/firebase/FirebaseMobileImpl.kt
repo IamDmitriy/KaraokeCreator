@@ -6,17 +6,24 @@ import com.easyapps.updaterModule.remoteDataSource.firebase.toRateInfoDto
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.storage.FirebaseStorage
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
 
+@OptIn(ExperimentalSerializationApi::class)
+private val json1 = Json {
+    explicitNulls = false
+}
+
 class FirebaseMobileImpl(
     private val firebaseAuth: FirebaseAuth,
     private val firebaseStorage: FirebaseStorage
 ) : FirebaseRDS {
 
+    @OptIn(ExperimentalSerializationApi::class)
     override suspend fun saveRateInfo(rateInfoRemote: RateInfoRemote) {
         if (firebaseAuth.currentUser == null) {
             suspendCoroutine { continuation ->
@@ -39,7 +46,7 @@ class FirebaseMobileImpl(
             System.currentTimeMillis().toString() + ".json"
         )
         val dtoModel = rateInfoRemote.toRateInfoDto()
-        val json = Json.encodeToJsonElement(dtoModel).toString()
+        val json = json1.encodeToJsonElement(dtoModel).toString()
         val byteArray = json.toByteArray(Charsets.UTF_8)
 
         suspendCoroutine { continuation ->

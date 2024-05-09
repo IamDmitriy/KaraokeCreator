@@ -1,6 +1,8 @@
 package com.easyapps.currencyConverter.core.common.textWrapper
 
+import kotlinx.serialization.Serializable
 
-interface TextWrapper {
-    fun unwrap(): String
+@Serializable
+sealed class TextWrapper {
+    abstract fun unwrap(): String
 }

@@ -1,14 +1,14 @@
-package com.example.olimpcasino.core.ui.textWrapper
+package com.easyapps.currencyConverter.core.common.textWrapper
 
-import com.easyapps.currencyConverter.core.common.textWrapper.TextWrapper
-import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class MultiTextWrapper(
     private val prefix: TextWrapper = EmptyTextWrapper,
     private val postfix: TextWrapper = EmptyTextWrapper,
     private val separator: TextWrapper = " ".toTextWrapper(),
     private val textWrappers: List<TextWrapper>
-) : TextWrapper {
+) : TextWrapper() {
 
     override fun unwrap(): String {
         //skip blank and empty texts

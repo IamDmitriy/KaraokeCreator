@@ -1,8 +1,9 @@
-package com.example.olimpcasino.core.ui.textWrapper
+package com.easyapps.currencyConverter.core.common.textWrapper
 
-import com.easyapps.currencyConverter.core.common.textWrapper.TextWrapper
+import kotlinx.serialization.Serializable
 
-object EmptyTextWrapper : TextWrapper {
+@Serializable
+object EmptyTextWrapper : TextWrapper() {
     override fun unwrap(): String {
         return ""
     }

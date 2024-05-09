@@ -6,5 +6,6 @@ import kotlinx.serialization.Serializable
 data class RateInfoRemote(
     val base: RateItemRemote,
     val lastUpdateMs: Long,
+    val lastRequestMs: Long,
     val rateItemsRemote: List<RateItemRemote>
 )

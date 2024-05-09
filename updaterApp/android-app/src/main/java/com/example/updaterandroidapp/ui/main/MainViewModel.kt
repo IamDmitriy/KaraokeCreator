@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequest
-import androidx.work.PeriodicWorkRequest.Companion.MIN_PERIODIC_INTERVAL_MILLIS
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.example.updaterandroidapp.core.utils.Logger
@@ -85,8 +84,8 @@ class MainViewModel(
         if (workInfo == null || workInfo.state == WorkInfo.State.CANCELLED) {
             val myWorkRequest = PeriodicWorkRequest.Builder(
                 workerClass = UpdateRatesWorker::class.java,
-                repeatInterval = MIN_PERIODIC_INTERVAL_MILLIS,
-                repeatIntervalTimeUnit = TimeUnit.MILLISECONDS
+                repeatInterval = 1,
+                TimeUnit.HOURS
             ).build()
 
             workManager.enqueueUniquePeriodicWork(

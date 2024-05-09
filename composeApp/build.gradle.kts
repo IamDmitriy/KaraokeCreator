@@ -54,6 +54,8 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.client.serialization.kotlinx.json)
+            implementation(libs.ktor.logging)
+            implementation(libs.loggingNapier)
 
             // DI
             implementation(project.dependencies.platform(libs.koin.bom))
@@ -68,6 +70,7 @@ kotlin {
             api(libs.gitlive.firebase.kotlin.crashlytics)
             api(libs.gitlive.firebase.kotlin.remoteConfig)
             api(libs.gitlive.firebase.kotlin.storage)
+
         }
 
         androidMain.dependencies {
@@ -79,8 +82,8 @@ kotlin {
             implementation(libs.koin.android)
 
             implementation(project.dependencies.platform(libs.firebase.android.bom))
-            implementation(dependencyNotation = libs.firebase.android.analytics)
-            implementation(dependencyNotation = libs.firebase.android.crashlytics)
+            implementation(libs.firebase.android.analytics)
+            implementation(libs.firebase.android.crashlytics)
 
         }
 

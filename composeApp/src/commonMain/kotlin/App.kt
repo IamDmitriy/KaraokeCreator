@@ -1,10 +1,33 @@
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import com.easyapps.currencyConverter.ui.rates.RatesScreen
 import com.easyapps.currencyConverter.ui.theme.MainTheme
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun App() {
+
+    ComposeBridge.create()
+
     MainTheme {
         RatesScreen()
     }
+}
+
+object ComposeBridge {
+
+    @OptIn(ExperimentalResourceApi::class)
+    val mutableState: MutableState<StringResource?> = mutableStateOf(null)
+    val result: MutableState<String?> = mutableStateOf(null)
+
+    @OptIn(ExperimentalResourceApi::class)
+    @Composable
+    fun create() {
+        val strRes = mutableState.value
+        result.value = strRes?.let { stringResource(it) }
+    }
+
 }

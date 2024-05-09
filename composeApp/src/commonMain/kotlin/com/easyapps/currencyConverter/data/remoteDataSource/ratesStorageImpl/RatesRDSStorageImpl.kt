@@ -1,5 +1,7 @@
 package com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl
 
+import com.easyapps.currencyConverter.core.common.jsonSerializer
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import dev.gitlive.firebase.storage.FirebaseStorage
@@ -13,11 +15,13 @@ class RatesRDSStorageImpl(
 ) : RatesRDS {
 
     override suspend fun getRateInfo(): RateInfoRemote {
+        log("Запрос в фб сторедж")
         val items = firebaseStorage
             .reference("currencyRate")
             .listAll()
             .items
 
+        log("результат = $items")
         if (items.isEmpty()) throw Exception("Collection is empty")
 
         // Ищем самый свежий файл
@@ -29,11 +33,12 @@ class RatesRDSStorageImpl(
             it.name.equals(other = maxName, ignoreCase = true)
         } ?: throw Exception()
 
-
-        val response: RateInfoResponse = client.get(
+        val response: String = client.get(
             item.getDownloadUrl()
         ).body()
 
-        return response.toRateInfoRemote()
+        val result = jsonSerializer.decodeFromString<RateInfoResponse>(response).toRateInfoRemote()
+
+        return result
     }
 }

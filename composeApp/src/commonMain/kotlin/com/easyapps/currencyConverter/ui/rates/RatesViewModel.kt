@@ -8,11 +8,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
+import com.easyapps.currencyConverter.core.common.textWrapper.StringResTextWrapper
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
+import currencyconverter.composeapp.generated.resources.Res
+import currencyconverter.composeapp.generated.resources.app_name
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,9 +29,10 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import org.jetbrains.compose.resources.ExperimentalResourceApi
 import kotlin.coroutines.CoroutineContext
 
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, ExperimentalResourceApi::class)
 class RatesViewModel(
     private val ratesRepository: RatesRepository
 ) : RatesScreenListener, CoroutineScope {
@@ -92,6 +96,10 @@ class RatesViewModel(
         )
 
     init {
+        val tw = StringResTextWrapper(Res.string.app_name)
+        val result = tw.unwrap()
+        log("$result", "TEXT_WRAPPER_DEBUG_TAG")
+
         loadData()
         val mainCoroutineScope = CoroutineScope(
             context = Dispatchers.Main + Job()

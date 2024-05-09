@@ -1,7 +1,5 @@
 package com.easyapps.currencyConverter.core.common.textWrapper
 
-import com.example.olimpcasino.core.ui.textWrapper.EmptyTextWrapper
-
 fun String?.toTextWrapper(): TextWrapper {
     this ?: return EmptyTextWrapper
     return StringText(text = this)

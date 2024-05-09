@@ -6,13 +6,15 @@ import com.easyapps.currencyConverter.data.repository.language.LanguageRepositor
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.remoteconfig.remoteConfig
+import dev.gitlive.firebase.storage.FirebaseStorage
 import dev.gitlive.firebase.storage.storage
 import org.koin.dsl.module
 
 private val otherModule = module {
-    single {
+    single<FirebaseStorage> {
         Firebase.storage
     }
+
     single {
         Firebase.remoteConfig
     }
@@ -47,4 +49,7 @@ private val repositoryModule = module {
     }
 }
 
-val dataModules = localDataSourceModule + remoteDataSourceModule + repositoryModule
+val dataModules = localDataSourceModule +
+        remoteDataSourceModule +
+        repositoryModule +
+        otherModule
