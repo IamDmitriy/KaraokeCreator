@@ -1,8 +1,10 @@
 package com.example.updaterandroidapp.remoteDataSource.firebase
 
+import LocalConstants
 import com.easyapps.updaterModule.remoteDataSource.firebase.FirebaseRDS
 import com.easyapps.updaterModule.remoteDataSource.firebase.toRateInfoDto
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.models.RateInfoRemote
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.encodeToJsonElement
@@ -11,10 +13,28 @@ import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
 
 class FirebaseMobileImpl(
+    private val firebaseAuth: FirebaseAuth,
     private val firebaseStorage: FirebaseStorage
 ) : FirebaseRDS {
 
     override suspend fun saveRateInfo(rateInfoRemote: RateInfoRemote) {
+        if (firebaseAuth.currentUser == null) {
+            suspendCoroutine { continuation ->
+                firebaseAuth.signInWithEmailAndPassword(
+                    LocalConstants.FB_EMAIL,
+                    LocalConstants.FB_PASSWORD
+                ).addOnCompleteListener {
+                    if (it.isSuccessful) {
+                        continuation.resume(Unit)
+                    } else {
+                        continuation.resumeWithException(
+                            it.exception ?: Exception("Что-то пошло не так при авторизации")
+                        )
+                    }
+                }
+            }
+        }
+
         val ref = firebaseStorage.getReference("currencyRate").child(
             System.currentTimeMillis().toString() + ".json"
         )

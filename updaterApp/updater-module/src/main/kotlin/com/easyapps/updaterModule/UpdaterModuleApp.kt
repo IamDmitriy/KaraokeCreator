@@ -8,6 +8,9 @@ import org.koin.core.module.Module
 
 object UpdaterModuleApp {
 
+    // TODO мб лучше нормальными парамтерами передеавать сюда
+    // реализцаии и потом тут создавать койн модуль
+    // а то так вообще не понятно
     fun init(koinModule: Module) {
         startKoin {
             modules(appModules + koinModule)

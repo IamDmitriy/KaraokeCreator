@@ -23,8 +23,6 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.client.serialization.kotlinx.json)
 
-    implementation(libs.firebase.adminSdk)
-
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
 }

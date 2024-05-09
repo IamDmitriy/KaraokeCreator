@@ -97,6 +97,7 @@ dependencies {
 
     implementation(platform(libs.firebase.android.bom))
     implementation(libs.firebase.android.storage)
+    implementation(libs.firebase.android.auth)
 
     implementation(libs.kotlinSerialization)
 

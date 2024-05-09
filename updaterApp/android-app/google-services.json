@@ -26,9 +26,9 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:73e6d3d88108af5a47fc3a",
+        "mobilesdk_app_id": "1:482267256399:android:bca897cde26865e147fc3a",
         "android_client_info": {
-          "package_name": "com.example.updaterandroidapp"
+          "package_name": "com.easyapps.updaterAndroidApp"
         }
       },
       "oauth_client": [],
