@@ -109,34 +109,6 @@ class RatesViewModel(
             cancel()
         }
 
-        /*       var job: Job? = null
-               job = ratesRepository.rateInfoResourceFlow.onEach {
-                   log("new status = $it", STORAGE_DEBUG_TAG)
-                   when (it.status) {
-                       ResourceStatus.LOADING -> Unit
-                       ResourceStatus.ERROR,
-                       ResourceStatus.SUCCESS -> {
-                           newBaseCurrencyValue(
-                               newValue = it.requireData().baseCurrency.value.toString()
-                           )
-                           snapshotFlow {
-                               baseCurrencyInputValue
-                           }.debounce(200)
-                               .mapLatest { value ->
-                                   if (ratesRepository.successRatesInfoData != null) {
-                                       val cleanValue = value.removeSuffix(".").toDoubleOrNull() ?: 0.0
-                                       ratesRepository.newBaseCurrencyValue(
-                                           newValue = cleanValue
-                                       )
-                                   }
-                               }.launchIn(
-                                   scope = mainCoroutineScope
-                               )
-                           job?.cancel()
-                       }
-                   }
-               }.launchIn(this)
-               */
         snapshotFlow {
             searchQueryInputValue
         }.debounce(200)

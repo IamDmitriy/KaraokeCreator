@@ -45,7 +45,7 @@ kotlin {
             implementation(libs.kstore.file)
 
             // Работа с датой и временем
-            implementation(libs.kotlinx.datetime)
+            implementation(libs.datetime)
 
             // Корутины
             implementation(libs.coroutines.core)

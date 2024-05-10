@@ -13,6 +13,7 @@ import com.example.updaterandroidapp.R
 import com.example.updaterandroidapp.core.utils.Logger
 import com.example.updaterandroidapp.core.utils.hasPermission
 import com.example.updaterandroidapp.models.WORKER_DEBUG_TAG
+import kotlin.random.Random
 
 class UpdateRatesWorker(
     private val context: Context,
@@ -43,7 +44,7 @@ class UpdateRatesWorker(
         if (!context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)) return
 
         val channelId = "channel_id"
-        val notificationId = 1
+        val notificationId = Random.nextInt()
         val notificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 

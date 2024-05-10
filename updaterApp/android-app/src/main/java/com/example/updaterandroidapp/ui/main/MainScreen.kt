@@ -65,9 +65,8 @@ private fun MainScreenContent(
         }
 
         Text(text = "Состояние: ${uiState.state}")
-        Text(text = "Последнее обновление: ${uiState.lastUpdate}")
-
-
+        Text(text = "Последнее обновление: ${uiState.lastUpdateDateText}")
+        Text(text = "Следующее обновление: ${uiState.nextUpdateDateText}")
 
         Button(
             enabled = uiState.buttonEnabled,

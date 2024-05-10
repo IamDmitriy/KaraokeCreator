@@ -6,7 +6,7 @@ junit = "4.13.2"
 kotlin = "1.9.23"
 kstore = "0.7.2"
 coroutines = "1.8.0"
-kotlinx-date-time = "0.6.0-RC.2"
+date-time = "0.6.0-RC.2"
 ktor-client = "2.3.10"
 koin-bom = "3.5.6"
 bignum = "0.3.8"
@@ -55,7 +55,7 @@ kstore-file = { module = "io.github.xxfast:kstore-file", version.ref = "kstore" 
 
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-date-time" }
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "date-time" }
 
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor-client" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor-client" }
