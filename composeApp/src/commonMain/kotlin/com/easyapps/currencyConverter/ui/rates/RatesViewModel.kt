@@ -8,20 +8,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
-import com.easyapps.currencyConverter.core.common.textWrapper.StringResTextWrapper
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
-import currencyconverter.composeapp.generated.resources.Res
-import currencyconverter.composeapp.generated.resources.app_name
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
@@ -49,45 +45,79 @@ class RatesViewModel(
     val uiStateFlow: StateFlow<RatesScreenUiState> =
         ratesRepository.rateInfoResourceFlow.map { ratesInfoResource ->
             log(ratesInfoResource)
+
             when (ratesInfoResource.status) {
-                ResourceStatus.ERROR -> RatesScreenUiState.Error(
-                    errorText = (ratesInfoResource.error?.message ?: "Unknown error").apply {
-                        log(this)
+                ResourceStatus.ERROR -> {
+                    // TODO на время тестов пусть будет ошибка, потом можно открывать экран
+                    // может показывать какую то ошибку что там в фоне были проблемы с загрузкой
+                    /*  if (ratesInfoResource.data == null) {
+                          return@map RatesScreenUiState.Error(
+                              errorText = (
+                                      ratesInfoResource
+                                          .error
+                                          ?.message
+                                          ?: "Unknown error"
+                                      )
+                          )
+                      }*/
+                    return@map RatesScreenUiState.Error(
+                        errorText = (
+                                ratesInfoResource
+                                    .error
+                                    ?.message
+                                    ?: "Unknown error"
+                                )
+                    )
+
+                }
+
+                ResourceStatus.LOADING -> {
+                    if (ratesInfoResource.data == null) {
+                        return@map RatesScreenUiState.Loading
                     }
+                }
+
+                ResourceStatus.SUCCESS -> Unit
+            }
+
+            val data = ratesInfoResource.data
+            return@map if (data != null) {
+                val successData = mapper.mapSuccess(
+                    ratesInfoData = data
                 )
 
-                ResourceStatus.LOADING -> RatesScreenUiState.Loading
-                ResourceStatus.SUCCESS -> {
-                    val data = ratesInfoResource.requireData()
-                    val successData = mapper.mapSuccess(
-                        ratesInfoData = data
+                // Запускаем флоу на обсёрф
+                if (baseCurrencyInputValue == null) {
+                    newBaseCurrencyValue(
+                        newValue = successData.baseRateItemUiState.value.takeIf {
+                            it != "0"
+                        } ?: ""
                     )
-                    if (baseCurrencyInputValue == null) {
-                        newBaseCurrencyValue(
-                            newValue = successData.baseRateItemUiState.value.takeIf {
-                                it != "0"
-                            } ?: ""
+                    val mainCoroutineScope = CoroutineScope(
+                        context = Dispatchers.Main + Job()
+                    )
+
+                    snapshotFlow {
+                        baseCurrencyInputValue
+                    }.debounce(200)
+                        .mapLatest { value ->
+                            if (ratesRepository.successRatesInfoData != null) {
+                                val cleanValue = value
+                                    ?.removeSuffix(".")
+                                    ?.toDoubleOrNull()
+                                    ?: 0.0
+                                ratesRepository.newBaseCurrencyValue(
+                                    newValue = cleanValue
+                                )
+                            }
+                        }.launchIn(
+                            scope = mainCoroutineScope
                         )
-                        val mainCoroutineScope = CoroutineScope(
-                            context = Dispatchers.Main + Job()
-                        )
-                        snapshotFlow {
-                            baseCurrencyInputValue
-                        }.debounce(200)
-                            .mapLatest { value ->
-                                if (ratesRepository.successRatesInfoData != null) {
-                                    val cleanValue =
-                                        value?.removeSuffix(".")?.toDoubleOrNull() ?: 0.0
-                                    ratesRepository.newBaseCurrencyValue(
-                                        newValue = cleanValue
-                                    )
-                                }
-                            }.launchIn(
-                                scope = mainCoroutineScope
-                            )
-                    }
-                    successData
                 }
+
+                successData
+            } else {
+                RatesScreenUiState.Loading
             }
         }.stateIn(
             scope = this,
@@ -96,18 +126,11 @@ class RatesViewModel(
         )
 
     init {
-        val tw = StringResTextWrapper(Res.string.app_name)
-        val result = tw.unwrap()
-        log("$result", "TEXT_WRAPPER_DEBUG_TAG")
-
         loadData()
+
         val mainCoroutineScope = CoroutineScope(
             context = Dispatchers.Main + Job()
         )
-
-        ratesRepository.rateInfoResourceFlow.map {
-            cancel()
-        }
 
         snapshotFlow {
             searchQueryInputValue

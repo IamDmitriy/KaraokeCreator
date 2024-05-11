@@ -2,6 +2,7 @@ package com.easyapps.currencyConverter.core.common.textWrapper
 
 import ComposeBridge
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
 
@@ -10,11 +11,10 @@ data class StringResTextWrapper(private val res: StringResource) : TextWrapper()
 
     @OptIn(ExperimentalResourceApi::class)
     override fun unwrap(): String {
-        log("$res", "TEXT_WRAPPER_DEBUG_TAG")
-        ComposeBridge.mutableState.value = res
-        return ComposeBridge.result.value.apply {
-            log("$this", "TEXT_WRAPPER_DEBUG_TAG")
-        } ?: ""
+        ComposeBridge.stringResorceState.value = res
+        val result = ComposeBridge.stringValue.value ?: ""
+        log("unwrap res = $res result stringValue = $result", TEXT_WRAPPER_DEBUG_TAG)
+        return result
     }
 
 }

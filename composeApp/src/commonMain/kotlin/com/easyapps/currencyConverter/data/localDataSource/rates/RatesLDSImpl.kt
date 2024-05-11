@@ -1,12 +1,9 @@
 package com.easyapps.currencyConverter.data.localDataSource.rates
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
-import com.easyapps.currencyConverter.core.common.textWrapper.LangMapTextWrapper
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.SavableModel
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.RateSavableModel
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
 import io.github.xxfast.kstore.KStore
@@ -33,19 +30,7 @@ class RatesLDSImpl(
 
     private val mutex = Mutex()
 
-    private val staticModels = listOf(
-        StaticModel(
-            code = "RUB",
-            nameTW = LangMapTextWrapper(
-                langMap = mapOf(
-                    "ru" to "Российский рубль",
-                    "en" to "Russian ruble"
-                )
-            )
-        )
-    )
-
-    private val savableModelsStore: KStore<List<SavableModel>> = storeOf(
+    private val rateSavableModelsStore: KStore<List<RateSavableModel>> = storeOf(
         file = (storageDirProvider.storageDir + "/RatesLDSImpl_savableModels").toPath()
     )
     private val cachedRateInfoRemoteStore: KStore<RateInfoRemote> = storeOf(
@@ -59,7 +44,7 @@ class RatesLDSImpl(
         default = 1.0
     )
 
-    private val savedModelsFlow: Flow<List<SavableModel>> = savableModelsStore
+    override val rateSavableModelList: Flow<List<RateSavableModel>> = rateSavableModelsStore
         .updatesOrEmpty
         .stateIn(
             scope = this,
@@ -89,28 +74,6 @@ class RatesLDSImpl(
     override val cachedRateInfoRemoteFlow: Flow<RateInfoRemote?> = cachedRateInfoRemoteStore
         .updates
 
-    override val localCurrenciesFlow: Flow<List<CurrencyLocal>> =
-        savedModelsFlow.map { savableModelList ->
-            val result = mutableListOf<CurrencyLocal>()
-
-            savableModelList.forEach { savableModel ->
-                val staticModel = staticModels.find {
-                    it.code.equals(other = savableModel.code, ignoreCase = true)
-                }
-
-                result.add(
-                    CurrencyLocal(
-                        code = savableModel.code,
-                        pinnedOrder = savableModel.pinnedOrder,
-                        nameTW = staticModel?.nameTW,
-                        isPinned = savableModel.isPinned
-                    )
-                )
-            }
-
-            result
-        }
-
     override fun saveBaseCurrencyCode(code: String) {
         launch { baseCurrencyCodeStore.set(value = code) }
     }
@@ -128,7 +91,7 @@ class RatesLDSImpl(
     override fun switchPinCurrency(code: String) {
         launch {
             mutex.withLock { // Возможно тут мутекс не нужен
-                savableModelsStore.update { curList ->
+                rateSavableModelsStore.update { curList ->
                     val newList = curList?.toMutableList() ?: mutableListOf()
                     val oldModel = newList.find {
                         it.code.equals(other = code, ignoreCase = true)
@@ -138,7 +101,7 @@ class RatesLDSImpl(
                         newList.remove(oldModel)
                     } else {
                         newList.add(
-                            SavableModel(
+                            RateSavableModel(
                                 code = code,
                                 isPinned = true,
                                 pinnedOrder = -1
@@ -162,7 +125,7 @@ class RatesLDSImpl(
     ) {
         launch {
             mutex.withLock {
-                savableModelsStore.update { l ->
+                rateSavableModelsStore.update { l ->
                     val oldList = l ?: emptyList()
                     val insteadOfModel = oldList.find {
                         it.code.equals(
@@ -193,7 +156,7 @@ class RatesLDSImpl(
     ) {
         launch {
             mutex.withLock {
-                savableModelsStore.update { l ->
+                rateSavableModelsStore.update { l ->
                     val oldList = l ?: emptyList()
 
                     reorderList(
@@ -213,10 +176,10 @@ class RatesLDSImpl(
     }
 
     private fun reorderList(
-        oldList: List<SavableModel>,
+        oldList: List<RateSavableModel>,
         code: String,
         newOrder: Int
-    ): List<SavableModel> {
+    ): List<RateSavableModel> {
         var newList = oldList.toMutableList()
         val oldModel = newList.find {
             it.code.equals(other = code, ignoreCase = true)

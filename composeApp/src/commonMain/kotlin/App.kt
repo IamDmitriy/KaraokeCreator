@@ -1,7 +1,9 @@
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.RatesScreen
 import com.easyapps.currencyConverter.ui.theme.MainTheme
 import currencyconverter.composeapp.generated.resources.Res
@@ -13,10 +15,9 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {
+    log("В компоуз функции: ${stringResource(Res.string.app_name)}", TEXT_WRAPPER_DEBUG_TAG)
 
-    log(stringResource(Res.string.app_name), "TEXT_WRAPPER_DEBUG_TAG")
-
-    //ComposeBridge.create()
+    ComposeBridge.create()
 
     MainTheme {
         RatesScreen()
@@ -26,16 +27,17 @@ fun App() {
 object ComposeBridge {
 
     @OptIn(ExperimentalResourceApi::class)
-    val mutableState: MutableState<StringResource?> = mutableStateOf(null)
-    val result: MutableState<String?> = mutableStateOf(null)
+    val stringResorceState: MutableState<StringResource?> = mutableStateOf(null)
+
+    val stringValue: MutableState<String?> = mutableStateOf(null)
 
     @OptIn(ExperimentalResourceApi::class)
     @Composable
     fun create() {
-        val strRes = mutableState.value
-        result.value = strRes?.let { stringResource(it) }.apply {
-            log("strRes на ui = $this", "TEXT_WRAPPER_DEBUG_TAG")
-        }
+        val strRes by stringResorceState
+        val string = strRes?.let { stringResource(it) } ?: ""
+        stringValue.value = string
+        log("В бридже strRes = $strRes и stringValue = $stringValue", TEXT_WRAPPER_DEBUG_TAG)
     }
 
 }

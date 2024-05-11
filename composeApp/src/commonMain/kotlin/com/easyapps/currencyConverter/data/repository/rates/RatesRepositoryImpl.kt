@@ -7,7 +7,8 @@ import com.easyapps.currencyConverter.core.common.resource.successData
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.onFailureWithoutCancellationException
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.RateSavableModel
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.staticModels
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
@@ -40,20 +41,22 @@ class RatesRepositoryImpl(
     @Suppress("UNCHECKED_CAST")
     override val rateInfoResourceFlow: StateFlow<Resource<RatesInfoData>> = combine(
         rateInfoRemoteFlow,
-        ratesLDS.localCurrenciesFlow,
+        ratesLDS.rateSavableModelList,
         ratesLDS.cachedRateInfoRemoteFlow,
         ratesLDS.baseCurrencyCodeFlow,
         ratesLDS.baseCurrencyValueFlow,
         searchQueryFlow
     ) { array ->
         val rateInfoRemoteResource = array[0] as Resource<RateInfoRemote>
-        val localCurrencies = array[1] as List<CurrencyLocal>
+        val rateSavableModelList = array[1] as List<RateSavableModel>
         val cachedRateInfoRemote = array[2] as RateInfoRemote?
         val baseCurrencyCode = array[3] as String?
         val baseCurrencyValue = array[4] as Double?
         val searchQuery = array[5] as String
 
         log("RatesRepositoryImpl array baseCurrencyValue = $baseCurrencyValue", STORAGE_DEBUG_TAG)
+        // Надо чтоб поле для инита точно загрузилось
+        // поэтому на ui кидаем кэш без данных чтобы точно загурзилось
         baseCurrencyValue ?: return@combine Resource.loading<RatesInfoData>(data = null)
 
         val resource: Resource<RatesInfoData> = when (rateInfoRemoteResource.status) {
@@ -61,11 +64,12 @@ class RatesRepositoryImpl(
                 throwable = rateInfoRemoteResource.requireError(),
                 data = cachedRateInfoRemote?.let {
                     mapper.mapSuccessData(
-                        localCurrencies = localCurrencies,
                         baseCurrencyCode = baseCurrencyCode,
                         rateInfoRemote = it,
                         baseCurrencyValue = baseCurrencyValue,
-                        searchQuery = searchQuery
+                        searchQuery = searchQuery,
+                        staticModels = staticModels,
+                        rateSavableModelList = rateSavableModelList
                     )
                 }
             )
@@ -73,11 +77,12 @@ class RatesRepositoryImpl(
             ResourceStatus.LOADING -> Resource.loading(
                 data = cachedRateInfoRemote?.let {
                     mapper.mapSuccessData(
-                        localCurrencies = localCurrencies,
                         baseCurrencyCode = baseCurrencyCode,
                         rateInfoRemote = it,
                         baseCurrencyValue = baseCurrencyValue,
-                        searchQuery = searchQuery
+                        searchQuery = searchQuery,
+                        staticModels = staticModels,
+                        rateSavableModelList = rateSavableModelList
                     )
                 }
             )
@@ -86,11 +91,12 @@ class RatesRepositoryImpl(
                 val rateInfoRemote = rateInfoRemoteResource.requireData()
 
                 val successData = mapper.mapSuccessData(
-                    localCurrencies = localCurrencies,
                     baseCurrencyCode = baseCurrencyCode,
                     rateInfoRemote = rateInfoRemote,
                     baseCurrencyValue = baseCurrencyValue,
-                    searchQuery = searchQuery
+                    searchQuery = searchQuery,
+                    staticModels = staticModels,
+                    rateSavableModelList = rateSavableModelList
                 )
 
                 Resource.success(

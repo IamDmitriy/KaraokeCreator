@@ -1,14 +1,16 @@
 package com.easyapps.currencyConverter.data.repository.rates
 
-import com.easyapps.currencyConverter.data.localDataSource.rates.models.CurrencyLocal
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.RateSavableModel
+import com.easyapps.currencyConverter.data.localDataSource.rates.models.StaticModel
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 
 class RatesInfoMapper {
 
     fun mapSuccessData(
         searchQuery: String,
+        staticModels: List<StaticModel>,
         rateInfoRemote: RateInfoRemote,
-        localCurrencies: List<CurrencyLocal>,
+        rateSavableModelList: List<RateSavableModel>,
         baseCurrencyCode: String?,
         baseCurrencyValue: Double
     ): RatesInfoData {
@@ -26,15 +28,20 @@ class RatesInfoMapper {
             val currencyCode = rate.code
 
             // Ищем локальную валюту для данного кода
-            val localCurrency = localCurrencies.find {
+            // TODO возможно стоит задуматься чтобы переделать на мапы по коду валюты
+            // я думаю это ускорит процесс
+            val rateSavableModel = rateSavableModelList.find {
+                it.code.equals(other = currencyCode, ignoreCase = true)
+            }
+            val staticModel = staticModels.find {
                 it.code.equals(other = currencyCode, ignoreCase = true)
             }
 
             // Проверяем, есть ли инфа по имени валюты
             // если нет - идём дальше
-            val nameTW = rate.nameTW ?: localCurrency?.nameTW ?: continue
+            val nameTW = rate.nameTW ?: staticModel?.nameTW ?: continue
 
-            if (localCurrency?.pinnedOrder == null) {
+            if (rateSavableModel?.pinnedOrder == null) {
                 withoutSort.add(
                     RateItem(
                         code = currencyCode,
@@ -50,7 +57,7 @@ class RatesInfoMapper {
                     RateItem(
                         code = currencyCode,
                         rate = rateValue,
-                        order = localCurrency.pinnedOrder,
+                        order = rateSavableModel.pinnedOrder,
                         nameTW = nameTW,
                         value = rateValue,
                         isPinned = false
@@ -63,13 +70,14 @@ class RatesInfoMapper {
             it.order
         }.toMutableList()
 
+
         // Ищем базовую валюту в списке и в base
         var baseRateItem = rateItems.find {
             it.code.equals(
                 other = baseCurrencyCode,
                 ignoreCase = true
             )
-        } ?: throw Exception("$baseCurrencyCode not found")
+        } ?: rateItems.firstOrNull() ?: return RatesInfoData.default
 
         rateItems.remove(baseRateItem)
 
@@ -109,5 +117,6 @@ class RatesInfoMapper {
             baseRateItem = baseRateItem
         )
     }
+
 
 }

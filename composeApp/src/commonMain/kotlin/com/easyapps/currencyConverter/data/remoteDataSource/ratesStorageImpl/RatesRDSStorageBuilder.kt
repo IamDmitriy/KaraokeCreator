@@ -1,8 +1,8 @@
 package com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl
 
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import dev.gitlive.firebase.storage.FirebaseStorage
-import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
@@ -33,10 +33,10 @@ class RatesRDSStorageBuilder {
                 install(Logging) {
                     logger = object : Logger {
                         override fun log(message: String) {
-                            Napier.v("HTTP Client", null, message)
+                            log(message, "HTTP_CLIENT")
                         }
                     }
-                    level = LogLevel.BODY
+                    level = LogLevel.ALL
                 }
             },
             firebaseStorage = firebaseStorage
