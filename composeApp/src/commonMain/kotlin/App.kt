@@ -4,10 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.rates.RatesScreen
+import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsScreen
 import com.easyapps.currencyConverter.ui.theme.MainTheme
-import currencyconverter.composeapp.generated.resources.Res
-import currencyconverter.composeapp.generated.resources.app_name
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -15,12 +13,10 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {
-    log("В компоуз функции: ${stringResource(Res.string.app_name)}", TEXT_WRAPPER_DEBUG_TAG)
-
-    ComposeBridge.create()
+    // TODO ComposeBridge.create()
 
     MainTheme {
-        RatesScreen()
+        LanguageSettingsScreen()
     }
 }
 

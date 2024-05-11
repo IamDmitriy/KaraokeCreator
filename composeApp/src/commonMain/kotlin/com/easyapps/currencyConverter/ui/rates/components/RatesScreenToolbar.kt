@@ -22,8 +22,10 @@ import com.easyapps.currencyConverter.ui.theme.ToolbarHeight
 import com.easyapps.currencyConverter.ui.theme.textFieldColorsOnPrimary
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_search
+import currencyconverter.composeapp.generated.resources.search
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 
 @OptIn(ExperimentalResourceApi::class)
@@ -70,7 +72,9 @@ fun RatesScreenToolbar(
                 },
                 colors = TextFieldDefaults.textFieldColorsOnPrimary(),
                 placeholder = {
-                    Text("Поиск")
+                    Text(
+                        text = stringResource(Res.string.search)
+                    )
                 }
             )
         }

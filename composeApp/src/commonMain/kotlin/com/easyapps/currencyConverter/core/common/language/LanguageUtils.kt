@@ -1,17 +1,14 @@
 package com.easyapps.currencyConverter.core.common.language
 
-fun String?.toLanguageMap(language: Language): Map<String?, String?>? {
-    this ?: return null
-
+fun String.toLanguageMap(language: Language): Map<String, String> {
     return mapOf(language.code to this)
 }
 
 fun <T> Map<String, T>.getLanguageValue(language: Language): T? {
-
     return this[language.code]
-    // TODO прокачать метод
-    /*  ?: this[language.supportedLanguage.defaultRemoteKey]
-      ?: this[DEFAULT_LANGUAGE.remoteKey]*/
+        ?: this[DEFAULT_LANGUAGE_CODE]
 }
 
 expect fun getPlatformLanguageCode(): String
+
+expect fun setPlatformLanguage(code: String)
