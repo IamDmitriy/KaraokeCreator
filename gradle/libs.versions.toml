@@ -12,6 +12,7 @@ koin-bom = "3.5.6"
 bignum = "0.3.8"
 kotlinSerialization = "1.6.0"
 loggingNapier = "2.7.1"
+multiplatformSettings = "1.1.1"
 
 # todo надо будет попробовать мигрировать основной проект на 17 вместо 11
 # пока используем только для админской прилы
@@ -77,6 +78,9 @@ binnum = { module = "com.ionspin.kotlin:bignum", version.ref = "bignum" }
 gitlive-firebase-kotlin-crashlytics = { module = "dev.gitlive:firebase-crashlytics", version.ref = "firebase-gitlive-sdk" }
 gitlive-firebase-kotlin-remoteConfig = { module = "dev.gitlive:firebase-config", version.ref = "firebase-gitlive-sdk" }
 gitlive-firebase-kotlin-storage = { module = "dev.gitlive:firebase-storage", version.ref = "firebase-gitlive-sdk" }
+
+multiplatformSettingsNoArg = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatformSettings" }
+
 
 # Android
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core-ktx" }

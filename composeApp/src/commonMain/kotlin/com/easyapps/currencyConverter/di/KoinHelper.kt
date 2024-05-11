@@ -7,7 +7,7 @@ import org.koin.core.component.inject
 
 object KoinHelper : KoinComponent {
 
-    fun languageRepository(): LanguageRepository {
+    fun getLanguageRepository(): LanguageRepository {
         val instance: LanguageRepository by inject<LanguageRepositoryImpl>()
         return instance
     }

@@ -6,8 +6,7 @@ import platform.Foundation.currentLocale
 import platform.Foundation.languageCode
 
 actual fun setPlatformLanguage(code: String) {
-    NSUserDefaults.standardUserDefaults.setObject(code, forKey = "AppleLanguages")
-    NSUserDefaults.standardUserDefaults.synchronize()
+    NSUserDefaults.standardUserDefaults.setObject(listOf(code), forKey = "AppleLanguages")
 }
 
 actual fun getPlatformLanguageCode(): String {

@@ -4,17 +4,32 @@ import androidx.compose.ui.text.intl.Locale
 import com.easyapps.currencyConverter.core.common.language.Language
 import com.easyapps.currencyConverter.core.common.language.availableLanguages
 import com.easyapps.currencyConverter.core.common.language.setPlatformLanguage
+import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 
-class LanguageRepositoryImpl : LanguageRepository {
+class LanguageRepositoryImpl(
+    private val settings: Settings
+) : LanguageRepository {
 
-    override val languageFlow: MutableStateFlow<Language> =
-        MutableStateFlow(
-            value = getCurLanguage()
-        )
+    companion object {
+        const val CURRENT_LANGUAGE_CODE_KEY = "pref_language"
+        // private const val CURRENT_LANGUAGE_CODE_KEY = "current_language_code"
+    }
+
+    override val languageFlow: MutableStateFlow<Language>
+
+    init {
+        val code = settings
+            .getStringOrNull(CURRENT_LANGUAGE_CODE_KEY)
+            ?: Locale.current.language
+
+        val language = Language(code = code)
+
+        languageFlow = MutableStateFlow(language)
+    }
 
     override fun getCurLanguage(): Language {
-        return Language(code = Locale.current.language)
+        return languageFlow.value
     }
 
     override fun availableLanguages(): List<Language> {
@@ -22,7 +37,8 @@ class LanguageRepositoryImpl : LanguageRepository {
     }
 
     override fun setLanguage(code: String) {
-        setPlatformLanguage(code)
-        languageFlow.value = getCurLanguage()
+        settings.putString(CURRENT_LANGUAGE_CODE_KEY, code)
+        setPlatformLanguage(code = code)
+        languageFlow.value = Language(code)
     }
 }

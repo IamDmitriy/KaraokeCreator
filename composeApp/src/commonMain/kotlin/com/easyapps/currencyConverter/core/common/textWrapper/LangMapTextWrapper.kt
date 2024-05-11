@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 data class LangMapTextWrapper(private val langMap: Map<String, String>) : TextWrapper() {
 
     override fun unwrap(): String {
-        val curLang = KoinHelper.languageRepository().getCurLanguage()
+        val curLang = KoinHelper.getLanguageRepository().getCurLanguage()
         return langMap.getLanguageValue(language = curLang) ?: ""
     }
 }

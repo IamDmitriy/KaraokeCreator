@@ -71,6 +71,9 @@ kotlin {
             api(libs.gitlive.firebase.kotlin.remoteConfig)
             api(libs.gitlive.firebase.kotlin.storage)
 
+            // Language
+            implementation(libs.multiplatformSettingsNoArg)
+
         }
 
         androidMain.dependencies {

@@ -4,6 +4,7 @@ import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
+import com.russhwolf.settings.Settings
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.remoteconfig.remoteConfig
 import dev.gitlive.firebase.storage.FirebaseStorage
@@ -26,6 +27,10 @@ private val localDataSourceModule = module {
             storageDirProvider = get()
         )
     }
+
+    single {
+        Settings()
+    }
 }
 
 private val remoteDataSourceModule = module {
@@ -45,7 +50,9 @@ private val repositoryModule = module {
     }
 
     single {
-        LanguageRepositoryImpl()
+        LanguageRepositoryImpl(
+            settings = get()
+        )
     }
 }
 
