@@ -60,7 +60,7 @@ class RatesInfoMapper {
                         order = rateSavableModel.pinnedOrder,
                         nameTW = nameTW,
                         value = rateValue,
-                        isPinned = false
+                        isPinned = true
                     )
                 )
             }
