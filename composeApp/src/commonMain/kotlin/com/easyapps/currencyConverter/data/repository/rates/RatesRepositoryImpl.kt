@@ -157,6 +157,7 @@ class RatesRepositoryImpl(
         val hourPassed = lastRequestMs?.let {
             (nowMs - lastRequestMs) > (60 * 60 * 1000)
         } ?: true
+
         if (!hourPassed && cached != null) {
             rateInfoRemoteFlow.value = Resource.success(cached)
             return
