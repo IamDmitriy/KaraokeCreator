@@ -22,9 +22,13 @@ dependencies {
     implementation(libs.ktor.client.engine.cio)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.client.serialization.kotlinx.json)
+    implementation(libs.ktor.logging)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
+
+    implementation(libs.datetime)
+
 }
 
 tasks.test {

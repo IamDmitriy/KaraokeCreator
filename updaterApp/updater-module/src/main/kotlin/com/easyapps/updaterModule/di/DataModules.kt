@@ -1,13 +1,13 @@
 package com.easyapps.updaterModule.di
 
-import com.easyapps.updaterModule.remoteDataSource.ratesCBRImpl.builder.RatesRDSCBRBuilder
+import com.easyapps.updaterModule.remoteDataSource.rateCurrencyApiImpl.builder.RatesRDSCurApiBuilder
 import com.easyapps.updaterModule.repository.UpdaterRepository
 import com.easyapps.updaterModule.repository.UpdaterRepositoryImpl
 import org.koin.dsl.module
 
 private val remoteDataSourceModule = module {
     single {
-        RatesRDSCBRBuilder().build()
+        RatesRDSCurApiBuilder().build()
     }
 
 }
