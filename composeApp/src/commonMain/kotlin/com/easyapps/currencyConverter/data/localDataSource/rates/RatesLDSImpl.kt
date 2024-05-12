@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -52,7 +53,7 @@ class RatesLDSImpl(
             initialValue = emptyList()
         )
 
-    override val baseCurrencyCodeFlow: Flow<String?> = baseCurrencyCodeStore
+    override val baseCurrencyCodeFlow: StateFlow<String?> = baseCurrencyCodeStore
         .updates
         .stateIn(
             scope = this,
@@ -71,14 +72,23 @@ class RatesLDSImpl(
             initialValue = null
         )
 
-    override val cachedRateInfoRemoteFlow: Flow<RateInfoRemote?> = cachedRateInfoRemoteStore
+    override val cachedRateInfoRemoteFlow: StateFlow<RateInfoRemote?> = cachedRateInfoRemoteStore
         .updates
+        .stateIn(
+            scope = this,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = null
+        )
 
     override fun saveBaseCurrencyCode(code: String) {
         launch { baseCurrencyCodeStore.set(value = code) }
     }
 
     override fun saveRateInfoRemote(rateInfoRemote: RateInfoRemote) {
+        if (baseCurrencyCodeFlow.value == null) {
+            saveBaseCurrencyCode(rateInfoRemote.base.code)
+        }
+
         launch {
             runCatching {
                 cachedRateInfoRemoteStore.set(rateInfoRemote)

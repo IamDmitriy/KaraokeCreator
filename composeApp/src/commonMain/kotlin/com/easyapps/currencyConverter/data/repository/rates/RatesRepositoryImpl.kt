@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 import kotlin.coroutines.CoroutineContext
 
 class RatesRepositoryImpl(
@@ -150,6 +151,17 @@ class RatesRepositoryImpl(
     }
 
     override fun loadData() {
+        val cached = ratesLDS.cachedRateInfoRemoteFlow.value
+        val lastRequestMs = cached?.lastRequestMs
+        val nowMs = Clock.System.now().toEpochMilliseconds()
+        val hourPassed = lastRequestMs?.let {
+            (nowMs - lastRequestMs) > (60 * 60 * 1000)
+        } ?: true
+        if (!hourPassed && cached != null) {
+            rateInfoRemoteFlow.value = Resource.success(cached)
+            return
+        }
+
         launch {
             runCatching {
                 log("запрос")
@@ -157,10 +169,10 @@ class RatesRepositoryImpl(
                 ratesRDS.getRateInfo()
             }.onSuccess {
                 log("onSuccess = $it")
-                rateInfoRemoteFlow.emit(value = Resource.success(data = it))
                 ratesLDS.saveRateInfoRemote(
                     rateInfoRemote = it
                 )
+                rateInfoRemoteFlow.emit(value = Resource.success(data = it))
             }.onFailureWithoutCancellationException {
                 rateInfoRemoteFlow.emit(value = Resource.error(throwable = it))
                 log(it)
