@@ -12,7 +12,9 @@ import java.util.Locale
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val code = KoinHelper.getLanguageRepository().getCurLanguage().code
-        Locale.setDefault(Locale(code))
+        if (Locale.getDefault().language.equals(other = code, ignoreCase = true)) {
+            Locale.setDefault(Locale(code))
+        }
 
         super.onCreate(savedInstanceState)
 
