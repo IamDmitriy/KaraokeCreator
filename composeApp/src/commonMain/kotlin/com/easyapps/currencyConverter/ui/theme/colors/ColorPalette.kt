@@ -2,11 +2,15 @@ package com.easyapps.currencyConverter.ui.theme.colors
 
 import androidx.compose.ui.graphics.Color
 
-// Palette
-// SomeColor
-// SomeColorDark
-// SomeColorLight
-
-val Gray = Color(0xF5F5F5)
-val Blue = Color(0xFF1976D2)
-val BlueDark = Color(0xFF004BA0)
+val Blue = Color(0XFF2B4262)
+val BlueLight = Color(0XFF586D90)
+val BlueDark = Color(0XFF001C38)
+val Gray = Color(0XFF001C38)
+val GrayLight2 = Color(color = 0xFFF5F5F5)
+val GrayLight = Color(0XFF5C5C5C)
+val GrayDark = Color(0XFF0C0C0C)
+val White = Color(0XFFFFFFFF)
+val Black = Color(0xFF000000)
+val Red = Color(0XFFAC2424)
+val Yellow = Color(0XFFFFEE58)
+val Green = Color(0XFF29A36A)
