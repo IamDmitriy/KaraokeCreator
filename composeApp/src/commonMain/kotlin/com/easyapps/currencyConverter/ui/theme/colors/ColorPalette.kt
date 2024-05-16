@@ -1,4 +1,4 @@
-package com.easyapps.currencyConverter.ui.theme
+package com.easyapps.currencyConverter.ui.theme.colors
 
 import androidx.compose.ui.graphics.Color
 
