@@ -1,13 +1,13 @@
 package com.easyapps.currencyConverter.ui.rates.components
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.components.SpacerVerticalSmall
 import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
+import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
 
 @Composable
 fun HeaderItem(
@@ -20,8 +20,8 @@ fun HeaderItem(
         SpacerHorizontalNormal()
         Text(
             text = uiState.text,
-            style = MaterialTheme.typography.subtitle1,
-            color = MaterialTheme.colors.onBackground
+            style = MainTheme.typography.sizes.regularSize.weightMedium,
+            color = MainTheme.colors.onBackground
         )
         SpacerVerticalSmall()
     }

@@ -4,10 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedTextField
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -23,6 +22,7 @@ import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
+import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
 
 @Composable
 fun BaseRateDialog(
@@ -34,8 +34,8 @@ fun BaseRateDialog(
 ) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        elevation = SpaceLarge,
+        shape = MainTheme.shapes.medium,
+        // TODO elevation = SpaceLarge,
     ) {
         Column(
             modifier = Modifier
@@ -46,12 +46,12 @@ fun BaseRateDialog(
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = baseRateItemUiState.name,
-                style = MaterialTheme.typography.h6
+                style = MainTheme.typography.body.medium.weightMedium
             )
             SpacerHorizontalThin()
             Text(
                 text = baseRateItemUiState.code,
-                style = MaterialTheme.typography.subtitle1,
+                style = MainTheme.typography.body.medium.weightMedium,
                 textAlign = TextAlign.Start
             )
             SpacerHorizontalThin()
@@ -59,6 +59,7 @@ fun BaseRateDialog(
             LaunchedEffect(Unit) {
                 log("BaseRateDialog init", STORAGE_DEBUG_TAG)
             }
+
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = baseCurrencyValueInputState,
@@ -67,7 +68,7 @@ fun BaseRateDialog(
                     onNewBaseCurrencyValue(it)
                 },
                 singleLine = true,
-                textStyle = MaterialTheme.typography.body1,
+                textStyle = MainTheme.typography.body.regular.weightMedium,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrect = false,
@@ -78,7 +79,7 @@ fun BaseRateDialog(
             SpacerHorizontalNormal()
             Text(
                 text = infoText,
-                style = MaterialTheme.typography.caption
+                style = MainTheme.typography.body.regular.weightMedium
             )
         }
     }

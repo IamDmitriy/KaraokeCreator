@@ -11,7 +11,7 @@ import com.easyapps.currencyConverter.ui.theme.typography.model.MainTypography
 
 object MainTheme {
 
-    val colorScheme: MainColorScheme
+    val colors: MainColorScheme
         @Composable
         @ReadOnlyComposable
         get() = LocalMainColorScheme.current

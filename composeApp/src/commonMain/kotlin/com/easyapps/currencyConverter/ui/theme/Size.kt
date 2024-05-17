@@ -14,6 +14,7 @@ val SpaceTwo = 2.dp
 val SpaceThin = 4.dp
 val SpaceSmall = 8.dp
 val SpaceNormal = 16.dp
+val SpaceMedium = 24.dp
 val SpaceLarge = 32.dp
 
 // Elevation
@@ -34,10 +35,15 @@ val DividerSize = 1.dp
 val DividerPadding = SpaceSmall
 
 // Text Sizes
-val TextSizeHeadingL = 24.sp
-val TextSizeHeadingM = 18.sp
-val TextSizeBodyL = 16.sp
-val TextSizeBodyM = 14.sp
-val TextSizeHintL = 12.sp
-val TextSizeHintM = 10.sp
+val TextSizeHeaderLarge = 22.sp
+val TextSizeHeaderMedium = 20.sp
+val TextSizeHeaderSmall = 18.sp
+
+val TextSizeBodyLarge = 16.sp
+val TextSizeBodyMedium = 14.sp
+val TextSizeBodySmall = 12.sp
+
+val TextSizeLabelLarge = 10.sp
+val TextSizeLabelMedium = 8.sp
+val TextSizeLabelSmall = 6.sp
 
