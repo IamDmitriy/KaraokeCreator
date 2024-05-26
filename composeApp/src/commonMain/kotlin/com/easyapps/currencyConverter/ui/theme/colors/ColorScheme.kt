@@ -7,6 +7,7 @@ import com.easyapps.currencyConverter.ui.theme.colors.model.MainColorScheme
 val mainDarkColorScheme: MainColorScheme = MainColorScheme(
     isDark = true,
     primary = Blue,
+    secondary = BlueDark,
     primaryDark = BlueDark,
     accentColor = Yellow,
     background = Gray,
@@ -22,6 +23,7 @@ val mainLightColorScheme: MainColorScheme = MainColorScheme(
     isDark = false,
     primary = Blue,
     primaryDark = BlueDark,
+    secondary = BlueDark,
     accentColor = Yellow,
     background = GrayLight2,
     surface = White,

@@ -46,12 +46,12 @@ fun BaseRateDialog(
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = baseRateItemUiState.name,
-                style = MainTheme.typography.body.medium.weightMedium
+                style = MainTheme.typography.body.mediumSize.weightMedium
             )
             SpacerHorizontalThin()
             Text(
                 text = baseRateItemUiState.code,
-                style = MainTheme.typography.body.medium.weightMedium,
+                style = MainTheme.typography.body.mediumSize.weightMedium,
                 textAlign = TextAlign.Start
             )
             SpacerHorizontalThin()
@@ -68,7 +68,7 @@ fun BaseRateDialog(
                     onNewBaseCurrencyValue(it)
                 },
                 singleLine = true,
-                textStyle = MainTheme.typography.body.regular.weightMedium,
+                textStyle = MainTheme.typography.body.mediumSize.weightRegular,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrect = false,
@@ -79,7 +79,7 @@ fun BaseRateDialog(
             SpacerHorizontalNormal()
             Text(
                 text = infoText,
-                style = MainTheme.typography.body.regular.weightMedium
+                style = MainTheme.typography.body.mediumSize.weightRegular
             )
         }
     }

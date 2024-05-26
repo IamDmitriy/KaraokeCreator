@@ -5,21 +5,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.material.TextField
-import androidx.compose.material.TextFieldDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.easyapps.currencyConverter.ui.theme.CustomTextSelectionColors
 import com.easyapps.currencyConverter.ui.theme.ToolbarHeight
-import com.easyapps.currencyConverter.ui.theme.textFieldColorsOnPrimary
+import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_search
 import currencyconverter.composeapp.generated.resources.search
@@ -38,7 +36,7 @@ fun RatesScreenToolbar(
         modifier = Modifier
             .fillMaxWidth()
             .height(height = ToolbarHeight)
-            .background(color = MaterialTheme.colors.primary)
+            .background(color = MainTheme.colors.primary)
     ) {
         CompositionLocalProvider(LocalTextSelectionColors provides CustomTextSelectionColors) {
             TextField(
@@ -47,7 +45,7 @@ fun RatesScreenToolbar(
                 value = searchQuery,
                 onValueChange = { onNewSearchQuery(it) },
                 singleLine = true,
-                textStyle = MaterialTheme.typography.body1,
+                textStyle = MainTheme.typography.body.smallSize.weightRegular,
                 leadingIcon = {
                     Icon(
                         painter = painterResource(Res.drawable.ic_search),
@@ -70,7 +68,6 @@ fun RatesScreenToolbar(
                         }
                     }
                 },
-                colors = TextFieldDefaults.textFieldColorsOnPrimary(),
                 placeholder = {
                     Text(
                         text = stringResource(Res.string.search)

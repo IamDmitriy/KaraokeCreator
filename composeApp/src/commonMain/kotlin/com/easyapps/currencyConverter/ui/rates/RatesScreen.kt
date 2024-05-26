@@ -5,19 +5,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.ui.rates.components.BaseRateDialog
-import com.easyapps.currencyConverter.ui.rates.components.RateItemList5
+import com.easyapps.currencyConverter.ui.rates.components.RateItemList
 import com.easyapps.currencyConverter.ui.rates.components.RatesScreenToolbar
 import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
 import com.easyapps.currencyConverter.ui.rates.models.defaultRatesScreenUiState
+import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
 import org.koin.compose.getKoin
 
 
@@ -69,11 +69,11 @@ fun RatesScreenContentLoading() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = MaterialTheme.colors.background)
+            .background(color = MainTheme.colors.background)
     ) {
         CircularProgressIndicator(
             modifier = Modifier.align(alignment = Alignment.Center),
-            color = MaterialTheme.colors.primary
+            color = MainTheme.colors.primary
         )
     }
 }
@@ -88,13 +88,13 @@ fun RatesScreenContentSuccess(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = MaterialTheme.colors.background)
+            .background(color = MainTheme.colors.background)
     ) {
         RatesScreenToolbar(
             searchQuery = searchQueryInputValue,
             onNewSearchQuery = { listener.onNewSearchQuery(it) }
         )
-        RateItemList5(
+        RateItemList(
             modifier = Modifier.weight(weight = 1.0f),
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },

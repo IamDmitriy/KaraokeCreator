@@ -19,8 +19,10 @@ data class MainColorScheme(
     val error: Color,
     val onPrimary: Color,
     val onBackground: Color,
-    val onSurface: Color
+    val onSurface: Color,
+    val secondary: Color
 ) {
+
     private val animationSpec: AnimationSpec<Color> = tween(durationMillis = 500)
 
     @Composable
@@ -37,6 +39,7 @@ data class MainColorScheme(
     @Composable
     fun switch() = copy(
         isDark = isDark,
+        secondary = animateColor(targetValue = secondary),
         primary = animateColor(targetValue = primary),
         primaryDark = animateColor(targetValue = primaryDark),
         accentColor = animateColor(targetValue = accentColor),

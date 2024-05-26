@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.RatesScreen
-import com.easyapps.currencyConverter.ui.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.MainThemeCompose
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -15,7 +15,7 @@ import org.jetbrains.compose.resources.stringResource
 fun App() {
     // TODO ComposeBridge.create()
 
-    MainTheme {
+    MainThemeCompose {
         RatesScreen()
     }
 }

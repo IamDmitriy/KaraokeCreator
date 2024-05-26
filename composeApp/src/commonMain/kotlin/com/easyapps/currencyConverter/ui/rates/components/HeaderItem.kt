@@ -20,7 +20,7 @@ fun HeaderItem(
         SpacerHorizontalNormal()
         Text(
             text = uiState.text,
-            style = MainTheme.typography.sizes.regularSize.weightMedium,
+            style = MainTheme.typography.header.smallSize.weightRegular,
             color = MainTheme.colors.onBackground
         )
         SpacerVerticalSmall()

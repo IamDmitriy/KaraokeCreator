@@ -25,13 +25,11 @@ import com.easyapps.currencyConverter.ui.test.reorder.reorderable.reorderable
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 
 @Composable
-fun RateItemList5(
+fun RateItemList(
     modifier: Modifier = Modifier,
     items: List<BaseListItem>,
     onItemClicked: (item: RateItemUiState) -> Unit = {},
     onItemSwiped: (item: RateItemUiState) -> Unit = {},
-    // TODO delete it
-    onItemReordered: (item: RateItemUiState, insteadOf: RateItemUiState) -> Unit = { item, insteadOf -> },
     onItemReordered2: (startIndex: Int, endIndex: Int) -> Unit = { startIndex, endIndex -> }
 ) {
 
