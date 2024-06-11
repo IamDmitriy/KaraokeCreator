@@ -143,7 +143,7 @@ fun RateItemList(
             ) { isDragging ->
                 when (item) {
                     is RateItemUiState -> {
-                        RateItem4(
+                        RateItem(
                             uiState = item,
                             onClicked = { onItemClicked(it) },
                             onSwiped = { onItemSwiped(it) },

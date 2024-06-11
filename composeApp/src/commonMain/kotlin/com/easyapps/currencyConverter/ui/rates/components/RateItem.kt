@@ -16,18 +16,27 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxDefaults
 import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.SwipeToDismissBoxValue.EndToStart
+import androidx.compose.material3.SwipeToDismissBoxValue.Settled
+import androidx.compose.material3.SwipeToDismissBoxValue.StartToEnd
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalThin
 import com.easyapps.currencyConverter.ui.components.SpacerVertical
 import com.easyapps.currencyConverter.ui.components.SpacerVerticalSmall
@@ -46,16 +55,16 @@ import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_pin
 import currencyconverter.composeapp.generated.resources.ic_pin_filled
 import currencyconverter.composeapp.generated.resources.ic_reorder
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
+
+private const val SWIPE_DEBUG_TAG = "SWIPE_DEBUG_TAG"
 
 @OptIn(
     ExperimentalMaterial3Api::class, ExperimentalResourceApi::class
 )
 @Composable
-fun RateItem4(
+fun RateItem(
     modifier: Modifier = Modifier,
     uiState: RateItemUiState = defaultRateItemUiState,
     onClicked: (rateItemUiState: RateItemUiState) -> Unit = { },
@@ -64,27 +73,26 @@ fun RateItem4(
     isDragging: Boolean,
 ) {
     val cs = rememberCoroutineScope()
-    // dismissState будет для каждого элемента в списке свой
-    // Не надо держать мапу по идее
 
     val dismissState = rememberSwipeToDismissBoxState(
-        initialValue = SwipeToDismissBoxValue.Settled,
-        confirmValueChange = { dismissValue ->
-            // Если новое состояние - свайпнуто к началу
-            // Говорим, что элемент свайпнут
-            // Но не подтверждаем данное состояние
-            // И тогда оно автоматически скипается
-            if (dismissValue == SwipeToDismissBoxValue.EndToStart) {
-                cs.launch {
-                    // Небольшой дилей, чтоб дать элементу свайпнуться обратно
-                    delay(150)
-                    onSwiped(uiState)
-                }
-            }
-            dismissValue != SwipeToDismissBoxValue.StartToEnd
+        positionalThreshold = { totalDistance ->
+            totalDistance / 3
         },
-        positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold
+        confirmValueChange = {
+            log("confirmValueChange = $it", tag = SWIPE_DEBUG_TAG)
+            when (it) {
+                StartToEnd -> false
+                EndToStart -> {
+                    onSwiped(uiState)
+                    false
+                }
+
+                Settled -> true
+            }
+        }
     )
+
+    log("progress = ${dismissState.progress}",SWIPE_DEBUG_TAG)
 
     val elevation = animateDpAsState(
         if (isDragging) ElevationSizeMedium else ElevationSizeNormal
@@ -96,99 +104,127 @@ fun RateItem4(
         enableDismissFromEndToStart = true,
         enableDismissFromStartToEnd = false,
         backgroundContent = {
-            // Направление текущего свайпа
-            val direction = dismissState.dismissDirection
-
-            // цвет фона в зависимости от того, запинен элемент или нет
-            val color by animateColorAsState(
-                if (uiState.isPinned) {
-                    Color.Red.copy(alpha = 0.3f)
-                } else {
-                    Color.Green.copy(alpha = 0.3f)
-                }
+            BackgroundContent(
+                isPinned = isDragging,
+                targetValue = dismissState.targetValue
             )
-
-            // Если мы движемся в направлении дефолтного состояния,
-            // То анимировано уменьшаем иконку
-            val scale by animateFloatAsState(
-                if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 0.75f else 1f
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-            ) {
-                SpacerVertical(size = SpaceLarge)
-                Surface(
-                    color = color,
-                    shape = MainTheme.shapes.medium,
-                    modifier = Modifier
-                        .weight(weight = 1.0f)
-                        .fillMaxHeight()
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .padding(end = SpaceNormal)
-                    ) {
-                        Icon(
-                            modifier = Modifier.align(
-                                alignment = Alignment.CenterEnd
-                            ).size(size = IconSizeNormal)
-                                .scale(scale),
-                            painter = painterResource(
-                                resource = if (uiState.isPinned) Res.drawable.ic_pin else Res.drawable.ic_pin_filled
-                            ),
-                            contentDescription = null
-                        )
-                    }
-                }
-            }
         },
     ) {
-        Surface(
-            shape = MainTheme.shapes.medium,
-            shadowElevation = elevation.value,
-            modifier = modifier
-                .clickable { onClicked(uiState) }
-                .fillMaxWidth(),
+        ItemCard(
+            modifier = modifier,
+            uiState = uiState,
+            elevation = elevation,
+            onClicked = onClicked,
+            reorderableLazyListState = reorderableLazyListState
+        )
+    }
+}
+
+@Composable
+@OptIn(ExperimentalResourceApi::class)
+private fun ItemCard(
+    elevation: State<Dp>,
+    modifier: Modifier,
+    onClicked: (rateItemUiState: RateItemUiState) -> Unit,
+    uiState: RateItemUiState,
+    reorderableLazyListState: ReorderableLazyListState
+) {
+    Surface(
+        shape = MainTheme.shapes.medium,
+        shadowElevation = elevation.value,
+        modifier = modifier
+            .clickable { onClicked(uiState) }
+            .fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(all = SpaceSmall)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = SpaceSmall)
+            Column(
+                modifier = Modifier.weight(1.0f)
             ) {
-                Column(
-                    modifier = Modifier.weight(1.0f)
-                ) {
-                    Text(
-                        text = uiState.name,
-                        style = MainTheme.typography.header.smallSize.weightRegular,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    SpacerHorizontalThin()
-                    Text(
-                        text = uiState.code + " (курс: ${uiState.rate})", // TODO Перевод
-                        style = MainTheme.typography.body.mediumSize.weightRegular,
-                    )
-                    SpacerHorizontalThin()
-                    Text(
-                        text = uiState.value,
-                        style = MainTheme.typography.body.mediumSize.weightRegular,
-                        maxLines = 2
-                    )
-                }
-                if (uiState.isPinned) {
-                    SpacerVerticalSmall()
-                    Icon(
-                        painter = painterResource(resource = Res.drawable.ic_reorder),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(size = IconSizeNormal)
-                            .detectReorder(state = reorderableLazyListState)
-                    )
-                }
+                Text(
+                    text = uiState.name,
+                    style = MainTheme.typography.header.smallSize.weightRegular,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                SpacerHorizontalThin()
+                Text(
+                    text = uiState.code + " (курс: ${uiState.rate})", // TODO Перевод
+                    style = MainTheme.typography.body.mediumSize.weightRegular,
+                )
+                SpacerHorizontalThin()
+                Text(
+                    text = uiState.value,
+                    style = MainTheme.typography.body.mediumSize.weightRegular,
+                    maxLines = 2
+                )
+            }
+            if (uiState.isPinned) {
+                SpacerVerticalSmall()
+                Icon(
+                    painter = painterResource(resource = Res.drawable.ic_reorder),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(size = IconSizeNormal)
+                        .detectReorder(state = reorderableLazyListState)
+                )
             }
         }
     }
 }
+
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalResourceApi::class)
+private fun BackgroundContent(
+    isPinned: Boolean,
+    targetValue: SwipeToDismissBoxValue
+) {
+
+    val color by animateColorAsState(
+        if (isPinned) {
+            Color.Red.copy(alpha = 0.3f)
+        } else {
+            Color.Green.copy(alpha = 0.3f)
+        }
+    )
+
+    val scale by animateFloatAsState(
+        if (targetValue == Settled) 0.75f else 1f
+    )
+
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        SpacerVertical(size = SpaceLarge)
+        Surface(
+            color = color,
+            shape = MainTheme.shapes.medium,
+            modifier = Modifier
+                .weight(weight = 1.0f)
+                .fillMaxHeight()
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(end = SpaceNormal)
+            ) {
+                Icon(
+                    modifier = Modifier.align(
+                        alignment = Alignment.CenterEnd
+                    ).size(size = IconSizeNormal)
+                        .scale(scale),
+                    painter = painterResource(
+                        resource = if (isPinned) Res.drawable.ic_pin else Res.drawable.ic_pin_filled
+                    ),
+                    contentDescription = null
+                )
+            }
+        }
+    }
+}
+
+
