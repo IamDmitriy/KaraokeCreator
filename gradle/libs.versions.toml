@@ -1,16 +1,16 @@
 [versions]
 # Common
-compose = "1.6.6"
+compose = "1.6.7"
 compose-plugin = "1.6.2"
 junit = "4.13.2"
 kotlin = "1.9.23"
-kstore = "0.7.2"
+kstore = "0.8.0"
 coroutines = "1.8.0"
 date-time = "0.6.0-RC.2"
 ktor-client = "2.3.10"
 koin-bom = "3.5.6"
 bignum = "0.3.8"
-kotlinSerialization = "1.6.0"
+kotlinSerialization = "1.6.3"
 loggingNapier = "2.7.1"
 multiplatformSettings = "1.1.1"
 
@@ -19,24 +19,24 @@ multiplatformSettings = "1.1.1"
 java = "17"
 
 #Firebase android
-firebase-android-bom = "33.0.0"
+firebase-android-bom = "33.1.0"
 #Gradle
-gradlePlugins-crashlytics = "2.9.9"
-gradlePlugins-google-services = "4.4.1"
+gradlePlugins-crashlytics = "3.0.1"
+gradlePlugins-google-services = "4.4.2"
 #Gitlive
 firebase-gitlive-sdk = "1.12.0"
 
 # Android
-agp = "8.2.0" # Оставлю версию как сгинерил визар. Возможно с данным плагином работает лучше
+agp = "8.2.2" # Оставлю версию как сгинерил визар. Возможно с данным плагином работает лучше
 android-compileSdk = "34"
 android-minSdk = "24"
 android-targetSdk = "34"
 androidx-activityCompose = "1.9.0"
-androidx-appcompat = "1.6.1"
+androidx-appcompat = "1.7.0"
 androidx-constraintlayout = "2.1.4"
-androidx-core-ktx = "1.13.0"
+androidx-core-ktx = "1.13.1"
 androidx-espresso-core = "3.5.1"
-androidx-material = "1.11.0"
+androidx-material = "1.12.0"
 androidx-test-junit = "1.1.5"
 
 # Desktop

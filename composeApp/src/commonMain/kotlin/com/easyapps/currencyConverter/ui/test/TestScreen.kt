@@ -3,8 +3,8 @@ package com.easyapps.currencyConverter.ui.test
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import org.koin.compose.getKoin
 import com.easyapps.currencyConverter.ui.test.reorder.VerticalReorderList
+import org.koin.compose.getKoin
 
 const val NAVIGATION_DEBUG_TAG = "NAVIGATION_DEBUG_TAG"
 
@@ -28,3 +28,5 @@ fun TestScreenContent(
     //TestSwipeText()
     VerticalReorderList()
 }
+
+
