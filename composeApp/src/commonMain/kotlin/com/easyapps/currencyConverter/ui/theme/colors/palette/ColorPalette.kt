@@ -1,4 +1,4 @@
-package com.easyapps.currencyConverter.ui.theme.colors
+package com.easyapps.currencyConverter.ui.theme.colors.palette
 
 import androidx.compose.ui.graphics.Color
 
@@ -14,3 +14,6 @@ val Black = Color(0xFF000000)
 val Red = Color(0XFFAC2424)
 val Yellow = Color(0XFFFFEE58)
 val Green = Color(0XFF29A36A)
+
+
+// Green Material Palette
