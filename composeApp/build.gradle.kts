@@ -40,6 +40,8 @@ kotlin {
 
             // implementation("org.jetbrains.kotlin:kotlin-stdlib-common") ? нужна вообще она
 
+            implementation(libs.compose.navigation)
+
             // Сохранение файлов
             implementation(libs.kstore)
             implementation(libs.kstore.file)

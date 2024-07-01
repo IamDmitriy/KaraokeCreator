@@ -1,7 +1,8 @@
 [versions]
 # Common
-compose = "1.6.7"
+compose = "1.6.8"
 compose-plugin = "1.6.2"
+compose-navigation = "2.7.0-alpha07"
 junit = "4.13.2"
 kotlin = "1.9.23"
 kstore = "0.8.0"
@@ -19,9 +20,9 @@ multiplatformSettings = "1.1.1"
 java = "17"
 
 #Firebase android
-firebase-android-bom = "33.1.0"
+firebase-android-bom = "33.1.1"
 #Gradle
-gradlePlugins-crashlytics = "3.0.1"
+gradlePlugins-crashlytics = "3.0.2"
 gradlePlugins-google-services = "4.4.2"
 #Gitlive
 firebase-gitlive-sdk = "1.12.0"
@@ -35,9 +36,9 @@ androidx-activityCompose = "1.9.0"
 androidx-appcompat = "1.7.0"
 androidx-constraintlayout = "2.1.4"
 androidx-core-ktx = "1.13.1"
-androidx-espresso-core = "3.5.1"
+androidx-espresso-core = "3.6.1"
 androidx-material = "1.12.0"
-androidx-test-junit = "1.1.5"
+androidx-test-junit = "1.2.1"
 
 # Desktop
 firebaseAdmin = "9.2.0"
@@ -50,6 +51,7 @@ kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
 compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
+compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
 
 kstore = { module = "io.github.xxfast:kstore", version.ref = "kstore" }
 kstore-file = { module = "io.github.xxfast:kstore-file", version.ref = "kstore" }
