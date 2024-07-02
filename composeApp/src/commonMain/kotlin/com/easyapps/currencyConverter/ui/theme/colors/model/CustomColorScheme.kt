@@ -8,7 +8,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 @Immutable
-data class MainColorScheme(
+data class CustomColorScheme(
     val isDark: Boolean,
     val primary: Color,
     val primaryDark: Color,
