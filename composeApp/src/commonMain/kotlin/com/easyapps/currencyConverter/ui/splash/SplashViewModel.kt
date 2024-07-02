@@ -1,16 +1,139 @@
 package com.easyapps.currencyConverter.ui.splash
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
+import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class SplashViewModel : ViewModel(), SplashScreenListener {
-
+class SplashViewModel(
+    ratesRepository: RatesRepository
+) : ViewModel(), SplashScreenListener {
     private val _eventsFlow: MutableSharedFlow<SplashScreenEvents> = MutableSharedFlow()
     val eventsFlow = _eventsFlow.asSharedFlow()
 
+    private val hasDataFlow = MutableStateFlow(false)
+    private var phaseStateFlow: MutableStateFlow<Phase> = MutableStateFlow(
+        value = Phase.START_WAITING_DATA
+    )
+
+    val uiStateFlow = phaseStateFlow.map {
+        when (it) {
+            Phase.START_WAITING_DATA -> SplashUIState(
+                isLabelVisible = false,
+                isCircleRotated = false
+            )
+
+            Phase.SHOWING_LABEL -> SplashUIState(
+                isLabelVisible = true,
+                isCircleRotated = false
+            )
+
+            Phase.INFINITE_CYCLE_PAUSE -> SplashUIState(
+                isLabelVisible = true,
+                isCircleRotated = false
+            )
+
+            Phase.INFINITE_CYCLE_ACTIVE -> SplashUIState(
+                isLabelVisible = true,
+                isCircleRotated = true
+            )
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(),
+        initialValue = SplashUIState.default
+    )
+
+    init {
+        combine(
+            flow = hasDataFlow,
+            flow2 = phaseStateFlow
+        ) { hasData, phase ->
+            if (hasData && phase.nextAllowed) {
+                _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+            }
+        }.launchIn(
+            scope = viewModelScope
+        )
+
+        ratesRepository.rateInfoResourceFlow.onEach {
+            when (it.status) {
+                ResourceStatus.ERROR -> {
+                    hasDataFlow.emit(true)
+                }
+
+                ResourceStatus.LOADING -> {
+                    hasDataFlow.emit(it.data != null)
+                }
+
+                ResourceStatus.SUCCESS -> {
+                    hasDataFlow.emit(true)
+                }
+            }
+        }.launchIn(
+            scope = viewModelScope
+        )
+    }
+
+    internal enum class Phase(
+        val nextAllowed: Boolean
+    ) {
+        START_WAITING_DATA(
+            nextAllowed = true
+        ),
+        SHOWING_LABEL(
+            nextAllowed = false
+        ),
+        INFINITE_CYCLE_PAUSE(
+            nextAllowed = true
+        ),
+        INFINITE_CYCLE_ACTIVE(
+            nextAllowed = false
+        ),
+    }
+
+    private fun start() {
+        viewModelScope.launch {
+            // Ждём данные без анимок
+            delay(1000)
+            // Запускаем анимку лэйбла
+            phaseStateFlow.value = Phase.SHOWING_LABEL
+        }
+    }
+
+
     override fun onAnimSuccess() {
-        TODO("Not yet implemented")
+        when (phaseStateFlow.value) {
+            Phase.START_WAITING_DATA -> {
+                phaseStateFlow.value = Phase.SHOWING_LABEL
+            }
+
+            Phase.SHOWING_LABEL -> {
+                phaseStateFlow.value = Phase.INFINITE_CYCLE_PAUSE
+            }
+
+            Phase.INFINITE_CYCLE_ACTIVE -> {
+                phaseStateFlow.value = Phase.INFINITE_CYCLE_PAUSE
+            }
+
+            Phase.INFINITE_CYCLE_PAUSE -> {
+                viewModelScope.launch {
+                    delay(300)
+                    phaseStateFlow.value = Phase.INFINITE_CYCLE_ACTIVE
+                }
+            }
+        }
     }
 
 }

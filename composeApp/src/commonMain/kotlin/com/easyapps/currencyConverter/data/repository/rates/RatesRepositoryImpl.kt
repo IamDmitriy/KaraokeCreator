@@ -150,6 +150,10 @@ class RatesRepositoryImpl(
         ratesLDS.switchPinCurrency(code = code)
     }
 
+    override fun hasData(): Boolean {
+        return rateInfoResourceFlow.value.data != null
+    }
+
     override fun loadData() {
         val cached = ratesLDS.cachedRateInfoRemoteFlow.value
         val lastRequestMs = cached?.lastRequestMs

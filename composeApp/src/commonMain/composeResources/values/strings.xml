@@ -1,3 +1,5 @@
 <resources>
     <string name="search">Search</string>
+    <string name="app_name">QuickCurrency</string>
+    <string name="by_company">by QuickApps</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.easyapps.currencyConverter.ui.splash
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -7,19 +10,26 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.easyapps.currencyConverter.ui.theme.colors.palette.greenOnPrimaryLight
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenPrimaryLight
 import currencyconverter.composeapp.generated.resources.Res
+import currencyconverter.composeapp.generated.resources.app_name
+import currencyconverter.composeapp.generated.resources.by_company
 import currencyconverter.composeapp.generated.resources.circular_arrows
+import currencyconverter.composeapp.generated.resources.usd
 import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
@@ -37,12 +47,12 @@ fun SplashScreen(onSuccess: () -> Unit) {
 
     SplashScreenContent(
         listener = viewModel,
-        uiState = TODO()
+        uiState = viewModel.uiStateFlow.collectAsState().value
     )
 
 }
 
-@OptIn(ExperimentalResourceApi::class)
+@OptIn(ExperimentalResourceApi::class, ExperimentalAnimationApi::class)
 @Composable
 fun SplashScreenContent(
     listener: SplashScreenListener,
@@ -63,27 +73,52 @@ fun SplashScreenContent(
                 .size(size = 192.dp),
         ) {
 
+            val rotation by animateFloatAsState(
+                targetValue = if (uiState.isCircleRotated) 360f else 0f,
+                finishedListener = {
+                    listener.onAnimSuccess()
+                }
+            )
+
             Image(
+                modifier = Modifier
+                    .size(size = 150.dp)
+                    .rotate(degrees = rotation),
                 imageVector = vectorResource(Res.drawable.circular_arrows),
                 contentDescription = null
             )
 
-            Box(
+            Image(
                 modifier = Modifier
-                    .size(size = 176.dp)
-                    .clip(shape = CircleShape)
-                    .background(color = greenPrimaryLight)
-            ) {
-
-
-            }
+                    .size(
+                        height = 96.dp,
+                        width = 47.dp
+                    ),
+                imageVector = vectorResource(Res.drawable.usd),
+                contentDescription = null
+            )
         }
 
+        AnimatedVisibility(
+            visible = uiState.isLabelVisible
+        ) {
+            Text(
+                text = stringResource(resource = Res.string.app_name),
+                color = greenOnPrimaryLight,
+                style = MaterialTheme.typography.headlineMedium
+            )
 
+            Text(
+                text = stringResource(resource = Res.string.by_company),
+                color = greenOnPrimaryLight,
+                style = MaterialTheme.typography.bodyMedium
+            )
 
-        Text(
-            text = "todo"
-        )
-
+            LaunchedEffect(transition.currentState == transition.targetState) {
+                if (uiState.isLabelVisible) {
+                    listener.onAnimSuccess()
+                }
+            }
+        }
     }
 }

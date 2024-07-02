@@ -1,7 +1,7 @@
 package com.easyapps.currencyConverter.data.repository.rates
 
-import kotlinx.coroutines.flow.StateFlow
 import com.easyapps.currencyConverter.core.common.resource.Resource
+import kotlinx.coroutines.flow.StateFlow
 
 // Репозиторий держит базовую инфу относитьельно одной ui модели
 // Он кэширует данные и мапит их в ui модели и отдаёт сервису
@@ -9,6 +9,7 @@ interface RatesRepository {
     val successRatesInfoData: RatesInfoData?
     val rateInfoResourceFlow: StateFlow<Resource<RatesInfoData>>
 
+    fun hasData(): Boolean
     fun loadData()
     fun setOrder(currencyCode: String, newOrder: Int)
     fun setOrder(currencyCode: String, insteadOfCode: String?)

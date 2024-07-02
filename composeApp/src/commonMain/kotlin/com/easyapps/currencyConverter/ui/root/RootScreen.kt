@@ -9,6 +9,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.easyapps.currencyConverter.core.ui.navigation.Destination
+import com.easyapps.currencyConverter.di.KoinHelper
 import com.easyapps.currencyConverter.ui.splash.SplashScreen
 
 @Composable
@@ -20,16 +22,26 @@ fun RootScreen() {
         val navController = rememberNavController()
 
         RootGraph(
-            navController = navController
+            navController = navController,
+            // TODO тут скорее всего будет трабла что репо в первый момент держит лоадинг без данных
+            //
+            startDestination = if (KoinHelper.getRatesRepository().hasData()) {
+                MainScreenDestination
+            } else {
+                SplashScreenDestination
+            }
         )
     }
 }
 
 @Composable
-fun RootGraph(navController: NavHostController) {
+fun RootGraph(
+    navController: NavHostController,
+    startDestination: Destination
+) {
     NavHost(
         navController = navController,
-        startDestination = SplashScreenDestination.route
+        startDestination = startDestination.route
     ) {
         composable(
             route = SplashScreenDestination.route
