@@ -1,5 +1,6 @@
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import com.easyapps.currencyConverter.core.common.utils.log
@@ -11,14 +12,18 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {
     // TODO ComposeBridge.create()
+    // Подумать на этим костыликом
 
     val themeRepository = KoinHelper.getThemeRepository()
 
-    MainThemeCompose {
+    MainThemeCompose(
+        darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
+        themeColor = themeRepository.themeColorStateFlow.collectAsState().value,
+        isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value,
+    ) {
         RootScreen()
     }
 }

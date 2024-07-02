@@ -1,11 +1,9 @@
 package com.easyapps.currencyConverter.ui.theme.colors.model
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import com.easyapps.currencyConverter.core.ui.animateColor
 
 @Immutable
 data class CustomColorScheme(
@@ -22,20 +20,6 @@ data class CustomColorScheme(
     val onSurface: Color,
     val secondary: Color
 ) {
-
-    private val animationSpec: AnimationSpec<Color> = tween(durationMillis = 500)
-
-    @Composable
-    fun animateColor(
-        targetValue: Color,
-        finishedListener: ((Color) -> Unit)? = null
-    ) = animateColorAsState(
-        targetValue = targetValue,
-        animationSpec = animationSpec,
-        label = "Color animation",
-        finishedListener = finishedListener
-    ).value
-
     @Composable
     fun switch() = copy(
         isDark = isDark,

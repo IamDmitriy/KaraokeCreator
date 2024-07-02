@@ -41,6 +41,7 @@ kotlin {
             // implementation("org.jetbrains.kotlin:kotlin-stdlib-common") ? нужна вообще она
 
             implementation(libs.compose.navigation)
+            implementation(libs.compose.viewModel)
 
             // Сохранение файлов
             implementation(libs.kstore)
@@ -79,8 +80,8 @@ kotlin {
         }
 
         androidMain.dependencies {
-            implementation(libs.compose.ui.tooling.preview)
-            implementation(libs.androidx.activity.compose)
+            api(libs.compose.ui.tooling.preview)
+            api(libs.androidx.activity.compose)
 
             implementation(libs.coroutines.android)
             implementation(libs.ktor.client.android)

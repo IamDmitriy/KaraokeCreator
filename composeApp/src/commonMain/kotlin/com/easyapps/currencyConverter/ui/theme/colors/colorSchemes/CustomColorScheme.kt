@@ -1,7 +1,5 @@
-package com.easyapps.currencyConverter.ui.theme.colors
+package com.easyapps.currencyConverter.ui.theme.colors.colorSchemes
 
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.model.CustomColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Black
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Blue
@@ -13,7 +11,7 @@ import com.easyapps.currencyConverter.ui.theme.colors.palette.Red
 import com.easyapps.currencyConverter.ui.theme.colors.palette.White
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Yellow
 
-val mainDarkColorScheme: CustomColorScheme = CustomColorScheme(
+val customDarkColorScheme: CustomColorScheme = CustomColorScheme(
     isDark = true,
     primary = Blue,
     secondary = BlueDark,
@@ -28,7 +26,7 @@ val mainDarkColorScheme: CustomColorScheme = CustomColorScheme(
     onSurface = White
 )
 
-val mainLightColorScheme: CustomColorScheme = CustomColorScheme(
+val customLightColorScheme: CustomColorScheme = CustomColorScheme(
     isDark = false,
     primary = Blue,
     primaryDark = BlueDark,
@@ -41,12 +39,4 @@ val mainLightColorScheme: CustomColorScheme = CustomColorScheme(
     onPrimary = White,
     onBackground = Black,
     onSurface = Black
-)
-
-val materialLightColorScheme = lightColorScheme(
-    primary = mainDarkColorScheme.accentColor,
-
-    )
-val materialDarkColorScheme = darkColorScheme(
-    primary = mainLightColorScheme.accentColor
 )

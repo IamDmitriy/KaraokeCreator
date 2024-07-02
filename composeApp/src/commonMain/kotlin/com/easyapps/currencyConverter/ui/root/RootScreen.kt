@@ -9,6 +9,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.easyapps.currencyConverter.ui.splash.SplashScreen
 
 @Composable
 fun RootScreen() {
@@ -26,17 +27,21 @@ fun RootScreen() {
 
 @Composable
 fun RootGraph(navController: NavHostController) {
-
     NavHost(
         navController = navController,
         startDestination = SplashScreenDestination.route
     ) {
-
         composable(
             route = SplashScreenDestination.route
         ) {
-            Text(
-                text = "SplashScreenDestination"
+            SplashScreen(
+                onSuccess = {
+                    // TODO проверить кейс, когда сплеш надо скипнуть очень быстро
+                    // фактически сразу, когда у нас уже есть данные для отображения
+                    navController.navigate(
+                        route = MainScreenDestination.route
+                    )
+                }
             )
         }
 
