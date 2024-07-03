@@ -14,11 +14,12 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun App() {
-    // TODO ComposeBridge.create()
-    // Подумать на этим костыликом
+    // TODO Подумать на этим костыликом и в целом надо работой TextWrapper
+    // ComposeBridge.create()
 
     val themeRepository = KoinHelper.getThemeRepository()
 
+    // TODO может создать viewModel для приложения?
     MainThemeCompose(
         darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
         themeColor = themeRepository.themeColorStateFlow.collectAsState().value,

@@ -14,5 +14,5 @@ fun initAppIOS() {
     Firebase.initialize()
     Firebase.crashlytics.setCrashlyticsCollectionEnabled(true)
 
-    initApp()
+    initCommonApp()
 }

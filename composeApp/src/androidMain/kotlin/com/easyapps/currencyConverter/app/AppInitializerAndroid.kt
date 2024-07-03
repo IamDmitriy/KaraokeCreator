@@ -14,7 +14,7 @@ fun initAndroidApp(application: Application) {
         modules(appModules)
     }
 
-    initApp()
+    initCommonApp()
 }
 
 fun setAppLocale(

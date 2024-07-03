@@ -20,7 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenOnPrimaryLight
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenPrimaryLight
 import currencyconverter.composeapp.generated.resources.Res
@@ -35,7 +35,7 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun SplashScreen(onSuccess: () -> Unit) {
 
-    val viewModel: SplashViewModel = viewModel { SplashViewModel() }
+    val viewModel: SplashViewModel = koinViewModel()
 
     LaunchedEffect(Unit) {
         viewModel.eventsFlow.collect {
