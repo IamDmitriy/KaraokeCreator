@@ -3,7 +3,9 @@ package com.easyapps.currencyConverter.ui.splash
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
+import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +21,24 @@ import kotlinx.coroutines.launch
 class SplashViewModel(
     ratesRepository: RatesRepository
 ) : ViewModel(), SplashScreenListener {
+
+    internal enum class Phase(
+        val nextAllowed: Boolean
+    ) {
+        START_WAITING_DATA(
+            nextAllowed = true
+        ),
+        SHOWING_LABEL(
+            nextAllowed = false
+        ),
+        INFINITE_CYCLE_PAUSE(
+            nextAllowed = true
+        ),
+        INFINITE_CYCLE_ACTIVE(
+            nextAllowed = false
+        ),
+    }
+
     private val _eventsFlow: MutableSharedFlow<SplashScreenEvents> = MutableSharedFlow()
     val eventsFlow = _eventsFlow.asSharedFlow()
 
@@ -47,6 +67,13 @@ class SplashViewModel(
             Phase.INFINITE_CYCLE_ACTIVE -> SplashUIState(
                 isLabelVisible = true,
                 isCircleRotated = true
+            )
+        }.apply {
+            log(
+                """
+                uiState = $this
+                phase = $it
+            """.trimIndent(), SPLASH_SCREEN_DEBUG_TAG
             )
         }
     }.stateIn(
@@ -84,36 +111,12 @@ class SplashViewModel(
         }.launchIn(
             scope = viewModelScope
         )
-    }
 
-    internal enum class Phase(
-        val nextAllowed: Boolean
-    ) {
-        START_WAITING_DATA(
-            nextAllowed = true
-        ),
-        SHOWING_LABEL(
-            nextAllowed = false
-        ),
-        INFINITE_CYCLE_PAUSE(
-            nextAllowed = true
-        ),
-        INFINITE_CYCLE_ACTIVE(
-            nextAllowed = false
-        ),
+        start()
     }
-
-    private fun start() {
-        viewModelScope.launch {
-            // Ждём данные без анимок
-            delay(1000)
-            // Запускаем анимку лэйбла
-            phaseStateFlow.value = Phase.SHOWING_LABEL
-        }
-    }
-
 
     override fun onAnimSuccess() {
+        log("phaseStateFlow.value = ${phaseStateFlow.value}", SPLASH_SCREEN_DEBUG_TAG)
         when (phaseStateFlow.value) {
             Phase.START_WAITING_DATA -> {
                 phaseStateFlow.value = Phase.SHOWING_LABEL
@@ -128,11 +131,17 @@ class SplashViewModel(
             }
 
             Phase.INFINITE_CYCLE_PAUSE -> {
-                viewModelScope.launch {
-                    delay(300)
-                    phaseStateFlow.value = Phase.INFINITE_CYCLE_ACTIVE
-                }
+                phaseStateFlow.value = Phase.INFINITE_CYCLE_ACTIVE
             }
+        }
+    }
+
+    private fun start() {
+        viewModelScope.launch {
+            // Ждём данные без анимок
+            delay(1000)
+            // Запускаем анимку лэйбла
+            phaseStateFlow.value = Phase.SHOWING_LABEL
         }
     }
 

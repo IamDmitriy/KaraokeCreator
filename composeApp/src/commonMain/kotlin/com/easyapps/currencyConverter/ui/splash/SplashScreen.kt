@@ -3,6 +3,9 @@ package com.easyapps.currencyConverter.ui.splash
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,8 +22,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.di.koinViewModel
+import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenOnPrimaryLight
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenPrimaryLight
 import currencyconverter.composeapp.generated.resources.Res
@@ -67,25 +73,33 @@ fun SplashScreenContent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
         Box(
             modifier = Modifier
                 .size(size = 192.dp),
+            contentAlignment = Alignment.Center
         ) {
-
-            val rotation by animateFloatAsState(
+            val animRotation by animateFloatAsState(
                 targetValue = if (uiState.isCircleRotated) 360f else 0f,
                 finishedListener = {
+                    log("finishedListener", SPLASH_SCREEN_DEBUG_TAG)
                     listener.onAnimSuccess()
-                }
+                },
+                animationSpec = tween(
+                    durationMillis = if (uiState.isCircleRotated) 1000 else 200
+                )
             )
+
+            val rotation = if (uiState.isCircleRotated) animRotation else 0f
 
             Image(
                 modifier = Modifier
                     .size(size = 150.dp)
                     .rotate(degrees = rotation),
                 imageVector = vectorResource(Res.drawable.circular_arrows),
-                contentDescription = null
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(
+                    color = greenOnPrimaryLight
+                )
             )
 
             Image(
@@ -95,24 +109,32 @@ fun SplashScreenContent(
                         width = 47.dp
                     ),
                 imageVector = vectorResource(Res.drawable.usd),
-                contentDescription = null
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(
+                    color = greenOnPrimaryLight
+                )
             )
         }
 
         AnimatedVisibility(
-            visible = uiState.isLabelVisible
+            visible = uiState.isLabelVisible,
+            enter = fadeIn(
+                tween(durationMillis = 1000)
+            ) + expandVertically(),
         ) {
-            Text(
-                text = stringResource(resource = Res.string.app_name),
-                color = greenOnPrimaryLight,
-                style = MaterialTheme.typography.headlineMedium
-            )
+            Column {
+                Text(
+                    text = stringResource(resource = Res.string.app_name),
+                    color = greenOnPrimaryLight,
+                    style = MaterialTheme.typography.headlineMedium,
+                )
 
-            Text(
-                text = stringResource(resource = Res.string.by_company),
-                color = greenOnPrimaryLight,
-                style = MaterialTheme.typography.bodyMedium
-            )
+                Text(
+                    text = stringResource(resource = Res.string.by_company),
+                    color = greenOnPrimaryLight,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
 
             LaunchedEffect(transition.currentState == transition.targetState) {
                 if (uiState.isLabelVisible) {

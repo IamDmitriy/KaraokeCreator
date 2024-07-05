@@ -24,7 +24,7 @@ fun RootScreen() {
         RootGraph(
             navController = navController,
             // TODO тут скорее всего будет трабла что репо в первый момент держит лоадинг без данных
-            //
+            // Вероятно надо просто дать сплешу промелькнуть и ничего страшного
             startDestination = if (KoinHelper.getRatesRepository().hasData()) {
                 MainScreenDestination
             } else {
