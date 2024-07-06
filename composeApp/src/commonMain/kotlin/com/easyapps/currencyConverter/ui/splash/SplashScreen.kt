@@ -45,15 +45,6 @@ import org.jetbrains.compose.resources.vectorResource
 fun SplashScreen(
     onSuccess: () -> Unit
 ) {
-
-    LocalSystemUIController.current.setSystemUIConfig(
-        systemUIConfig = SystemUIConfig(
-            isLightContent = true,
-            statusBarColor = greenPrimaryLight,
-            navigationBarColor = greenPrimaryLight,
-        )
-    )
-
     val viewModel: SplashViewModel = koinViewModel()
 
     LaunchedEffect(Unit) {
@@ -84,6 +75,14 @@ fun SplashScreenContent(
     listener: SplashScreenListener,
     uiState: SplashUIState
 ) {
+    LocalSystemUIController.current.setSystemUIConfig(
+        systemUIConfig = SystemUIConfig(
+            isLightContent = true,
+            statusBarColor = greenPrimaryLight,
+            navigationBarColor = greenPrimaryLight,
+        )
+    )
+
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
