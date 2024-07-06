@@ -116,7 +116,7 @@ fun SplashScreenContent(
 
                 Image(
                     modifier = Modifier
-                        .size(size = 150.dp)
+                        .size(size = 160.dp)
                         .rotate(degrees = rotation),
                     imageVector = vectorResource(Res.drawable.circular_arrows),
                     contentDescription = null,

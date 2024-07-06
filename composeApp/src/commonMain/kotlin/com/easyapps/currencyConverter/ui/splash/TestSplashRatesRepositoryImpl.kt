@@ -28,7 +28,7 @@ class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
     private fun start() {
         launch {
             delay(2000)
-            rateInfoResourceFlow.value = Resource.success(data = RatesInfoData.default)
+            //rateInfoResourceFlow.value = Resource.success(data = RatesInfoData.default)
         }
     }
 
