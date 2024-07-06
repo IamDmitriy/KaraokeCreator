@@ -17,7 +17,7 @@ import com.easyapps.currencyConverter.ui.rates.components.RateItemList
 import com.easyapps.currencyConverter.ui.rates.components.RatesScreenToolbar
 import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
 import com.easyapps.currencyConverter.ui.rates.models.defaultRatesScreenUiState
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import org.koin.compose.getKoin
 
 
@@ -69,11 +69,11 @@ fun RatesScreenContentLoading() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = MainTheme.colors.background)
+            .background(color = CustomTheme.colors.background)
     ) {
         CircularProgressIndicator(
             modifier = Modifier.align(alignment = Alignment.Center),
-            color = MainTheme.colors.primary
+            color = CustomTheme.colors.primary
         )
     }
 }
@@ -88,7 +88,7 @@ fun RatesScreenContentSuccess(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = MainTheme.colors.background)
+            .background(color = CustomTheme.colors.background)
     ) {
         RatesScreenToolbar(
             searchQuery = searchQueryInputValue,

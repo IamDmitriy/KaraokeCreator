@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.easyapps.currencyConverter.ui.theme.CustomTextSelectionColors
 import com.easyapps.currencyConverter.ui.theme.ToolbarHeight
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_search
 import currencyconverter.composeapp.generated.resources.search
@@ -36,7 +36,7 @@ fun RatesScreenToolbar(
         modifier = Modifier
             .fillMaxWidth()
             .height(height = ToolbarHeight)
-            .background(color = MainTheme.colors.primary)
+            .background(color = CustomTheme.colors.primary)
     ) {
         CompositionLocalProvider(LocalTextSelectionColors provides CustomTextSelectionColors) {
             TextField(
@@ -45,7 +45,7 @@ fun RatesScreenToolbar(
                 value = searchQuery,
                 onValueChange = { onNewSearchQuery(it) },
                 singleLine = true,
-                textStyle = MainTheme.typography.body.smallSize.weightRegular,
+                textStyle = CustomTheme.typography.body.smallSize.weightRegular,
                 leadingIcon = {
                     Icon(
                         painter = painterResource(Res.drawable.ic_search),

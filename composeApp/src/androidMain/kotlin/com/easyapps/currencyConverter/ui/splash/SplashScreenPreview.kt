@@ -7,10 +7,12 @@ import com.easyapps.currencyConverter.ui.theme.theme.MainThemeCompose
 @Preview
 @Composable
 fun SplashScreenPreview() {
-    MainThemeCompose {
-        SplashScreenContent(
-            listener = SplashScreenListener.default,
-            uiState = SplashUIState.default
-        )
-    }
+    MainThemeCompose(
+        content = {
+            SplashScreenContent(
+                listener = SplashScreenListener.default,
+                uiState = SplashUIState.default
+            )
+        },
+    )
 }

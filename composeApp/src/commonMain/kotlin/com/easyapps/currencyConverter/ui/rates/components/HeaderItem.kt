@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.components.SpacerVerticalSmall
 import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 
 @Composable
 fun HeaderItem(
@@ -20,8 +20,8 @@ fun HeaderItem(
         SpacerHorizontalNormal()
         Text(
             text = uiState.text,
-            style = MainTheme.typography.header.smallSize.weightRegular,
-            color = MainTheme.colors.onBackground
+            style = CustomTheme.typography.header.smallSize.weightRegular,
+            color = CustomTheme.colors.onBackground
         )
         SpacerVerticalSmall()
     }

@@ -23,11 +23,12 @@ fun App() {
     MainThemeCompose(
         darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
         themeColor = themeRepository.themeColorStateFlow.collectAsState().value,
-        isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value,
+        isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value
     ) {
         RootScreen()
     }
 }
+
 
 object ComposeBridge {
 

@@ -9,7 +9,7 @@ import com.easyapps.currencyConverter.ui.theme.mainShapes
 import com.easyapps.currencyConverter.ui.theme.typography.mainTypography
 import com.easyapps.currencyConverter.ui.theme.typography.model.MainTypography
 
-object MainTheme {
+object CustomTheme {
 
     val colors: CustomColorScheme
         @Composable

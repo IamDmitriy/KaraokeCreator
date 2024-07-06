@@ -1,23 +1,25 @@
 package com.easyapps.currencyConverter.ui.theme.theme
 
-import android.app.Activity
+import android.graphics.Color
 import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
 import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
+import com.easyapps.currencyConverter.ui.splash.SystemUIConfig
+import com.easyapps.currencyConverter.ui.theme.colors.SystemUIController
 
 actual val isDynamicColorAvailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -43,15 +45,6 @@ actual fun MainThemeCompose(
         mutableStateOf(null)
     }
 
-    val view = LocalView.current
-    LaunchedEffect(colorScheme) {
-        if (view.isInEditMode) return@LaunchedEffect
-        val cs = colorScheme ?: return@LaunchedEffect
-        val window = (view.context as Activity).window
-        window.statusBarColor = cs.primary.toArgb()
-        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = isDarkTheme
-    }
-
     CommonMainThemeCompose(
         isDarkTheme = isDarkTheme,
         themeColor = themeColor,
@@ -59,7 +52,40 @@ actual fun MainThemeCompose(
         onSchemeSelected = {
             colorScheme = it
         },
-        content = content,
+        systemUIController = AndroidSystemUIController,
+        content = content
     )
+
+}
+
+object AndroidSystemUIController : SystemUIController {
+
+    @Composable
+    override fun setSystemUIConfig(systemUIConfig: SystemUIConfig) {
+        val context = LocalContext.current as? ComponentActivity ?: return
+
+        val isLightContent = systemUIConfig.isLightContent
+
+        context.enableEdgeToEdge(
+            statusBarStyle = if (isLightContent) {
+                SystemBarStyle.dark(
+                    scrim = systemUIConfig.statusBarColor.toArgb()
+                )
+            } else {
+                SystemBarStyle.light(
+                    scrim = systemUIConfig.statusBarColor.toArgb(),
+                    darkScrim = systemUIConfig.statusBarColor.toArgb()
+                )
+            },
+            navigationBarStyle = if (isLightContent) {
+                SystemBarStyle.dark(systemUIConfig.navigationBarColor.toArgb())
+            } else {
+                SystemBarStyle.light(
+                    scrim = systemUIConfig.navigationBarColor.toArgb(),
+                    darkScrim = Color.TRANSPARENT
+                )
+            }
+        )
+    }
 
 }

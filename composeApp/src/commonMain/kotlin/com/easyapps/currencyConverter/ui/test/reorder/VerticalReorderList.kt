@@ -25,7 +25,7 @@ import com.easyapps.currencyConverter.ui.test.reorder.reorderable.ReorderableIte
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.detectReorder
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.rememberReorderableLazyListState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.reorderable
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 
 @Composable
 fun VerticalReorderList() {
@@ -56,7 +56,7 @@ fun VerticalReorderList() {
                     Column(
                         modifier = Modifier
                             .shadow(elevation.value)
-                            .background(MainTheme.colors.surface)
+                            .background(CustomTheme.colors.surface)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,

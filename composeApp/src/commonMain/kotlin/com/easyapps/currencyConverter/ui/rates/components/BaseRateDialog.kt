@@ -22,7 +22,7 @@ import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 
 @Composable
 fun BaseRateDialog(
@@ -34,7 +34,7 @@ fun BaseRateDialog(
 ) {
     Surface(
         modifier = modifier,
-        shape = MainTheme.shapes.medium,
+        shape = CustomTheme.shapes.medium,
         // TODO elevation = SpaceLarge,
     ) {
         Column(
@@ -46,12 +46,12 @@ fun BaseRateDialog(
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = baseRateItemUiState.name,
-                style = MainTheme.typography.body.mediumSize.weightMedium
+                style = CustomTheme.typography.body.mediumSize.weightMedium
             )
             SpacerHorizontalThin()
             Text(
                 text = baseRateItemUiState.code,
-                style = MainTheme.typography.body.mediumSize.weightMedium,
+                style = CustomTheme.typography.body.mediumSize.weightMedium,
                 textAlign = TextAlign.Start
             )
             SpacerHorizontalThin()
@@ -68,7 +68,7 @@ fun BaseRateDialog(
                     onNewBaseCurrencyValue(it)
                 },
                 singleLine = true,
-                textStyle = MainTheme.typography.body.mediumSize.weightRegular,
+                textStyle = CustomTheme.typography.body.mediumSize.weightRegular,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrect = false,
@@ -79,7 +79,7 @@ fun BaseRateDialog(
             SpacerHorizontalNormal()
             Text(
                 text = infoText,
-                style = MainTheme.typography.body.mediumSize.weightRegular
+                style = CustomTheme.typography.body.mediumSize.weightRegular
             )
         }
     }

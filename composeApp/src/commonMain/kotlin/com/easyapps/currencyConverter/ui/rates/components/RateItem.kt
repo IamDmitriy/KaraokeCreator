@@ -45,7 +45,7 @@ import com.easyapps.currencyConverter.ui.theme.IconSizeNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
-import com.easyapps.currencyConverter.ui.theme.theme.MainTheme
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_pin
 import currencyconverter.composeapp.generated.resources.ic_pin_filled
@@ -123,7 +123,7 @@ private fun ItemCard(
     reorderableLazyListState: ReorderableLazyListState
 ) {
     Surface(
-        shape = MainTheme.shapes.medium,
+        shape = CustomTheme.shapes.medium,
         shadowElevation = elevation.value,
         modifier = modifier
             .clickable { onClicked(uiState) }
@@ -139,19 +139,19 @@ private fun ItemCard(
             ) {
                 Text(
                     text = uiState.name,
-                    style = MainTheme.typography.header.smallSize.weightRegular,
+                    style = CustomTheme.typography.header.smallSize.weightRegular,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 SpacerHorizontalThin()
                 Text(
                     text = uiState.code + " (курс: ${uiState.rate})", // TODO Перевод
-                    style = MainTheme.typography.body.mediumSize.weightRegular,
+                    style = CustomTheme.typography.body.mediumSize.weightRegular,
                 )
                 SpacerHorizontalThin()
                 Text(
                     text = uiState.value,
-                    style = MainTheme.typography.body.mediumSize.weightRegular,
+                    style = CustomTheme.typography.body.mediumSize.weightRegular,
                     maxLines = 2
                 )
             }
@@ -196,7 +196,7 @@ private fun BackgroundContent(
         SpacerVertical(size = SpaceLarge)
         Surface(
             color = color,
-            shape = MainTheme.shapes.medium,
+            shape = CustomTheme.shapes.medium,
             modifier = Modifier
                 .weight(weight = 1.0f)
                 .fillMaxHeight()
