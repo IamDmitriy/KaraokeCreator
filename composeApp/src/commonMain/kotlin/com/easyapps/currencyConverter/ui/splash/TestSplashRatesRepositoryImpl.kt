@@ -11,7 +11,7 @@ class TestSplashRatesRepositoryImpl : RatesRepository {
         get() = TODO("Not yet implemented")
 
     override val rateInfoResourceFlow: StateFlow<Resource<RatesInfoData>> =
-        MutableStateFlow(Resource.loading())
+        MutableStateFlow(Resource.success(RatesInfoData.default))
 
     override fun hasData(): Boolean {
         TODO("Not yet implemented")

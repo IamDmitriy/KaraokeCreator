@@ -47,6 +47,7 @@ fun SplashScreen(onSuccess: () -> Unit) {
         viewModel.eventsFlow.collect {
             when (it) {
                 SplashScreenEvents.OnSuccess -> onSuccess()
+                null -> return@collect
             }
         }
     }

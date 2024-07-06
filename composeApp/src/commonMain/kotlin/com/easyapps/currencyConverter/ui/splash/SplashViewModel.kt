@@ -8,10 +8,9 @@ import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -42,8 +41,8 @@ class SplashViewModel(
         ),
     }
 
-    private val _eventsFlow: MutableSharedFlow<SplashScreenEvents> = MutableSharedFlow()
-    val eventsFlow = _eventsFlow.asSharedFlow()
+    private val _eventsStateFlow: MutableStateFlow<SplashScreenEvents?> = MutableStateFlow(null)
+    val eventsFlow = _eventsStateFlow.asStateFlow()
 
     private val isFirstLaunch: Boolean = appRepository.isFirstLaunch.apply {
         log("isFirstLaunch = $this", SPLASH_SCREEN_DEBUG_TAG)
@@ -100,10 +99,10 @@ class SplashViewModel(
                 // Если первый запуск, проверим был ли показан хоть один цикл
                 if (isFirstLaunch) {
                     if (isCycleShown) {
-                        _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+                        _eventsStateFlow.value = SplashScreenEvents.OnSuccess
                     }
                 } else {
-                    _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+                    _eventsStateFlow.value = SplashScreenEvents.OnSuccess
                 }
             }
         }.launchIn(

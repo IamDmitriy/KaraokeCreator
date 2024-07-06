@@ -9,9 +9,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.navigation.Destination
 import com.easyapps.currencyConverter.di.KoinHelper
+import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.splash.SplashScreen
+import kotlin.random.Random
 
 @Composable
 fun RootScreen() {
@@ -41,18 +44,21 @@ fun RootGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = startDestination.route
+        startDestination = SplashScreenDestination.route
     ) {
         composable(
             route = SplashScreenDestination.route
         ) {
             SplashScreen(
                 onSuccess = {
-                    // TODO проверить кейс, когда сплеш надо скипнуть очень быстро
-                    // фактически сразу, когда у нас уже есть данные для отображения
+                    log("onSuccess", SPLASH_SCREEN_DEBUG_TAG)
                     navController.navigate(
                         route = MainScreenDestination.route
-                    )
+                    ) {
+                        popUpTo(SplashScreenDestination.route) {
+                            inclusive = true
+                        }
+                    }
                 }
             )
         }
@@ -61,7 +67,7 @@ fun RootGraph(
             route = MainScreenDestination.route
         ) {
             Text(
-                text = "MainScreenDestination"
+                text = "MainScreenDestination ${Random(123).nextDouble()}"
             )
         }
 
