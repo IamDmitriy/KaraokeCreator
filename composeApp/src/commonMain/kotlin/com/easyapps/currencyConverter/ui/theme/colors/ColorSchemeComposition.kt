@@ -16,6 +16,7 @@ val LocalSystemUIController: ProvidableCompositionLocal<SystemUIController> =
         SystemUIControllerMock
     }
 
+// TODO move it somewhere
 interface SystemUIController {
     @Composable
     fun setSystemUIConfig(
