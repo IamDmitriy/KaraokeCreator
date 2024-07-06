@@ -12,7 +12,8 @@ import org.koin.dsl.module
 actual val platformViewModelModule: Module = module {
     viewModel {
         SplashViewModel(
-            ratesRepository = TestSplashRatesRepositoryImpl()//TODO get()
+            ratesRepository = TestSplashRatesRepositoryImpl(),//TODO get()
+            appRepository = get()
         )
     }
 }

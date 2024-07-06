@@ -1,9 +1,13 @@
 package com.easyapps.currencyConverter.di
 
+import com.easyapps.currencyConverter.data.localDataSource.app.AppLDS
+import com.easyapps.currencyConverter.data.localDataSource.app.AppLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
+import com.easyapps.currencyConverter.data.repository.app.AppRepository
+import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
@@ -16,6 +20,7 @@ import dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig
 import dev.gitlive.firebase.remoteconfig.remoteConfig
 import dev.gitlive.firebase.storage.FirebaseStorage
 import dev.gitlive.firebase.storage.storage
+import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 private val otherModule = module {
@@ -35,8 +40,12 @@ private val localDataSourceModule = module {
         )
     }
 
-    single {
-        Settings()
+    singleOf<Settings>(::Settings)
+
+    single<AppLDS> {
+        AppLDSImpl(
+            settings = get()
+        )
     }
 }
 
@@ -64,6 +73,12 @@ private val repositoryModule = module {
 
     single<ThemeRepository> {
         ThemeRepositoryImpl()
+    }
+
+    single<AppRepository> {
+        AppRepositoryImpl(
+            appLDS = get()
+        )
     }
 }
 

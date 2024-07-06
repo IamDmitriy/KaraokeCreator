@@ -4,10 +4,10 @@ interface SplashScreenListener {
 
     companion object {
         val default = object : SplashScreenListener {
-            override fun onAnimSuccess() = Unit
+            override fun onPhaseSuccess() = Unit
         }
     }
 
-    fun onAnimSuccess()
+    fun onPhaseSuccess()
 
 }

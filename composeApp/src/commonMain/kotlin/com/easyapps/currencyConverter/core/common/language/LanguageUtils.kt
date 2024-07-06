@@ -9,6 +9,4 @@ fun <T> Map<String, T>.getLanguageValue(language: Language): T? {
         ?: this[DEFAULT_LANGUAGE_CODE]
 }
 
-expect fun getPlatformLanguageCode(): String
-
 expect fun setPlatformLanguage(code: String)

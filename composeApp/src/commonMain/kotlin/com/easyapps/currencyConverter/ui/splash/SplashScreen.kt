@@ -82,7 +82,7 @@ fun SplashScreenContent(
                 targetValue = if (uiState.isCircleRotated) 360f else 0f,
                 finishedListener = {
                     log("finishedListener", SPLASH_SCREEN_DEBUG_TAG)
-                    listener.onAnimSuccess()
+                    listener.onPhaseSuccess()
                 },
                 animationSpec = tween(
                     durationMillis = if (uiState.isCircleRotated) 1000 else 200
@@ -138,7 +138,7 @@ fun SplashScreenContent(
 
             LaunchedEffect(transition.currentState == transition.targetState) {
                 if (uiState.isLabelVisible) {
-                    listener.onAnimSuccess()
+                    listener.onPhaseSuccess()
                 }
             }
         }

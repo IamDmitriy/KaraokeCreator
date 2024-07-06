@@ -12,8 +12,7 @@ class LanguageRepositoryImpl(
 ) : LanguageRepository {
 
     companion object {
-        const val CURRENT_LANGUAGE_CODE_KEY = "pref_language"
-        // private const val CURRENT_LANGUAGE_CODE_KEY = "current_language_code"
+        const val CURRENT_LANGUAGE_CODE_KEY = "lri_current_language_code"
     }
 
     override val languageFlow: MutableStateFlow<Language>

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import kotlinx.coroutines.delay
@@ -18,8 +19,10 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+
 class SplashViewModel(
-    ratesRepository: RatesRepository
+    ratesRepository: RatesRepository,
+    appRepository: AppRepository
 ) : ViewModel(), SplashScreenListener {
 
     internal enum class Phase(
@@ -41,6 +44,11 @@ class SplashViewModel(
 
     private val _eventsFlow: MutableSharedFlow<SplashScreenEvents> = MutableSharedFlow()
     val eventsFlow = _eventsFlow.asSharedFlow()
+
+    private val isFirstLaunch: Boolean = appRepository.isFirstLaunch.apply {
+        log("isFirstLaunch = $this", SPLASH_SCREEN_DEBUG_TAG)
+    }
+    private var isCycleShown: Boolean = false
 
     private val hasDataFlow = MutableStateFlow(false)
     private var phaseStateFlow: MutableStateFlow<Phase> = MutableStateFlow(
@@ -87,8 +95,16 @@ class SplashViewModel(
             flow = hasDataFlow,
             flow2 = phaseStateFlow
         ) { hasData, phase ->
+            // Есть данные и фаза позволяет пройти дальше
             if (hasData && phase.nextAllowed) {
-                _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+                // Если первый запуск, проверим был ли показан хоть один цикл
+                if (isFirstLaunch) {
+                    if (isCycleShown) {
+                        _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+                    }
+                } else {
+                    _eventsFlow.emit(SplashScreenEvents.OnSuccess)
+                }
             }
         }.launchIn(
             scope = viewModelScope
@@ -115,7 +131,7 @@ class SplashViewModel(
         start()
     }
 
-    override fun onAnimSuccess() {
+    override fun onPhaseSuccess() {
         log("phaseStateFlow.value = ${phaseStateFlow.value}", SPLASH_SCREEN_DEBUG_TAG)
         when (phaseStateFlow.value) {
             Phase.START_WAITING_DATA -> {
@@ -127,6 +143,7 @@ class SplashViewModel(
             }
 
             Phase.INFINITE_CYCLE_ACTIVE -> {
+                isCycleShown = true
                 phaseStateFlow.value = Phase.INFINITE_CYCLE_PAUSE
             }
 
