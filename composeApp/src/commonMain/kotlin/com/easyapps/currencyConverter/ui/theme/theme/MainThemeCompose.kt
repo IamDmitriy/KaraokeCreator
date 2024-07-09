@@ -10,8 +10,8 @@ import com.easyapps.currencyConverter.core.ui.switch
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.theme.colors.LocalMainColorScheme
-import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUIController
-import com.easyapps.currencyConverter.ui.theme.colors.SystemUIController
+import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUI
+import com.easyapps.currencyConverter.ui.theme.colors.SystemUI
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customDarkColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightColorScheme
 import greenDarkScheme
@@ -33,7 +33,7 @@ fun CommonMainThemeCompose(
     themeColor: ThemeColor,
     dynamicColorScheme: ColorScheme?,
     onSchemeSelected: (colorScheme: ColorScheme) -> Unit = {},
-    systemUIController: SystemUIController,
+    systemUI: SystemUI,
     content: @Composable () -> Unit
 ) {
     val lightColorScheme = dynamicColorScheme
@@ -69,9 +69,11 @@ fun CommonMainThemeCompose(
         CompositionLocalProvider(
             LocalRippleTheme provides CustomRippleTheme(color = customColorScheme.ripple),
             LocalMainColorScheme provides customColorScheme,
-            LocalSystemUIController provides systemUIController
+            LocalSystemUI provides systemUI
         ) {
-            content()
+
+
+        content()
         }
     }
 }

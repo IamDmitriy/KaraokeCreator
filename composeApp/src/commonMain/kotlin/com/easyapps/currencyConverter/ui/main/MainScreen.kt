@@ -8,20 +8,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.easyapps.currencyConverter.ui.rates.RatesScreen
 import com.easyapps.currencyConverter.ui.splash.SystemUIConfig
-import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUIController
+import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUI
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 
 @Composable
 fun MainScreen() {
-    LocalSystemUIController.current.setSystemUIConfig(
+    LocalSystemUI.current.setSystemUIConfig(
         systemUIConfig = SystemUIConfig(
             isLightContent = CustomTheme.colors.isDark,
             statusBarColor = MaterialTheme.colorScheme.primary,
@@ -32,23 +32,18 @@ fun MainScreen() {
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = MaterialTheme.colorScheme.background)
     ) { paddingValues ->
-        LocalSystemUIController.current.setSystemUIConfig(
-            systemUIConfig = SystemUIConfig(
-                isLightContent = CustomTheme.colors.isDark,
-                statusBarColor = MaterialTheme.colorScheme.primary,
-                navigationBarColor = MaterialTheme.colorScheme.primary,
-            )
-        )
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .background(color = Color.Red)
+                .background(color = MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center
         ) {
             MainGraph(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues = paddingValues)
+                    .background(color = MaterialTheme.colorScheme.background),
                 navController = rememberNavController()
             )
         }
@@ -57,9 +52,11 @@ fun MainScreen() {
 
 @Composable
 fun MainGraph(
+    modifier: Modifier = Modifier,
     navController: NavHostController
 ) {
     NavHost(
+        modifier = modifier,
         navController = navController,
         startDestination = ThemeSettingsDestination.route // TODO потом сделать курсы
     ) {

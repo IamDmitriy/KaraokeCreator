@@ -19,7 +19,7 @@ import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.splash.SystemUIConfig
-import com.easyapps.currencyConverter.ui.theme.colors.SystemUIController
+import com.easyapps.currencyConverter.ui.theme.colors.SystemUI
 
 actual val isDynamicColorAvailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -52,13 +52,13 @@ actual fun MainThemeCompose(
         onSchemeSelected = {
             colorScheme = it
         },
-        systemUIController = AndroidSystemUIController,
+        systemUI = AndroidSystemUI,
         content = content
     )
 
 }
 
-object AndroidSystemUIController : SystemUIController {
+object AndroidSystemUI : SystemUI {
 
     @Composable
     override fun setSystemUIConfig(systemUIConfig: SystemUIConfig) {

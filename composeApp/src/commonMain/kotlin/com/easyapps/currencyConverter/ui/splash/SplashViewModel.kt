@@ -95,13 +95,16 @@ class SplashViewModel(
             flow2 = phaseStateFlow
         ) { hasData, phase ->
             // Есть данные и фаза позволяет пройти дальше
+            log("combine flow hasData = $hasData phase = $phase", SPLASH_SCREEN_DEBUG_TAG)
             if (hasData && phase.nextAllowed) {
                 // Если первый запуск, проверим был ли показан хоть один цикл
                 if (isFirstLaunch) {
                     if (isCycleShown) {
+                        log("send OnSuccess event", SPLASH_SCREEN_DEBUG_TAG)
                         _eventsStateFlow.value = SplashScreenEvents.OnSuccess
                     }
                 } else {
+                    log("send OnSuccess event", SPLASH_SCREEN_DEBUG_TAG)
                     _eventsStateFlow.value = SplashScreenEvents.OnSuccess
                 }
             }
@@ -110,6 +113,7 @@ class SplashViewModel(
         )
 
         ratesRepository.rateInfoResourceFlow.onEach {
+            log("rateInfoResourceFlow it.status = ${it.status}", SPLASH_SCREEN_DEBUG_TAG)
             when (it.status) {
                 ResourceStatus.ERROR -> {
                     hasDataFlow.emit(true)

@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
-import com.easyapps.currencyConverter.ui.theme.colors.SystemUIControllerMock
+import com.easyapps.currencyConverter.ui.theme.colors.SystemUIMock
 
 actual val isDynamicColorAvailable: Boolean = false
 
@@ -22,7 +22,7 @@ actual fun MainThemeCompose(
         dynamicColorScheme = null,
         onSchemeSelected = {},
         content = content,
-        systemUIController = SystemUIControllerMock // TODO нужно растащить по своим местам
+        systemUI = SystemUIMock // TODO нужно растащить по своим местам
     )
 
 }

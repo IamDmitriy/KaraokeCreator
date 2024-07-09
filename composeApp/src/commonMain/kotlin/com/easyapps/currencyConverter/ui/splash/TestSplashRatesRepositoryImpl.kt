@@ -2,8 +2,10 @@ package com.easyapps.currencyConverter.ui.splash
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.Resource
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
+import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,9 +28,12 @@ class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
     }
 
     private fun start() {
+        log("TestSplashRatesRepositoryImpl 0", SPLASH_SCREEN_DEBUG_TAG)
         launch {
+            log("TestSplashRatesRepositoryImpl 1", SPLASH_SCREEN_DEBUG_TAG)
             delay(2000)
-            //rateInfoResourceFlow.value = Resource.success(data = RatesInfoData.default)
+            log("TestSplashRatesRepositoryImpl 2", SPLASH_SCREEN_DEBUG_TAG)
+            rateInfoResourceFlow.value = Resource.success(data = RatesInfoData.default)
         }
     }
 

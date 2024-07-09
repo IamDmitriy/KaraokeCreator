@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUIController
+import com.easyapps.currencyConverter.ui.theme.colors.LocalSystemUI
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenOnPrimaryLight
 import com.easyapps.currencyConverter.ui.theme.colors.palette.greenPrimaryLight
 import currencyconverter.composeapp.generated.resources.Res
@@ -75,7 +75,7 @@ fun SplashScreenContent(
     listener: SplashScreenListener,
     uiState: SplashUIState
 ) {
-    LocalSystemUIController.current.setSystemUIConfig(
+    LocalSystemUI.current.setSystemUIConfig(
         systemUIConfig = SystemUIConfig(
             isLightContent = true,
             statusBarColor = greenPrimaryLight,
