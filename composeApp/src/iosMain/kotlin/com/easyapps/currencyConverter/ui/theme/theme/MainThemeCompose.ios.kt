@@ -1,10 +1,6 @@
 package com.easyapps.currencyConverter.ui.theme.theme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
@@ -21,20 +17,12 @@ actual fun PlatformMainThemeCompose(
         onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
 ) {
-
-    var systemUIState by remember {
-        mutableStateOf<SystemUIState?>(null)
-    }
-
     CommonMainThemeCompose(
         isDarkTheme = darkMode.isDarkTheme(),
         themeColor = themeColor,
         dynamicColorScheme = null,
         content = content,
-        systemUIState = systemUIState,
-        onSystemUIConfigChanged = {
-            systemUIState = it
-        }
+        onSystemUIConfigChanged = { }
     )
 
 }
