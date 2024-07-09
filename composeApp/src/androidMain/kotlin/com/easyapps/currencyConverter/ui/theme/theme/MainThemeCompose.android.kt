@@ -5,21 +5,20 @@ import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.ColorScheme
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import com.easyapps.currencyConverter.core.ui.isDarkTheme
+import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
-import com.easyapps.currencyConverter.ui.splash.SystemUIConfig
-import com.easyapps.currencyConverter.ui.theme.colors.SystemUI
 
 actual val isDynamicColorAvailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -28,7 +27,10 @@ actual fun MainThemeCompose(
     darkMode: DarkMode,
     themeColor: ThemeColor,
     isDynamicColorEnabled: Boolean,
-    content: @Composable () -> Unit
+    content: @Composable (
+        systemUIPaddingValues: PaddingValues,
+        onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
+    ) -> Unit
 ) {
 
     val isDarkTheme = darkMode.isDarkTheme()
@@ -41,51 +43,43 @@ actual fun MainThemeCompose(
             )
         } else null
 
-    var colorScheme: ColorScheme? by remember {
-        mutableStateOf(null)
+    var systemUIState by remember {
+        mutableStateOf(
+            SystemUIState(
+                systemUIColor = androidx.compose.ui.graphics.Color.Transparent,
+                isLightContent = !isDarkTheme
+            )
+        )
+    }
+
+    val context = LocalContext.current as? ComponentActivity ?: return
+    LaunchedEffect(systemUIState) {
+        val systemBarStyle = if (systemUIState.isLightContent) {
+            SystemBarStyle.dark(
+                scrim = Color.TRANSPARENT
+            )
+        } else {
+            SystemBarStyle.light(
+                scrim = Color.TRANSPARENT,
+                darkScrim = Color.TRANSPARENT
+            )
+        }
+
+        context.enableEdgeToEdge(
+            statusBarStyle = systemBarStyle,
+            navigationBarStyle = systemBarStyle
+        )
     }
 
     CommonMainThemeCompose(
         isDarkTheme = isDarkTheme,
         themeColor = themeColor,
         dynamicColorScheme = dynamicColorScheme,
-        onSchemeSelected = {
-            colorScheme = it
+        systemUIState = systemUIState,
+        onSystemUIConfigChanged = {
+            systemUIState = it
         },
-        systemUI = AndroidSystemUI,
         content = content
     )
-
-}
-
-object AndroidSystemUI : SystemUI {
-
-    @Composable
-    override fun setSystemUIConfig(systemUIConfig: SystemUIConfig) {
-        val context = LocalContext.current as? ComponentActivity ?: return
-
-        val isLightContent = systemUIConfig.isLightContent
-
-        context.enableEdgeToEdge(
-            statusBarStyle = if (isLightContent) {
-                SystemBarStyle.dark(
-                    scrim = systemUIConfig.statusBarColor.toArgb()
-                )
-            } else {
-                SystemBarStyle.light(
-                    scrim = systemUIConfig.statusBarColor.toArgb(),
-                    darkScrim = systemUIConfig.statusBarColor.toArgb()
-                )
-            },
-            navigationBarStyle = if (isLightContent) {
-                SystemBarStyle.dark(systemUIConfig.navigationBarColor.toArgb())
-            } else {
-                SystemBarStyle.light(
-                    scrim = systemUIConfig.navigationBarColor.toArgb(),
-                    darkScrim = Color.TRANSPARENT
-                )
-            }
-        )
-    }
 
 }

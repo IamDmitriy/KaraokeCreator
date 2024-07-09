@@ -24,8 +24,11 @@ fun App() {
         darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
         themeColor = themeRepository.themeColorStateFlow.collectAsState().value,
         isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value
-    ) {
-        RootScreen()
+    ) { systemUIPaddingValues, onSystemUIStateChanged ->
+        RootScreen(
+            systemUIPaddingValues = systemUIPaddingValues,
+            onSystemUIStateChanged = onSystemUIStateChanged
+        )
     }
 }
 
