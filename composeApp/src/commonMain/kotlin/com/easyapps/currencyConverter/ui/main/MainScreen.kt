@@ -1,7 +1,6 @@
 package com.easyapps.currencyConverter.ui.main
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -20,21 +19,20 @@ import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 
 @Composable
 fun MainScreen(
-    systemUIPaddingValues: PaddingValues,
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
-
-    val systemUIState = SystemUIState(
-        isLightContent = CustomTheme.colors.isDark,
-        systemUIColor = MaterialTheme.colorScheme.primary,
-    )
-    LaunchedEffect(Unit) {
-        onSystemUIStateChanged(systemUIState)
+    val isDark = CustomTheme.colors.isDark
+    LaunchedEffect(isDark) {
+        onSystemUIStateChanged(
+            SystemUIState(
+                isLightContent = true
+            )
+        )
     }
-
     Scaffold(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.primary
     ) { paddingValues ->
         MainGraph(
             modifier = Modifier

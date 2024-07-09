@@ -1,6 +1,5 @@
 package com.easyapps.currencyConverter.ui.theme.theme
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,20 +13,17 @@ import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 actual val isDynamicColorAvailable: Boolean = false
 
 @Composable
-actual fun MainThemeCompose(
+actual fun PlatformMainThemeCompose(
     darkMode: DarkMode,
     themeColor: ThemeColor,
     isDynamicColorEnabled: Boolean,
     content: @Composable (
-        systemUIPaddingValues: PaddingValues,
         onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
 ) {
 
     var systemUIState by remember {
-        mutableStateOf(
-            SystemUIState()
-        )
+        mutableStateOf<SystemUIState?>(null)
     }
 
     CommonMainThemeCompose(

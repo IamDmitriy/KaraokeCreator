@@ -1,6 +1,5 @@
 package com.easyapps.currencyConverter.ui.root
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,13 +15,11 @@ import com.easyapps.currencyConverter.ui.splash.SplashScreen
 
 @Composable
 fun RootScreen(
-    systemUIPaddingValues: PaddingValues,
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
     RootGraph(
         modifier = Modifier.fillMaxSize(),
         navController = rememberNavController(),
-        systemUIPaddingValues = systemUIPaddingValues,
         onSystemUIStateChanged = onSystemUIStateChanged
     )
 }
@@ -31,7 +28,6 @@ fun RootScreen(
 fun RootGraph(
     modifier: Modifier = Modifier,
     navController: NavHostController,
-    systemUIPaddingValues: PaddingValues,
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
     NavHost(
@@ -43,7 +39,6 @@ fun RootGraph(
             route = SplashScreenDestination.route
         ) {
             SplashScreen(
-                systemUIPaddingValues = systemUIPaddingValues,
                 onSystemUIStateChanged = onSystemUIStateChanged,
                 onSuccess = {
                     log("onSuccess", SPLASH_SCREEN_DEBUG_TAG)
@@ -62,7 +57,6 @@ fun RootGraph(
             route = MainScreenDestination.route
         ) {
             MainScreen(
-                systemUIPaddingValues = systemUIPaddingValues,
                 onSystemUIStateChanged = onSystemUIStateChanged
             )
         }

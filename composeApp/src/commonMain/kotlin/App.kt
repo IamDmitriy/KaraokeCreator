@@ -7,7 +7,7 @@ import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.di.KoinHelper
 import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.root.RootScreen
-import com.easyapps.currencyConverter.ui.theme.theme.MainThemeCompose
+import com.easyapps.currencyConverter.ui.theme.theme.PlatformMainThemeCompose
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -20,13 +20,12 @@ fun App() {
     val themeRepository = KoinHelper.getThemeRepository()
 
     // TODO может создать viewModel для приложения?
-    MainThemeCompose(
+    PlatformMainThemeCompose(
         darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
         themeColor = themeRepository.themeColorStateFlow.collectAsState().value,
         isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value
-    ) { systemUIPaddingValues, onSystemUIStateChanged ->
+    ) { onSystemUIStateChanged ->
         RootScreen(
-            systemUIPaddingValues = systemUIPaddingValues,
             onSystemUIStateChanged = onSystemUIStateChanged
         )
     }

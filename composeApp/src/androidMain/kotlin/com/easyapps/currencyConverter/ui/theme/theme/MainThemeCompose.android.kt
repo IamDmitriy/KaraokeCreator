@@ -5,7 +5,6 @@ import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -23,12 +22,11 @@ import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 actual val isDynamicColorAvailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 @Composable
-actual fun MainThemeCompose(
+actual fun PlatformMainThemeCompose(
     darkMode: DarkMode,
     themeColor: ThemeColor,
     isDynamicColorEnabled: Boolean,
     content: @Composable (
-        systemUIPaddingValues: PaddingValues,
         onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
 ) {
@@ -46,7 +44,6 @@ actual fun MainThemeCompose(
     var systemUIState by remember {
         mutableStateOf(
             SystemUIState(
-                systemUIColor = androidx.compose.ui.graphics.Color.Transparent,
                 isLightContent = !isDarkTheme
             )
         )
@@ -75,7 +72,6 @@ actual fun MainThemeCompose(
         isDarkTheme = isDarkTheme,
         themeColor = themeColor,
         dynamicColorScheme = dynamicColorScheme,
-        systemUIState = systemUIState,
         onSystemUIConfigChanged = {
             systemUIState = it
         },
