@@ -25,7 +25,7 @@ object MainUIStateCreator {
         return MainUIState(
             menuItems = listOf(
                 HeaderMenuItem(
-                    text = Res.string.app_name
+                    textTW = StringResTextWrapper(Res.string.app_name)
                 ),
                 MenuItem(
                     itemId = RatesDestination.route,

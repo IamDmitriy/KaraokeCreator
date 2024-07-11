@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.ui.rates
 
+import com.easyapps.currencyConverter.core.common.textWrapper.LangMapTextWrapper
 import com.easyapps.currencyConverter.core.ui.toUi
 import com.easyapps.currencyConverter.data.repository.rates.RateItem
 import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
@@ -79,7 +80,7 @@ class RatesContentMapper {
     private fun RateItem.toUi(): RateItemUiState {
         return RateItemUiState(
             code = code,
-            name = nameTW.unwrap(),
+            nameTW = LangMapTextWrapper(langMap = nameLangMap),
             value = value.toUi(),
             rate = rate.toUi(),
             isPinned = isPinned,

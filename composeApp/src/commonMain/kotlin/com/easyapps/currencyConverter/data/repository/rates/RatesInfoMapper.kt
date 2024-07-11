@@ -39,7 +39,7 @@ class RatesInfoMapper {
 
             // Проверяем, есть ли инфа по имени валюты
             // если нет - идём дальше
-            val nameTW = rate.nameTW ?: staticModel?.nameTW ?: continue
+            val nameLangMap = rate.nameLangMap ?: staticModel?.nameLangMap ?: continue
 
             if (rateSavableModel?.pinnedOrder == null) {
                 withoutSort.add(
@@ -47,7 +47,7 @@ class RatesInfoMapper {
                         code = currencyCode,
                         rate = rateValue,
                         order = index++,
-                        nameTW = nameTW,
+                        nameLangMap = nameLangMap,
                         value = rateValue,
                         isPinned = false
                     )
@@ -58,7 +58,7 @@ class RatesInfoMapper {
                         code = currencyCode,
                         rate = rateValue,
                         order = rateSavableModel.pinnedOrder,
-                        nameTW = nameTW,
+                        nameLangMap = nameLangMap,
                         value = rateValue,
                         isPinned = true
                     )
@@ -106,8 +106,12 @@ class RatesInfoMapper {
 
         if (hasSearchQuery) {
             result = result.filter {
-                it.code.contains(other = searchQuery, ignoreCase = true)
-                        || it.nameTW.unwrap().contains(other = searchQuery, ignoreCase = true)
+                val codeContains = it.code.contains(other = searchQuery, ignoreCase = true)
+                val nameContains = it.nameLangMap.values.find { langName ->
+                    langName.contains(other = searchQuery, ignoreCase = true)
+                } != null
+
+                codeContains || nameContains
             }
         }
 

@@ -138,7 +138,7 @@ private fun ItemCard(
                 modifier = Modifier.weight(1.0f)
             ) {
                 Text(
-                    text = uiState.name,
+                    text = uiState.nameTW.unwrap(),
                     style = CustomTheme.typography.header.smallSize.weightRegular,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

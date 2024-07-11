@@ -1,8 +1,11 @@
 package com.easyapps.currencyConverter.ui.rates.models
 
+import com.easyapps.currencyConverter.core.common.textWrapper.EmptyTextWrapper
+import com.easyapps.currencyConverter.core.common.textWrapper.TextWrapper
+
 data class RateItemUiState(
     val code: String,
-    val name: String,
+    val nameTW: TextWrapper,
     val value: String,
     val rate: String,
     val isPinned: Boolean,
@@ -15,7 +18,7 @@ data class RateItemUiState(
 val defaultRateItemUiState = RateItemUiState(
     code = "",
     value = "",
-    name = "",
+    nameTW = EmptyTextWrapper,
     rate = "",
     isPinned = false,
     pinnedOrder = null

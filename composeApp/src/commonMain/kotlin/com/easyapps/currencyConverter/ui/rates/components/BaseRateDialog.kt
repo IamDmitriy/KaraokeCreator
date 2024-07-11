@@ -45,7 +45,7 @@ fun BaseRateDialog(
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = baseRateItemUiState.name,
+                text = baseRateItemUiState.nameTW.unwrap(),
                 style = CustomTheme.typography.body.mediumSize.weightMedium
             )
             SpacerHorizontalThin()
