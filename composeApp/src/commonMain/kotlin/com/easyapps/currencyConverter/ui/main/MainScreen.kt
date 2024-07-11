@@ -90,10 +90,15 @@ fun MainScreenContent(
     navController: NavHostController,
     drawerState: DrawerState
 ) {
-    LaunchedEffect(Unit) {
+
+    val targetValue = drawerState.targetValue
+    LaunchedEffect(targetValue) {
         onSystemUIStateChanged(
             SystemUIState(
-                isLightContent = true
+                isLightContent = when (targetValue) {
+                    DrawerValue.Closed -> false
+                    DrawerValue.Open -> true
+                }
             )
         )
     }
