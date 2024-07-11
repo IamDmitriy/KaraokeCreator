@@ -1,14 +1,11 @@
 package com.easyapps.currencyConverter.core.common.textWrapper
 
+import androidx.compose.runtime.Composable
+
 fun String?.toTextWrapper(): TextWrapper {
     this ?: return EmptyTextWrapper
     return StringText(text = this)
 }
-
-// TODO куда то в android запихнуть
-/*fun @receiver:StringRes Int.toTextWrapper(): TextWrapper {
-    return ResText(resId = this)
-}*/
 
 operator fun TextWrapper.plus(other: TextWrapper): List<TextWrapper> {
     return listOf(
@@ -17,10 +14,12 @@ operator fun TextWrapper.plus(other: TextWrapper): List<TextWrapper> {
     )
 }
 
+@Composable
 fun TextWrapper.isNotBlank(): Boolean {
     return unwrap().isNotBlank()
 }
 
+@Composable
 fun TextWrapper?.isNullOrBlank(): Boolean {
     this ?: return true
     return unwrap().isBlank()

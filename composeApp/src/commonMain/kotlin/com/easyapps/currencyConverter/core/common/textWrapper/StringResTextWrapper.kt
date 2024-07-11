@@ -1,20 +1,28 @@
 package com.easyapps.currencyConverter.core.common.textWrapper
 
-import ComposeBridge
-import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.model.TEXT_WRAPPER_DEBUG_TAG
+import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalResourceApi::class)
-data class StringResTextWrapper(private val res: StringResource) : TextWrapper() {
+data class StringResTextWrapper(
+    private val res: StringResource,
+    private val args: List<Any> = emptyList()
+) : TextWrapper() {
 
-    @OptIn(ExperimentalResourceApi::class)
+    @Composable
     override fun unwrap(): String {
-        ComposeBridge.stringResorceState.value = res
-        val result = ComposeBridge.stringValue.value ?: ""
-        log("unwrap res = $res result stringValue = $result", TEXT_WRAPPER_DEBUG_TAG)
-        return result
+        return if (args.isEmpty()) {
+            stringResource(
+                resource = res
+            )
+        } else {
+            stringResource(
+                resource = res,
+                formatArgs = args.toTypedArray()
+            )
+        }
     }
 
 }

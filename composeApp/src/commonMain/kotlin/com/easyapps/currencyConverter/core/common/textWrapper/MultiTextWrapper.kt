@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.core.common.textWrapper
 
+import androidx.compose.runtime.Composable
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -10,8 +11,8 @@ data class MultiTextWrapper(
     private val textWrappers: List<TextWrapper>
 ) : TextWrapper() {
 
+    @Composable
     override fun unwrap(): String {
-        //skip blank and empty texts
         return textWrappers
             .mapNotNull { textWrapper ->
                 textWrapper
