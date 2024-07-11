@@ -4,20 +4,24 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.ui.main.components.menuItem.MenuItem
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import org.jetbrains.compose.resources.ExperimentalResourceApi
+import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalResourceApi::class)
 class MainViewModel(
     private val appVersionRepository: AppVersionRepository
 ) : ViewModel(), MainListener {
 
     private val selectedRouteFlow: MutableStateFlow<String> =
         MutableStateFlow(RatesDestination.route)
+
+    private val _eventFlow = MutableSharedFlow<MainScreenEvent>()
+    val eventFlow = _eventFlow.asSharedFlow()
 
     val uiStateFlow: StateFlow<MainUIState> = selectedRouteFlow.map { selectedRoute ->
         MainUIStateCreator.create(
@@ -34,7 +38,13 @@ class MainViewModel(
     )
 
     override fun onClicked(item: MenuItem) {
-        TODO("Not yet implemented")
+        viewModelScope.launch {
+            _eventFlow.emit(item.menuItemEvent)
+        }
+    }
+
+    override fun onRouteSelected(route: String) {
+        selectedRouteFlow.value = route
     }
 
 }

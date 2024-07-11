@@ -11,7 +11,6 @@ import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
 import com.easyapps.currencyConverter.ui.main.PremiumDestination
 import com.easyapps.currencyConverter.ui.main.RatesDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
-import com.easyapps.currencyConverter.ui.rates.RatesScreen
 
 @Composable
 fun MainGraph(
@@ -27,7 +26,7 @@ fun MainGraph(
         composable(
             route = RatesDestination.route
         ) {
-            RatesScreen()
+            Text("RatesDestination.route")
         }
 
         composable(

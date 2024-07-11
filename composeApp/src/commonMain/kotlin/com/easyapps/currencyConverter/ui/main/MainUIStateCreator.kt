@@ -3,15 +3,23 @@ package com.easyapps.currencyConverter.ui.main
 import com.easyapps.currencyConverter.core.common.textWrapper.StringResTextWrapper
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersion
 import com.easyapps.currencyConverter.ui.main.components.menuItem.DividerMenuItem
-import com.easyapps.currencyConverter.ui.main.components.menuItem.HeaderMenuItem
+import com.easyapps.currencyConverter.ui.main.components.menuItem.HeadlineMenuItem
 import com.easyapps.currencyConverter.ui.main.components.menuItem.LabelMenuItem
 import com.easyapps.currencyConverter.ui.main.components.menuItem.MenuItem
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.app_name
 import currencyconverter.composeapp.generated.resources.converter
 import currencyconverter.composeapp.generated.resources.ic_cash
+import currencyconverter.composeapp.generated.resources.ic_crown
+import currencyconverter.composeapp.generated.resources.ic_info
+import currencyconverter.composeapp.generated.resources.ic_pallete
+import currencyconverter.composeapp.generated.resources.ic_share
 import currencyconverter.composeapp.generated.resources.ic_web
+import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
+import currencyconverter.composeapp.generated.resources.premium
+import currencyconverter.composeapp.generated.resources.share
+import currencyconverter.composeapp.generated.resources.theme_and_colors
 import currencyconverter.composeapp.generated.resources.version
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
@@ -24,7 +32,7 @@ object MainUIStateCreator {
     ): MainUIState {
         return MainUIState(
             menuItems = listOf(
-                HeaderMenuItem(
+                HeadlineMenuItem(
                     textTW = StringResTextWrapper(Res.string.app_name)
                 ),
                 MenuItem(
@@ -47,8 +55,8 @@ object MainUIStateCreator {
                 ),
                 MenuItem(
                     itemId = ThemeSettingsDestination.route,
-                    icon = Res.drawable.ic_web,
-                    label = Res.string.language,
+                    icon = Res.drawable.ic_pallete,
+                    label = Res.string.theme_and_colors,
                     isSelected = ThemeSettingsDestination.route == selectedRoute,
                     menuItemEvent = MainScreenEvent.OnNavigate(
                         route = ThemeSettingsDestination.route
@@ -56,8 +64,8 @@ object MainUIStateCreator {
                 ),
                 MenuItem(
                     itemId = "share_app",
-                    icon = Res.drawable.ic_web,
-                    label = Res.string.language,
+                    icon = Res.drawable.ic_share,
+                    label = Res.string.share,
                     isSelected = false,
                     menuItemEvent = MainScreenEvent.ShareText(
                         text = "todo dynamic link from config"
@@ -65,8 +73,8 @@ object MainUIStateCreator {
                 ),
                 MenuItem(
                     itemId = PremiumDestination.route,
-                    icon = Res.drawable.ic_web,
-                    label = Res.string.language,
+                    icon = Res.drawable.ic_crown,
+                    label = Res.string.premium,
                     isSelected = PremiumDestination.route == selectedRoute,
                     menuItemEvent = MainScreenEvent.OnNavigate(
                         route = PremiumDestination.route
@@ -74,8 +82,8 @@ object MainUIStateCreator {
                 ),
                 MenuItem(
                     itemId = InformationDestination.route,
-                    icon = Res.drawable.ic_web,
-                    label = Res.string.language,
+                    icon = Res.drawable.ic_info,
+                    label = Res.string.information,
                     isSelected = InformationDestination.route == selectedRoute,
                     menuItemEvent = MainScreenEvent.OnNavigate(
                         route = InformationDestination.route

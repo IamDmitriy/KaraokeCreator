@@ -3,6 +3,7 @@ package com.easyapps.currencyConverter.ui.main
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
@@ -13,14 +14,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
 import com.easyapps.currencyConverter.core.di.koinViewModel
+import com.easyapps.currencyConverter.core.ui.cmd.ShareTextCmd
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.ui.main.components.MainGraph
+import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 
 @Composable
 fun MainScreen(
@@ -29,10 +33,37 @@ fun MainScreen(
 
     val viewModel: MainViewModel = koinViewModel()
 
+    val navController = rememberNavController()
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+
+    LaunchedEffect(navBackStackEntry) {
+        navBackStackEntry?.destination?.route?.let {
+            viewModel.onRouteSelected(route = it)
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.eventFlow.collect { event ->
+            when (event) {
+                is MainScreenEvent.OnNavigate -> {
+                    navController.navigate(event.route)
+                    drawerState.close()
+                }
+
+                is MainScreenEvent.ShareText -> {
+                    ShareTextCmd(event.text.toTextWrapper())
+                }
+            }
+        }
+    }
+
     MainScreenContent(
         onSystemUIStateChanged = onSystemUIStateChanged,
         listener = viewModel,
-        uiState = viewModel.uiStateFlow.collectAsState().value
+        uiState = viewModel.uiStateFlow.collectAsState().value,
+        navController = navController,
+        drawerState = drawerState
     )
 
 }
@@ -41,7 +72,9 @@ fun MainScreen(
 fun MainScreenContent(
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit,
     listener: MainListener,
-    uiState: MainUIState
+    uiState: MainUIState,
+    navController: NavHostController,
+    drawerState: DrawerState
 ) {
     LaunchedEffect(Unit) {
         onSystemUIStateChanged(
@@ -51,16 +84,13 @@ fun MainScreenContent(
         )
     }
 
-    val coroutineScope = rememberCoroutineScope()
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val navController = rememberNavController()
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 BaseLazyColumn(
+                    modifier = Modifier
+                        .padding(horizontal = SpaceSmall),
                     items = uiState.menuItems,
                     callback = listener
                 )

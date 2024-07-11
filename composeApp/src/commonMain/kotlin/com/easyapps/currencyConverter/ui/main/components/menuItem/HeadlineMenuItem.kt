@@ -6,7 +6,7 @@ import com.easyapps.currencyConverter.core.common.textWrapper.TextWrapper
 import com.easyapps.currencyConverter.core.ui.list.BaseListCallback
 import com.easyapps.currencyConverter.core.ui.list.BaseListItem
 
-data class HeaderMenuItem(
+data class HeadlineMenuItem(
     override val itemId: Int = 0,
     val textTW: TextWrapper
 ) : BaseListItem() {

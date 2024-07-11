@@ -2,6 +2,8 @@ package com.easyapps.currencyConverter.di
 
 import com.easyapps.currencyConverter.core.common.utils.StorageDirAndroidImpl
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
+import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
+import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryAndroidImpl
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.splash.TestSplashRatesRepositoryImpl
@@ -31,5 +33,10 @@ actual val platformLocalDataSourceModule: Module = module {
         StorageDirAndroidImpl(
             context = androidContext()
         )
+    }
+}
+actual val platformRepositoryModule: Module = module {
+    single<AppVersionRepository> {
+        AppVersionRepositoryAndroidImpl()
     }
 }
