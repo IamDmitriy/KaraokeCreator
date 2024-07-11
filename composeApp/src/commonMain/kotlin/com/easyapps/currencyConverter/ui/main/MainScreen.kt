@@ -14,12 +14,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
 import com.easyapps.currencyConverter.core.di.koinViewModel
+import com.easyapps.currencyConverter.core.ui.cmd.Cmd
 import com.easyapps.currencyConverter.core.ui.cmd.ShareTextCmd
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
@@ -43,6 +47,16 @@ fun MainScreen(
         }
     }
 
+    var cmd: Cmd? by remember {
+        mutableStateOf(value = null)
+    }
+
+    if (cmd != null) {
+        val c = cmd
+        cmd = null
+        c?.execute()
+    }
+
     LaunchedEffect(Unit) {
         viewModel.eventFlow.collect { event ->
             when (event) {
@@ -52,7 +66,7 @@ fun MainScreen(
                 }
 
                 is MainScreenEvent.ShareText -> {
-                    ShareTextCmd(event.text.toTextWrapper())
+                    cmd = ShareTextCmd(event.text.toTextWrapper())
                 }
             }
         }
