@@ -12,4 +12,10 @@
     <string name="information">Информация</string>
 
     <string name="version">Версия %1$s</string>
+
+    <string name="dark_mode">Ночной режим</string>
+    <string name="colors">Цвета</string>
+    <string name="dynamics">Динамические</string>
+    <string name="my_colors">Мои цвета</string>
+
 </resources>

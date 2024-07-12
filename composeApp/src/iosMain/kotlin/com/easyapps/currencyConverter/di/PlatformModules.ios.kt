@@ -7,6 +7,7 @@ import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepos
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.splash.TestSplashRatesRepositoryImpl
+import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -23,6 +24,14 @@ actual val platformViewModelModule: Module = module {
             appVersionRepository = get()
         )
     }
+
+    single {
+        ThemeSettingsViewModel(
+            themeRepository = get(),
+            premiumRepository = get()
+        )
+    }
+
 }
 actual val platformLocalDataSourceModule: Module = module {
     single<StorageDirProvider> {

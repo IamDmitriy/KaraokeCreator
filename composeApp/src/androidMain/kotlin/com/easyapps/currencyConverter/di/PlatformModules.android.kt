@@ -7,12 +7,14 @@ import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepos
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.splash.TestSplashRatesRepositoryImpl
+import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformViewModelModule: Module = module {
+
     viewModel {
         SplashViewModel(
             ratesRepository = TestSplashRatesRepositoryImpl(),//TODO get()
@@ -23,6 +25,13 @@ actual val platformViewModelModule: Module = module {
     viewModel {
         MainViewModel(
             appVersionRepository = get()
+        )
+    }
+
+    viewModel {
+        ThemeSettingsViewModel(
+            themeRepository = get(),
+            premiumRepository = get()
         )
     }
 

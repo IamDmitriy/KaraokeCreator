@@ -10,6 +10,8 @@ import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
+import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
+import com.easyapps.currencyConverter.data.repository.premium.PremiumRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepository
@@ -80,6 +82,11 @@ private val repositoryModule = module {
             appLDS = get()
         )
     }
+
+    single<PremiumRepository> {
+        PremiumRepositoryImpl()
+    }
+
 }
 
 val dataModules = localDataSourceModule +

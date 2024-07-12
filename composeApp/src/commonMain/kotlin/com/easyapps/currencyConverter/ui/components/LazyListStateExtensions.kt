@@ -1,4 +1,4 @@
-package com.script.autoupdating.core.ui.components
+package com.easyapps.currencyConverter.ui.components
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
