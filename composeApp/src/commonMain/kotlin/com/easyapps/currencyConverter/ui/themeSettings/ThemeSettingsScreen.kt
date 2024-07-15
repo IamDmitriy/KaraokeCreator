@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +19,7 @@ import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,7 +38,6 @@ import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalSmall
-import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Yellow
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
@@ -52,14 +53,18 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ThemeSettingsScreen() {
+fun ThemeSettingsScreen(
+    scrollBehavior: TopAppBarScrollBehavior
+) {
 
     val viewModel: ThemeSettingsViewModel = koinViewModel()
 
     ThemeSettingsScreenContent(
         uiState = viewModel.uiStateFlow.collectAsState().value,
-        listener = viewModel
+        listener = viewModel,
+        scrollBehavior = scrollBehavior
     )
 
 }
@@ -68,14 +73,14 @@ fun ThemeSettingsScreen() {
 @Composable
 fun ThemeSettingsScreenContent(
     uiState: ThemeSettingsUIState,
-    listener: ThemeSettingsScreenListener
+    listener: ThemeSettingsScreenListener,
+    scrollBehavior: TopAppBarScrollBehavior
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(all = SpaceNormal)
+            .verticalScroll(state = rememberScrollState())
     ) {
-
         Text(
             modifier = Modifier
                 .fillMaxWidth(),
@@ -215,13 +220,16 @@ fun ThemeSettingsScreenContent(
         ThemePalette(
             modifier = Modifier
                 .fillMaxWidth(),
-            enabled = false,
+            enabled = true,
             onClicked = {
                 themeColor = it
             },
             selectedThemeColor = themeColor
         )
 
+        for (i in 0..100) {
+            Text(text = i.toString())
+        }
     }
 
 }
@@ -346,29 +354,17 @@ fun ColorItem(
         val radius = size.minDimension / 2
         val center = Offset(x = size.width / 2, y = size.height / 2)
 
-        // Рисуем верхний сегмент (180 градусов)
         drawArc(
             color = primaryColor,
-            startAngle = -180f,
+            startAngle = 180f,
             sweepAngle = 180f,
             useCenter = true,
             topLeft = Offset(center.x - radius, center.y - radius),
             size = Size(radius * 2, radius * 2)
         )
 
-        // Рисуем левый нижний сегмент (90 градусов)
         drawArc(
             color = secondaryColor,
-            startAngle = 180f,
-            sweepAngle = 90f,
-            useCenter = true,
-            topLeft = Offset(center.x - radius, center.y - radius),
-            size = Size(radius * 2, radius * 2)
-        )
-
-        // Рисуем правый нижний сегмент (90 градусов)
-        drawArc(
-            color = tertiaryColor,
             startAngle = 90f,
             sweepAngle = 90f,
             useCenter = true,
@@ -376,7 +372,15 @@ fun ColorItem(
             size = Size(radius * 2, radius * 2)
         )
 
-        // Рисуем анимированную рамку, если элемент выбран
+        drawArc(
+            color = tertiaryColor,
+            startAngle = 0f,
+            sweepAngle = 90f,
+            useCenter = true,
+            topLeft = Offset(center.x - radius, center.y - radius),
+            size = Size(radius * 2, radius * 2)
+        )
+
         val borderWidthPx = borderWidth.toPx()
         if (borderWidthPx != 0f) {
             // Если не делать костылик, то проглядывает небольшая жёлтая полоска

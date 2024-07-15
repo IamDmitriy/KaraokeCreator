@@ -1,6 +1,8 @@
 package com.easyapps.currencyConverter.ui.main.components
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -13,10 +15,12 @@ import com.easyapps.currencyConverter.ui.main.RatesDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainGraph(
     modifier: Modifier = Modifier,
-    navController: NavHostController
+    navController: NavHostController,
+    scrollBehavior: TopAppBarScrollBehavior
 ) {
     NavHost(
         modifier = modifier,
@@ -33,7 +37,9 @@ fun MainGraph(
         composable(
             route = ThemeSettingsDestination.route
         ) {
-            ThemeSettingsScreen()
+            ThemeSettingsScreen(
+                scrollBehavior = scrollBehavior
+            )
         }
 
         composable(

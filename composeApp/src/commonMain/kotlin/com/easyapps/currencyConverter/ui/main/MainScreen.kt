@@ -2,14 +2,22 @@ package com.easyapps.currencyConverter.ui.main
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -29,6 +39,10 @@ import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.ui.main.components.MainGraph
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
+import currencyconverter.composeapp.generated.resources.Res
+import currencyconverter.composeapp.generated.resources.ic_menu
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun MainScreen(
@@ -82,13 +96,14 @@ fun MainScreen(
 
 }
 
+@OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreenContent(
-    onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit,
-    listener: MainListener,
     uiState: MainUIState,
+    listener: MainListener,
+    drawerState: DrawerState,
     navController: NavHostController,
-    drawerState: DrawerState
+    onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
 
     val targetValue = drawerState.targetValue
@@ -116,16 +131,43 @@ fun MainScreenContent(
             }
         }
     ) {
+        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
+
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
             containerColor = MaterialTheme.colorScheme.primary,
+            topBar = {
+                CenterAlignedTopAppBar(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    title = {
+                        Text(
+                            text = "test",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = {}) {
+                            Icon(
+                                painter = painterResource(resource = Res.drawable.ic_menu),
+                                contentDescription = null
+                            )
+                        }
+                    },
+                    scrollBehavior = scrollBehavior
+                )
+            }
         ) { paddingValues ->
             MainGraph(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues = paddingValues)
                     .background(color = MaterialTheme.colorScheme.background),
-                navController = navController
+                navController = navController,
+                scrollBehavior = scrollBehavior
             )
         }
     }
