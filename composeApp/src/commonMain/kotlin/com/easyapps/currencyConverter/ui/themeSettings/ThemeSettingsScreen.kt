@@ -1,17 +1,16 @@
 package com.easyapps.currencyConverter.ui.themeSettings
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,17 +21,23 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalSmall
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
+import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Yellow
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
@@ -190,22 +195,104 @@ fun ThemeSettingsScreenContent(
             )
         }
 
+        SpacerHorizontalNormal()
+
+        Text(
+            modifier = Modifier
+                .fillMaxWidth(),
+            text = stringResource(resource = Res.string.my_colors),
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+
+        SpacerHorizontalNormal()
+
+        var themeColor by remember {
+            mutableStateOf(ThemeColor.GREEN)
+        }
+
+        ThemePalette(
+            modifier = Modifier
+                .fillMaxWidth(),
+            enabled = false,
+            onClicked = {
+                themeColor = it
+            },
+            selectedThemeColor = themeColor
+        )
+
     }
 
 }
 
 @Composable
-fun Colors(
+fun ThemePalette(
     modifier: Modifier = Modifier,
     enabled: Boolean,
-    onClicked: (themeColor: ThemeColor) -> Unit
+    onClicked: (themeColor: ThemeColor) -> Unit,
+    selectedThemeColor: ThemeColor
 ) {
-
-    Column {
-
-        Row {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(
+            modifier = Modifier,
+            horizontalArrangement = Arrangement.spacedBy(space = SpaceSmall)
+        ) {
             ColorItem(
-                enabled =
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.RED,
+                onClicked = onClicked,
+                themeColor = ThemeColor.RED
+            )
+
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.ORANGE,
+                onClicked = onClicked,
+                themeColor = ThemeColor.ORANGE
+            )
+
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.YELLOW,
+                onClicked = onClicked,
+                themeColor = ThemeColor.YELLOW
+            )
+
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.GREEN,
+                onClicked = onClicked,
+                themeColor = ThemeColor.GREEN
+            )
+        }
+
+        SpacerHorizontalNormal()
+
+        Row(
+            modifier = Modifier,
+            horizontalArrangement = Arrangement.spacedBy(space = SpaceSmall)
+        ) {
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.LIGHT_BLUE,
+                onClicked = onClicked,
+                themeColor = ThemeColor.LIGHT_BLUE
+            )
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.BLUE,
+                onClicked = onClicked,
+                themeColor = ThemeColor.BLUE
+            )
+            ColorItem(
+                enabled = enabled,
+                selected = selectedThemeColor == ThemeColor.PURPLE,
+                onClicked = onClicked,
+                themeColor = ThemeColor.PURPLE
             )
         }
 
@@ -217,9 +304,9 @@ fun Colors(
 fun ColorItem(
     modifier: Modifier = Modifier,
     enabled: Boolean,
+    selected: Boolean,
     onClicked: (themeColor: ThemeColor) -> Unit,
-    themeColor: ThemeColor,
-    selected: Boolean
+    themeColor: ThemeColor
 ) {
     val primaryColor = if (CustomTheme.colors.isDark) {
         themeColor.primaryColorDark
@@ -240,18 +327,21 @@ fun ColorItem(
     }.toEnabledState(enabled = enabled)
 
     val selectorColor = Yellow
+        .toEnabledState(enabled = enabled)
 
-    val infiniteTransition = rememberInfiniteTransition()
-    val borderWidth by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = if (selected) 8f else 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        )
+    val borderWidth by animateDpAsState(
+        targetValue = if (selected) 4.dp else 0.dp
     )
-    androidx.compose.foundation.Canvas(
-        modifier = modifier.clickable { onClicked(themeColor) }
+
+    Canvas(
+        modifier = modifier
+            .size(48.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                enabled = enabled,
+                onClick = { onClicked(themeColor) }
+            )
     ) {
         val radius = size.minDimension / 2
         val center = Offset(x = size.width / 2, y = size.height / 2)
@@ -287,12 +377,14 @@ fun ColorItem(
         )
 
         // Рисуем анимированную рамку, если элемент выбран
-        if (selected) {
+        val borderWidthPx = borderWidth.toPx()
+        if (borderWidthPx != 0f) {
+            // Если не делать костылик, то проглядывает небольшая жёлтая полоска
             drawCircle(
                 color = selectorColor,
-                radius = radius + borderWidth,
+                radius = radius,
                 center = center,
-                style = Stroke(width = borderWidth)
+                style = Stroke(width = borderWidthPx)
             )
         }
     }
