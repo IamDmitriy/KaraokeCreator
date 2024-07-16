@@ -80,6 +80,7 @@ class ThemeSettingsViewModel(
             return
         }
 
+        themeRepository.isDynamicColorEnabled = false
         themeRepository.themeColor = themeColor
     }
 

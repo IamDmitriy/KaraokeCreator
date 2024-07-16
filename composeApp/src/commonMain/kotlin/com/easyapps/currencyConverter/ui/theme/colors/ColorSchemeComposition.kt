@@ -3,6 +3,6 @@ package com.easyapps.currencyConverter.ui.theme.colors
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightColorScheme
 
-val LocalMainColorScheme = staticCompositionLocalOf {
+val LocalCustomColorScheme = staticCompositionLocalOf {
     customLightColorScheme
 }

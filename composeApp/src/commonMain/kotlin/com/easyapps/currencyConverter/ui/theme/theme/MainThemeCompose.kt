@@ -11,7 +11,7 @@ import com.easyapps.currencyConverter.core.ui.switch
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
-import com.easyapps.currencyConverter.ui.theme.colors.LocalMainColorScheme
+import com.easyapps.currencyConverter.ui.theme.colors.LocalCustomColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customDarkColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightColorScheme
 import greenDarkScheme
@@ -77,7 +77,7 @@ fun CommonMainThemeCompose(
     MaterialTheme(colorScheme = materialColorScheme) {
         CompositionLocalProvider(
             LocalRippleTheme provides CustomRippleTheme(color = customColorScheme.ripple),
-            LocalMainColorScheme provides customColorScheme
+            LocalCustomColorScheme provides customColorScheme
         ) {
             content(
                 onSystemUIConfigChanged

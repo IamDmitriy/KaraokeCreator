@@ -40,6 +40,7 @@ import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.ui.main.components.MainGraph
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_menu
 import kotlinx.coroutines.launch
@@ -115,11 +116,11 @@ fun MainScreenContent(
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
 
-    val targetValue = drawerState.targetValue
-    LaunchedEffect(targetValue) {
+    val isLightContent = !CustomTheme.colors.isDark
+    LaunchedEffect(isLightContent) {
         onSystemUIStateChanged(
             SystemUIState(
-                isLightContent = true
+                isLightContent = isLightContent
             )
         )
     }
