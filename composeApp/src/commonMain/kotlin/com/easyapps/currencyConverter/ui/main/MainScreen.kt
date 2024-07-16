@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -41,6 +42,7 @@ import com.easyapps.currencyConverter.ui.main.components.MainGraph
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_menu
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
@@ -52,6 +54,7 @@ fun MainScreen(
     val viewModel: MainViewModel = koinViewModel()
 
     val navController = rememberNavController()
+    val coroutineScope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val navBackStackEntry by navController.currentBackStackEntryAsState()
 
@@ -91,7 +94,12 @@ fun MainScreen(
         listener = viewModel,
         uiState = viewModel.uiStateFlow.collectAsState().value,
         navController = navController,
-        drawerState = drawerState
+        drawerState = drawerState,
+        onOpenMenuClicked = {
+            coroutineScope.launch {
+                drawerState.open()
+            }
+        }
     )
 
 }
@@ -103,6 +111,7 @@ fun MainScreenContent(
     listener: MainListener,
     drawerState: DrawerState,
     navController: NavHostController,
+    onOpenMenuClicked: () -> Unit,
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
 
@@ -147,7 +156,9 @@ fun MainScreenContent(
                         )
                     },
                     navigationIcon = {
-                        IconButton(onClick = {}) {
+                        IconButton(
+                            onClick = onOpenMenuClicked
+                        ) {
                             Icon(
                                 painter = painterResource(resource = Res.drawable.ic_menu),
                                 contentDescription = null
