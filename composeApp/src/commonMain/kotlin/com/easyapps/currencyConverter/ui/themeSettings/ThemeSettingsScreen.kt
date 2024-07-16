@@ -20,7 +20,6 @@ import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -54,11 +53,9 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
-fun ThemeSettingsScreen(
-    scrollBehavior: TopAppBarScrollBehavior
-) {
+fun ThemeSettingsScreen() {
 
     val viewModel: ThemeSettingsViewModel = koinViewModel()
 
@@ -131,7 +128,7 @@ fun ThemeSettingsScreenContent(
             )
             SegmentedButton(
                 checked = uiState.darkMode == DarkMode.DARK,
-                enabled = false,
+                enabled = true,
                 onCheckedChange = {
                     listener.selectDarkMode(darkMode = DarkMode.DARK)
                 },

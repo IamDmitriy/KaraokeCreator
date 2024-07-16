@@ -37,9 +37,7 @@ fun MainGraph(
         composable(
             route = ThemeSettingsDestination.route
         ) {
-            ThemeSettingsScreen(
-                scrollBehavior = scrollBehavior
-            )
+            ThemeSettingsScreen()
         }
 
         composable(

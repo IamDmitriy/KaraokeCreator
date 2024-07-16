@@ -5,6 +5,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import blueDarkScheme
+import blueLightScheme
 import com.easyapps.currencyConverter.core.ui.switch
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
@@ -14,6 +16,16 @@ import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customDarkCol
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightColorScheme
 import greenDarkScheme
 import greenLightScheme
+import lightBlueDarkScheme
+import lightBlueLightScheme
+import orangeDarkScheme
+import orangeLightScheme
+import purpleDarkScheme
+import purpleLightScheme
+import redDarkScheme
+import redLightScheme
+import yellowDarkScheme
+import yellowLightScheme
 
 expect val isDynamicColorAvailablePlatform: Boolean
 
@@ -39,23 +51,23 @@ fun CommonMainThemeCompose(
 ) {
     val lightColorScheme = dynamicColorScheme
         ?: when (themeColor) {
-            ThemeColor.RED -> greenLightScheme
-            ThemeColor.ORANGE -> greenLightScheme
-            ThemeColor.YELLOW -> greenLightScheme
+            ThemeColor.RED -> redLightScheme
+            ThemeColor.ORANGE -> orangeLightScheme
+            ThemeColor.YELLOW -> yellowLightScheme
             ThemeColor.GREEN -> greenLightScheme
-            ThemeColor.LIGHT_BLUE -> greenLightScheme
-            ThemeColor.BLUE -> greenLightScheme
-            ThemeColor.PURPLE -> greenLightScheme
+            ThemeColor.LIGHT_BLUE -> lightBlueLightScheme
+            ThemeColor.BLUE -> blueLightScheme
+            ThemeColor.PURPLE -> purpleLightScheme
         }
 
     val darkColorScheme = dynamicColorScheme ?: when (themeColor) {
-        ThemeColor.RED -> greenDarkScheme
-        ThemeColor.ORANGE -> greenDarkScheme
-        ThemeColor.YELLOW -> greenDarkScheme
+        ThemeColor.RED -> redDarkScheme
+        ThemeColor.ORANGE -> orangeDarkScheme
+        ThemeColor.YELLOW -> yellowDarkScheme
         ThemeColor.GREEN -> greenDarkScheme
-        ThemeColor.LIGHT_BLUE -> greenDarkScheme
-        ThemeColor.BLUE -> greenDarkScheme
-        ThemeColor.PURPLE -> greenDarkScheme
+        ThemeColor.LIGHT_BLUE -> lightBlueDarkScheme
+        ThemeColor.BLUE -> blueDarkScheme
+        ThemeColor.PURPLE -> purpleDarkScheme
     }
 
     val customColorScheme =
