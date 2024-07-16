@@ -110,10 +110,7 @@ fun MainScreenContent(
     LaunchedEffect(targetValue) {
         onSystemUIStateChanged(
             SystemUIState(
-                isLightContent = when (targetValue) {
-                    DrawerValue.Closed -> false
-                    DrawerValue.Open -> true
-                }
+                isLightContent = true
             )
         )
     }
@@ -137,7 +134,7 @@ fun MainScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
-            containerColor = MaterialTheme.colorScheme.primary,
+            containerColor = MaterialTheme.colorScheme.background,
             topBar = {
                 CenterAlignedTopAppBar(
                     modifier = Modifier
