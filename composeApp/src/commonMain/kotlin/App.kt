@@ -8,7 +8,6 @@ import com.easyapps.currencyConverter.ui.theme.theme.PlatformMainThemeCompose
 fun App() {
     val themeRepository = KoinHelper.getThemeRepository()
 
-    // TODO может создать viewModel для приложения?
     PlatformMainThemeCompose(
         darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
         themeColor = themeRepository.themeColorStateFlow.collectAsState().value,

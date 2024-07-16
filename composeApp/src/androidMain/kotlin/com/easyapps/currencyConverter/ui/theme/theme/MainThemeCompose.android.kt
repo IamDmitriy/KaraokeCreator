@@ -14,10 +14,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
+import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 
 actual val isDynamicColorAvailablePlatform: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -32,14 +34,22 @@ actual fun PlatformMainThemeCompose(
 ) {
 
     val isDarkTheme = darkMode.isDarkTheme()
+    LaunchedEffect(isDarkTheme) {
+        log("isDarkTheme = $isDarkTheme", THEME_DEBUG_TAG)
+    }
 
-    val dynamicColorScheme =
-        if (isDynamicColorEnabled && isDynamicColorAvailablePlatform && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val context = LocalContext.current
-            if (darkMode.isDarkTheme()) dynamicDarkColorScheme(context) else dynamicLightColorScheme(
-                context
-            )
-        } else null
+    val dynamicColorScheme = if (
+        isDynamicColorEnabled
+        && isDynamicColorAvailablePlatform
+        && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    ) {
+        val context = LocalContext.current
+        if (darkMode.isDarkTheme()) {
+            dynamicDarkColorScheme(context)
+        } else {
+            dynamicLightColorScheme(context)
+        }
+    } else null
 
     var systemUIState by remember {
         mutableStateOf(

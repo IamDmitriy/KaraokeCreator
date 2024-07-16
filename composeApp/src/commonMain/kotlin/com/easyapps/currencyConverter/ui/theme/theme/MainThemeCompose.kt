@@ -5,12 +5,15 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import blueDarkScheme
 import blueLightScheme
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.switch
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
+import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.theme.colors.LocalCustomColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customDarkColorScheme
 import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightColorScheme
@@ -31,9 +34,9 @@ expect val isDynamicColorAvailablePlatform: Boolean
 
 @Composable
 expect fun PlatformMainThemeCompose(
-    darkMode: DarkMode = DarkMode.LIGHT,
-    themeColor: ThemeColor = ThemeColor.GREEN,
-    isDynamicColorEnabled: Boolean = false,
+    darkMode: DarkMode,
+    themeColor: ThemeColor,
+    isDynamicColorEnabled: Boolean,
     content: @Composable (
         onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
@@ -49,6 +52,10 @@ fun CommonMainThemeCompose(
         onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
 ) {
+    LaunchedEffect(isDarkTheme) {
+        log("CommonMainThemeCompose isDarkTheme = $isDarkTheme", THEME_DEBUG_TAG)
+    }
+
     val lightColorScheme = dynamicColorScheme
         ?: when (themeColor) {
             ThemeColor.RED -> redLightScheme
@@ -73,6 +80,13 @@ fun CommonMainThemeCompose(
     val customColorScheme =
         (if (isDarkTheme) customDarkColorScheme else customLightColorScheme).switch()
     val materialColorScheme = (if (isDarkTheme) lightColorScheme else darkColorScheme).switch()
+
+    LaunchedEffect(materialColorScheme) {
+        log(
+            "CommonMainThemeCompose isDarkTheme = $isDarkTheme materialColorScheme = $materialColorScheme ",
+            THEME_DEBUG_TAG
+        )
+    }
 
     MaterialTheme(colorScheme = materialColorScheme) {
         CompositionLocalProvider(

@@ -23,7 +23,6 @@ class ThemeRepositoryImpl : ThemeRepository {
     override val darkModeStateFlow: MutableStateFlow<DarkMode> =
         MutableStateFlow(value = DarkMode.LIGHT)
 
-
     override var darkMode: DarkMode
         get() = darkModeStateFlow.value
         set(value) {
