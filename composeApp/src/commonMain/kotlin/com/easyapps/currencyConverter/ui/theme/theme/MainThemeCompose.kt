@@ -15,7 +15,7 @@ import com.easyapps.currencyConverter.ui.theme.colors.colorSchemes.customLightCo
 import greenDarkScheme
 import greenLightScheme
 
-expect val isDynamicColorAvailable: Boolean
+expect val isDynamicColorAvailablePlatform: Boolean
 
 @Composable
 expect fun PlatformMainThemeCompose(

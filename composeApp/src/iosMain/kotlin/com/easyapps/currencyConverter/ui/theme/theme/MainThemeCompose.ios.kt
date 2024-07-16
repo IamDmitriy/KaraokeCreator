@@ -6,7 +6,7 @@ import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 
-actual val isDynamicColorAvailable: Boolean = false
+actual val isDynamicColorAvailablePlatform: Boolean = false
 
 @Composable
 actual fun PlatformMainThemeCompose(

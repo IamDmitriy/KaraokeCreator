@@ -19,7 +19,7 @@ import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 
-actual val isDynamicColorAvailable: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+actual val isDynamicColorAvailablePlatform: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 @Composable
 actual fun PlatformMainThemeCompose(
@@ -34,7 +34,7 @@ actual fun PlatformMainThemeCompose(
     val isDarkTheme = darkMode.isDarkTheme()
 
     val dynamicColorScheme =
-        if (isDynamicColorEnabled && isDynamicColorAvailable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (isDynamicColorEnabled && isDynamicColorAvailablePlatform && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val context = LocalContext.current
             if (darkMode.isDarkTheme()) dynamicDarkColorScheme(context) else dynamicLightColorScheme(
                 context

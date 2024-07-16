@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -23,9 +24,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -35,9 +34,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.di.koinViewModel
+import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalSmall
+import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Yellow
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
@@ -63,8 +64,7 @@ fun ThemeSettingsScreen(
 
     ThemeSettingsScreenContent(
         uiState = viewModel.uiStateFlow.collectAsState().value,
-        listener = viewModel,
-        scrollBehavior = scrollBehavior
+        listener = viewModel
     )
 
 }
@@ -73,12 +73,12 @@ fun ThemeSettingsScreen(
 @Composable
 fun ThemeSettingsScreenContent(
     uiState: ThemeSettingsUIState,
-    listener: ThemeSettingsScreenListener,
-    scrollBehavior: TopAppBarScrollBehavior
+    listener: ThemeSettingsScreenListener
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .padding(horizontal = SpaceNormal)
             .verticalScroll(state = rememberScrollState())
     ) {
         Text(
@@ -97,10 +97,9 @@ fun ThemeSettingsScreenContent(
                 .fillMaxWidth()
         ) {
             SegmentedButton(
-                checked = true,
-                enabled = true,
+                checked = uiState.darkMode == DarkMode.LIGHT,
                 onCheckedChange = {
-
+                    listener.selectDarkMode(darkMode = DarkMode.LIGHT)
                 },
                 shape = SegmentedButtonDefaults.itemShape(
                     index = 0,
@@ -114,10 +113,10 @@ fun ThemeSettingsScreenContent(
                 }
             )
             SegmentedButton(
-                checked = false,
-                enabled = true,
+                checked = uiState.darkMode == DarkMode.SYSTEM,
+                enabled = true, // Некорректные цвета на при состоянии enabled = false
                 onCheckedChange = {
-
+                    listener.selectDarkMode(darkMode = DarkMode.SYSTEM)
                 },
                 shape = SegmentedButtonDefaults.itemShape(
                     index = 1,
@@ -131,10 +130,10 @@ fun ThemeSettingsScreenContent(
                 }
             )
             SegmentedButton(
-                checked = false,
+                checked = uiState.darkMode == DarkMode.DARK,
                 enabled = false,
                 onCheckedChange = {
-
+                    listener.selectDarkMode(darkMode = DarkMode.DARK)
                 },
                 shape = SegmentedButtonDefaults.itemShape(
                     index = 2,
@@ -151,56 +150,58 @@ fun ThemeSettingsScreenContent(
 
         SpacerHorizontalNormal()
 
-        Text(
-            modifier = Modifier
-                .fillMaxWidth(),
-            text = stringResource(resource = Res.string.colors),
-            style = MaterialTheme.typography.labelLarge,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        SpacerHorizontalSmall()
-
-        MultiChoiceSegmentedButtonRow(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            SegmentedButton(
-                checked = false,
-                enabled = true,
-                onCheckedChange = {
-
-                },
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = 0,
-                    count = 2
-                ),
-                label = {
-                    Text(
-                        text = stringResource(resource = Res.string.dynamics)
-                    )
-                }
+        if (uiState.isDynamicColorAvailable) {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = stringResource(resource = Res.string.colors),
+                style = MaterialTheme.typography.labelLarge,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground
             )
-            SegmentedButton(
-                checked = false,
-                enabled = false,
-                onCheckedChange = {
 
-                },
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = 1,
-                    count = 2
-                ),
-                label = {
-                    Text(
-                        text = stringResource(resource = Res.string.my_colors)
-                    )
-                }
-            )
+            SpacerHorizontalSmall()
+
+            MultiChoiceSegmentedButtonRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
+                SegmentedButton(
+                    checked = uiState.isDynamicColor,
+                    enabled = true,
+                    onCheckedChange = {
+                        listener.selectDynamicColor(isDynamicColor = true)
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(
+                        index = 0,
+                        count = 2
+                    ),
+                    label = {
+                        Text(
+                            text = stringResource(resource = Res.string.dynamics)
+                        )
+                    }
+                )
+                SegmentedButton(
+                    checked = !uiState.isDynamicColor,
+                    enabled = true,
+                    onCheckedChange = {
+                        listener.selectDynamicColor(isDynamicColor = false)
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(
+                        index = 1,
+                        count = 2
+                    ),
+                    label = {
+                        Text(
+                            text = stringResource(resource = Res.string.my_colors)
+                        )
+                    }
+                )
+            }
+
+            SpacerHorizontalNormal()
         }
-
-        SpacerHorizontalNormal()
 
         Text(
             modifier = Modifier
@@ -213,23 +214,16 @@ fun ThemeSettingsScreenContent(
 
         SpacerHorizontalNormal()
 
-        var themeColor by remember {
-            mutableStateOf(ThemeColor.GREEN)
-        }
-
         ThemePalette(
             modifier = Modifier
                 .fillMaxWidth(),
             enabled = true,
             onClicked = {
-                themeColor = it
+                // TODO не забудь выключить динамик калор при клике
+                listener.selectThemeColor(themeColor = it)
             },
-            selectedThemeColor = themeColor
+            selectedThemeColor = uiState.themeColor
         )
-
-        for (i in 0..100) {
-            Text(text = i.toString())
-        }
     }
 
 }
@@ -303,9 +297,7 @@ fun ThemePalette(
                 themeColor = ThemeColor.PURPLE
             )
         }
-
     }
-
 }
 
 @Composable
