@@ -33,11 +33,13 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.core.ui.cmd.Cmd
 import com.easyapps.currencyConverter.core.ui.cmd.ShareTextCmd
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
+import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.components.MainGraph
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
@@ -116,8 +118,9 @@ fun MainScreenContent(
     onSystemUIStateChanged: (systemUIState: SystemUIState) -> Unit
 ) {
 
-    val isLightContent = !CustomTheme.colors.isDark
+    val isLightContent = CustomTheme.colors.isDark
     LaunchedEffect(isLightContent) {
+        log("MainScreenContent isLightContent = $isLightContent", THEME_DEBUG_TAG)
         onSystemUIStateChanged(
             SystemUIState(
                 isLightContent = isLightContent

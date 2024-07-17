@@ -5,7 +5,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import blueDarkScheme
 import blueLightScheme
 import com.easyapps.currencyConverter.core.common.utils.log
@@ -52,8 +52,16 @@ fun CommonMainThemeCompose(
         onSystemUIConfigChanged: (systemUIState: SystemUIState) -> Unit
     ) -> Unit
 ) {
-    LaunchedEffect(isDarkTheme) {
-        log("CommonMainThemeCompose isDarkTheme = $isDarkTheme", THEME_DEBUG_TAG)
+
+    SideEffect {
+        log(
+            """
+            CommonMainThemeCompose
+            isDarkTheme = $isDarkTheme
+            themeColor = $themeColor
+            dynamicColorScheme = $dynamicColorScheme
+        """.trimIndent(), THEME_DEBUG_TAG
+        )
     }
 
     val lightColorScheme = dynamicColorScheme
@@ -67,26 +75,20 @@ fun CommonMainThemeCompose(
             ThemeColor.PURPLE -> purpleLightScheme
         }
 
-    val darkColorScheme = dynamicColorScheme ?: when (themeColor) {
-        ThemeColor.RED -> redDarkScheme
-        ThemeColor.ORANGE -> orangeDarkScheme
-        ThemeColor.YELLOW -> yellowDarkScheme
-        ThemeColor.GREEN -> greenDarkScheme
-        ThemeColor.LIGHT_BLUE -> lightBlueDarkScheme
-        ThemeColor.BLUE -> blueDarkScheme
-        ThemeColor.PURPLE -> purpleDarkScheme
-    }
+    val darkColorScheme = dynamicColorScheme
+        ?: when (themeColor) {
+            ThemeColor.RED -> redDarkScheme
+            ThemeColor.ORANGE -> orangeDarkScheme
+            ThemeColor.YELLOW -> yellowDarkScheme
+            ThemeColor.GREEN -> greenDarkScheme
+            ThemeColor.LIGHT_BLUE -> lightBlueDarkScheme
+            ThemeColor.BLUE -> blueDarkScheme
+            ThemeColor.PURPLE -> purpleDarkScheme
+        }
 
     val customColorScheme =
         (if (isDarkTheme) customDarkColorScheme else customLightColorScheme).switch()
-    val materialColorScheme = (if (isDarkTheme) lightColorScheme else darkColorScheme).switch()
-
-    LaunchedEffect(materialColorScheme) {
-        log(
-            "CommonMainThemeCompose isDarkTheme = $isDarkTheme materialColorScheme = $materialColorScheme ",
-            THEME_DEBUG_TAG
-        )
-    }
+    val materialColorScheme = (if (isDarkTheme) darkColorScheme else lightColorScheme).switch()
 
     MaterialTheme(colorScheme = materialColorScheme) {
         CompositionLocalProvider(

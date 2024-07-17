@@ -1,6 +1,9 @@
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.di.KoinHelper
+import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.root.RootScreen
 import com.easyapps.currencyConverter.ui.theme.theme.PlatformMainThemeCompose
 
@@ -8,10 +11,22 @@ import com.easyapps.currencyConverter.ui.theme.theme.PlatformMainThemeCompose
 fun App() {
     val themeRepository = KoinHelper.getThemeRepository()
 
+    val darkMode by themeRepository.darkModeStateFlow.collectAsState()
+    val themeColor by themeRepository.themeColorStateFlow.collectAsState()
+    val isDynamicColor by themeRepository.isDynamicColorEnabledStateFlow.collectAsState()
+    log(
+        """
+        App
+        darkMode = $darkMode
+        themeColor = $themeColor
+        isDynamicColor = $isDynamicColor
+    """.trimIndent(), THEME_DEBUG_TAG
+    )
+
     PlatformMainThemeCompose(
-        darkMode = themeRepository.darkModeStateFlow.collectAsState().value,
-        themeColor = themeRepository.themeColorStateFlow.collectAsState().value,
-        isDynamicColorEnabled = themeRepository.isDynamicColorEnabledStateFlow.collectAsState().value
+        darkMode = darkMode,
+        themeColor = themeColor,
+        isDynamicColorEnabled = isDynamicColor
     ) { onSystemUIStateChanged ->
         RootScreen(
             onSystemUIStateChanged = onSystemUIStateChanged

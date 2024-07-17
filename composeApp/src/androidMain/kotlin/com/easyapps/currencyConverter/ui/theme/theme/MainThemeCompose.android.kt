@@ -54,7 +54,7 @@ actual fun PlatformMainThemeCompose(
     var systemUIState by remember {
         mutableStateOf(
             SystemUIState(
-                isLightContent = !isDarkTheme
+                isLightContent = isDarkTheme
             )
         )
     }
