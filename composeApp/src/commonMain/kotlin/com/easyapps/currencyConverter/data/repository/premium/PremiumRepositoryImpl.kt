@@ -3,9 +3,7 @@ package com.easyapps.currencyConverter.data.repository.premium
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
 class PremiumRepositoryImpl : PremiumRepository, CoroutineScope {
@@ -18,9 +16,10 @@ class PremiumRepositoryImpl : PremiumRepository, CoroutineScope {
         get() = isPremiumStateFlow.value
 
     init {
-        launch {
-            delay(20_000)
-            isPremiumStateFlow.value = false
-        }
+        //TODO для тестов сброса премиума
+        /*  launch {
+              delay(20_000)
+              isPremiumStateFlow.value = false
+          }*/
     }
 }

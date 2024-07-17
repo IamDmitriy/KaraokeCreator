@@ -4,6 +4,8 @@ import com.easyapps.currencyConverter.data.localDataSource.app.AppLDS
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
+import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDS
+import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
@@ -49,6 +51,12 @@ private val localDataSourceModule = module {
             settings = get()
         )
     }
+
+    single<ThemeSettingsLDS> {
+        ThemeSettingsLDSImpl(
+            settings = get()
+        )
+    }
 }
 
 private val remoteDataSourceModule = module {
@@ -75,7 +83,8 @@ private val repositoryModule = module {
 
     single<ThemeRepository> {
         ThemeRepositoryImpl(
-            premiumRepository = get()
+            premiumRepository = get(),
+            lds = get()
         )
     }
 
