@@ -4,6 +4,7 @@ import com.easyapps.currencyConverter.core.common.utils.StorageDirAndroidImpl
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryAndroidImpl
+import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.splash.TestSplashRatesRepositoryImpl
@@ -14,7 +15,6 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformViewModelModule: Module = module {
-
     viewModel {
         SplashViewModel(
             ratesRepository = TestSplashRatesRepositoryImpl(),//TODO get()
@@ -35,7 +35,11 @@ actual val platformViewModelModule: Module = module {
         )
     }
 
-
+    viewModel {
+        LanguageSettingsViewModel(
+            languageRepository = get()
+        )
+    }
 }
 actual val platformLocalDataSourceModule: Module = module {
     single<StorageDirProvider> {

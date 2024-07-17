@@ -7,7 +7,7 @@ import com.easyapps.currencyConverter.core.ui.list.BaseListCallback
 import com.easyapps.currencyConverter.core.ui.list.BaseListItem
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageScreenListener
 
-data class LanguageItemUiState(
+data class LanguageItem(
     val language: Language,
     val isSelected: Boolean
 ) : BaseListItem() {
@@ -24,5 +24,4 @@ data class LanguageItemUiState(
             listener = callback as? LanguageScreenListener
         )
     }
-
 }

@@ -1,9 +1,10 @@
 package com.easyapps.currencyConverter.ui.languageSettings
 
+import androidx.lifecycle.ViewModel
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.language.Language
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
-import com.easyapps.currencyConverter.ui.languageSettings.components.LanguageItemUiState
+import com.easyapps.currencyConverter.ui.languageSettings.components.LanguageItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,11 +15,11 @@ import kotlin.coroutines.CoroutineContext
 
 class LanguageSettingsViewModel(
     private val languageRepository: LanguageRepository
-) : LanguageScreenListener, CoroutineScope {
+) : ViewModel(), LanguageScreenListener, CoroutineScope {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
-    val uiStateFlow: StateFlow<LanguageSettingsUiState> = languageRepository.languageFlow.map {
+    val uiStateFlow: StateFlow<LanguageSettingsUIState> = languageRepository.languageFlow.map {
         map(
             curLanguage = it,
             languages = languageRepository.availableLanguages()
@@ -26,26 +27,23 @@ class LanguageSettingsViewModel(
     }.stateIn(
         scope = this,
         started = SharingStarted.WhileSubscribed(),
-        initialValue = LanguageSettingsUiState(
+        initialValue = LanguageSettingsUIState(
             items = emptyList()
         )
     )
 
-    init {
-
-    }
-
     private fun map(
         curLanguage: Language,
         languages: List<Language>
-    ): LanguageSettingsUiState {
-        return LanguageSettingsUiState(languages.map {
-            LanguageItemUiState(
-                it,
-                curLanguage == it
-            )
-        })
-
+    ): LanguageSettingsUIState {
+        return LanguageSettingsUIState(
+            languages.map {
+                LanguageItem(
+                    language = it,
+                    isSelected = curLanguage == it
+                )
+            }
+        )
     }
 
     override fun selectLanguge(code: String) {

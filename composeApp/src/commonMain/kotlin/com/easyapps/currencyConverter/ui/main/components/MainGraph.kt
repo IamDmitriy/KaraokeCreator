@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsScreen
 import com.easyapps.currencyConverter.ui.main.InformationDestination
 import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
 import com.easyapps.currencyConverter.ui.main.PremiumDestination
@@ -43,7 +44,7 @@ fun MainGraph(
         composable(
             route = LanguageSettingsDestination.route
         ) {
-            Text("LanguageSettingsDestination")
+            LanguageSettingsScreen()
         }
 
         composable(
