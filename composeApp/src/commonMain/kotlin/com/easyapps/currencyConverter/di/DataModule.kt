@@ -74,7 +74,9 @@ private val repositoryModule = module {
     }
 
     single<ThemeRepository> {
-        ThemeRepositoryImpl()
+        ThemeRepositoryImpl(
+            premiumRepository = get()
+        )
     }
 
     single<AppRepository> {

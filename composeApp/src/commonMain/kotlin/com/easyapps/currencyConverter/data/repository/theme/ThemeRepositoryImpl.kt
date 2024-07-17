@@ -1,11 +1,36 @@
 package com.easyapps.currencyConverter.data.repository.theme
 
+import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
+import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.theme.theme.isDynamicColorAvailablePlatform
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlin.coroutines.CoroutineContext
 
-class ThemeRepositoryImpl : ThemeRepository {
+class ThemeRepositoryImpl(
+    premiumRepository: PremiumRepository
+) : ThemeRepository, CoroutineScope {
+
+    override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
+
+    init {
+        premiumRepository.isPremiumStateFlow.onEach { isPremium ->
+            if (!isPremium) reset()
+        }.launchIn(
+            scope = this
+        )
+    }
+
+    private fun reset() {
+        darkMode = defaultDarkMode
+        themeColor = defaultThemeColor
+        isDynamicColorEnabled = defaultIsDynamicColorEnabled
+    }
 
     override val defaultDarkMode: DarkMode = DarkMode.LIGHT
     override val defaultThemeColor: ThemeColor = ThemeColor.GREEN

@@ -48,9 +48,7 @@ class ThemeSettingsViewModel(
     )
 
     override fun selectDarkMode(darkMode: DarkMode) {
-        // Если у чела не премиум и он выбирает не дефолтный режим
-        // показыаем диалог
-        if (!isPremium && darkMode != themeRepository.defaultDarkMode) {
+        if (!isPremium) {
             viewModelScope.launch {
                 _eventFlow.emit(ThemeSettingsEvent.OnShowPremiumDialog)
             }
@@ -62,7 +60,7 @@ class ThemeSettingsViewModel(
     }
 
     override fun selectDynamicColor(isDynamicColor: Boolean) {
-        if (!isPremium && isDynamicColor != themeRepository.defaultIsDynamicColorEnabled) {
+        if (!isPremium) {
             viewModelScope.launch {
                 _eventFlow.emit(ThemeSettingsEvent.OnShowPremiumDialog)
             }
@@ -73,7 +71,7 @@ class ThemeSettingsViewModel(
     }
 
     override fun selectThemeColor(themeColor: ThemeColor) {
-        if (!isPremium && themeColor != themeRepository.defaultThemeColor) {
+        if (!isPremium) {
             viewModelScope.launch {
                 _eventFlow.emit(ThemeSettingsEvent.OnShowPremiumDialog)
             }
