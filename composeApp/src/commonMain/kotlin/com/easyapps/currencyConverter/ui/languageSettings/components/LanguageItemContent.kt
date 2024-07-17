@@ -25,7 +25,12 @@ fun LanguageItemContent(
             },
         headlineContent = {
             Text(
-                text = uiState.language.code
+                text = uiState.language.nativeName
+            )
+        },
+        supportingContent = {
+            Text(
+                text = uiState.language.defaultName
             )
         },
         trailingContent = if (uiState.isSelected) {

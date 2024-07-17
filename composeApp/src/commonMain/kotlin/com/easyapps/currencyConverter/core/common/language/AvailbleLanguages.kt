@@ -4,24 +4,42 @@ const val DEFAULT_LANGUAGE_CODE = "en"
 
 val availableLanguages = listOf(
     Language(
-        code = "ru"
+        code = "bn",
+        nativeName = "বাংলা",
+        defaultName = "Bengali"
     ),
     Language(
-        code = "en"
+        code = "cn",
+        nativeName = "中文",
+        defaultName = "Chinese"
     ),
     Language(
-        code = "cn"
+        code = "en",
+        nativeName = "English",
+        defaultName = "English"
     ),
     Language(
-        code = "es"
+        code = "hi",
+        nativeName = "हिन्दी",
+        defaultName = "Hindi"
     ),
     Language(
-        code = "pt"
+        code = "pt",
+        nativeName = "Português",
+        defaultName = "Portuguese"
     ),
     Language(
-        code = "hi"
+        code = "ru",
+        nativeName = "Русский",
+        defaultName = "Russian"
     ),
     Language(
-        code = "bn"
+        code = "es",
+        nativeName = "Español",
+        defaultName = "Spanish"
     )
 )
+
+val defaultLanguage = availableLanguages.find {
+    it.code.equals(other = DEFAULT_LANGUAGE_CODE, ignoreCase = true)
+}!!
