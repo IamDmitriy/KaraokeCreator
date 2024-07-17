@@ -192,8 +192,4 @@ class RatesViewModel(
         }
     }
 
-    private fun loadData() {
-        ratesRepository.loadData()
-    }
-
 }

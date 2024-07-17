@@ -70,9 +70,10 @@ kotlin {
             implementation(libs.binnum)
 
             // Firebase сервисы
-            api(libs.gitlive.firebase.kotlin.crashlytics)
-            api(libs.gitlive.firebase.kotlin.remoteConfig)
-            api(libs.gitlive.firebase.kotlin.storage)
+            api(libs.firebase.crashlytics)
+            api(libs.firebase.remoteConfig)
+            api(libs.firebase.storage)
+            api(libs.firebase.firestore)
 
             // Language
             implementation(libs.multiplatformSettingsNoArg)

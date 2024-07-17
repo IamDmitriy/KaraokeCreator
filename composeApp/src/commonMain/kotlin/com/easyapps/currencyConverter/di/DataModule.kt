@@ -16,10 +16,14 @@ import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
 import com.easyapps.currencyConverter.data.repository.premium.PremiumRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
+import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepository
+import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepository
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepositoryImpl
 import com.russhwolf.settings.Settings
 import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.firestore.FirebaseFirestore
+import dev.gitlive.firebase.firestore.firestore
 import dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig
 import dev.gitlive.firebase.remoteconfig.remoteConfig
 import dev.gitlive.firebase.storage.FirebaseStorage
@@ -34,6 +38,10 @@ private val otherModule = module {
 
     single<FirebaseRemoteConfig> {
         Firebase.remoteConfig
+    }
+
+    single<FirebaseFirestore> {
+        Firebase.firestore
     }
 }
 
@@ -98,6 +106,11 @@ private val repositoryModule = module {
         PremiumRepositoryImpl()
     }
 
+    single<RemoteSettingsRepository> {
+        RemoteSettingsRepositoryImpl(
+            firestore = get()
+        )
+    }
 }
 
 val dataModules = localDataSourceModule +

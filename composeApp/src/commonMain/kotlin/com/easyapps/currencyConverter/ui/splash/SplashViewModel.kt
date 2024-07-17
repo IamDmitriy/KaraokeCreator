@@ -6,6 +6,7 @@ import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
+import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepository
 import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,8 +21,9 @@ import kotlinx.coroutines.launch
 
 
 class SplashViewModel(
+    appRepository: AppRepository,
     ratesRepository: RatesRepository,
-    appRepository: AppRepository
+    remoteSettingsRepository: RemoteSettingsRepository
 ) : ViewModel(), SplashScreenListener {
 
     internal enum class Phase(
@@ -130,6 +132,10 @@ class SplashViewModel(
         }.launchIn(
             scope = viewModelScope
         )
+
+        ratesRepository.loadData()
+
+        remoteSettingsRepository.update()
 
         start()
     }
