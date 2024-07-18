@@ -18,7 +18,8 @@ actual val platformViewModelModule: Module = module {
     viewModel {
         SplashViewModel(
             ratesRepository = TestSplashRatesRepositoryImpl(),//TODO get()
-            appRepository = get()
+            appRepository = get(),
+            remoteSettingsRepository = get()
         )
     }
 

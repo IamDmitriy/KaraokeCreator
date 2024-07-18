@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -51,7 +50,25 @@ class SplashViewModel(
     }
     private var isCycleShown: Boolean = false
 
-    private val hasDataFlow = MutableStateFlow(false)
+    private val remoteSettingsAllowed = remoteSettingsRepository.remoteSettingsResourceFlow.map {
+        when (it?.status) {
+            ResourceStatus.LOADING,
+            null -> false
+
+            ResourceStatus.ERROR,
+            ResourceStatus.SUCCESS -> true
+        }
+    }
+
+    private val hasRatesDataFlow = ratesRepository.rateInfoResourceFlow.map {
+        log("rateInfoResourceFlow it.status = ${it.status}", SPLASH_SCREEN_DEBUG_TAG)
+        when (it.status) {
+            ResourceStatus.ERROR,
+            ResourceStatus.SUCCESS -> true
+
+            ResourceStatus.LOADING -> it.data != null
+        }
+    }
 
     private var phaseStateFlow: MutableStateFlow<Phase> = MutableStateFlow(
         value = Phase.START_WAITING_DATA
@@ -94,12 +111,16 @@ class SplashViewModel(
 
     init {
         combine(
-            flow = hasDataFlow,
-            flow2 = phaseStateFlow
-        ) { hasData, phase ->
+            flow = hasRatesDataFlow,
+            flow2 = phaseStateFlow,
+            flow3 = remoteSettingsAllowed
+        ) { hasData, phase, remoteSettingsAllowed ->
             // Есть данные и фаза позволяет пройти дальше
-            log("combine flow hasData = $hasData phase = $phase", SPLASH_SCREEN_DEBUG_TAG)
-            if (hasData && phase.nextAllowed) {
+            log(
+                "combine flow hasData = $hasData phase = $phase, remoteSettingsAllowed = $remoteSettingsAllowed",
+                SPLASH_SCREEN_DEBUG_TAG
+            )
+            if (hasData && phase.nextAllowed && remoteSettingsAllowed) {
                 // Если первый запуск, проверим был ли показан хоть один цикл
                 if (isFirstLaunch) {
                     if (isCycleShown) {
@@ -109,25 +130,6 @@ class SplashViewModel(
                 } else {
                     log("send OnSuccess event", SPLASH_SCREEN_DEBUG_TAG)
                     _eventsStateFlow.value = SplashScreenEvents.OnSuccess
-                }
-            }
-        }.launchIn(
-            scope = viewModelScope
-        )
-
-        ratesRepository.rateInfoResourceFlow.onEach {
-            log("rateInfoResourceFlow it.status = ${it.status}", SPLASH_SCREEN_DEBUG_TAG)
-            when (it.status) {
-                ResourceStatus.ERROR -> {
-                    hasDataFlow.emit(true)
-                }
-
-                ResourceStatus.LOADING -> {
-                    hasDataFlow.emit(it.data != null)
-                }
-
-                ResourceStatus.SUCCESS -> {
-                    hasDataFlow.emit(true)
                 }
             }
         }.launchIn(

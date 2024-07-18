@@ -1,4 +1,4 @@
-package com.easyapps.currencyConverter.data.remoteDataSource.remoteSettings
+package com.easyapps.currencyConverter.data.remoteDataSource.remoteConfig
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.isDebug
