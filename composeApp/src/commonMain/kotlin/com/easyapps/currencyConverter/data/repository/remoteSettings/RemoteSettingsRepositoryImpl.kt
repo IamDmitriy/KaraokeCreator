@@ -1,13 +1,15 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
-import com.easyapps.currencyConverter.core.common.resource.Resource
-import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
+import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.core.data.resourceLDS.ResourceLDSStatus
+import com.easyapps.currencyConverter.data.localDataSource.remoteSettings.RemoteSettingsLDS
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettings
-import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettingsStatus
+import com.easyapps.currencyConverter.data.repository.remoteSettings.models.remoteSettingsDefault
+import com.easyapps.currencyConverter.model.REMOTE_SETTINGS_DEBUG_TAG
+import dev.gitlive.firebase.firestore.DocumentSnapshot
 import dev.gitlive.firebase.firestore.FirebaseFirestore
-import io.github.xxfast.kstore.KStore
-import io.github.xxfast.kstore.file.storeOf
+import dev.gitlive.firebase.firestore.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,65 +17,53 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import okio.Path.Companion.toPath
 import kotlin.coroutines.CoroutineContext
 
-interface RemoteSettingsLDS {
-
-    val remoteSettingsFlow: StateFlow<Resource<RemoteSettings?>>
-
-}
-
-class RemoteSettingsLDSImpl(
-    private val storageDirProvider: StorageDirProvider
-) : RemoteSettingsLDS, CoroutineScope {
-
-    private val remoteSettingsStore: KStore<RemoteSettings> = storeOf(
-        file = (storageDirProvider.storageDir + "/RemoteSettingsLDSImpl_RemoteSettings").toPath()
-    )
-
-    override val remoteSettingsFlow: StateFlow<Resource<RemoteSettings?>> = remoteSettingsStore
-        .updates
-        .map { it ->
-            Resource.success(data = it)
-        }.stateIn(
-            scope = this,
-            started = SharingStarted.WhileSubscribed(),
-            initialValue = Resource.loading()
-        )
-
-}
 
 class RemoteSettingsRepositoryImpl(
-    private val firestore: FirebaseFirestore,
-    private val lds: RemoteSettingsLDS
+    lds: RemoteSettingsLDS,
+    private val firestore: FirebaseFirestore
 ) : RemoteSettingsRepository, CoroutineScope {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
-    override val remoteSettings: RemoteSettings
-        get() = TODO("Not yet implemented")
+    override val remoteSettingsFlow: StateFlow<RemoteSettings> = lds.remoteSettingsFlow.map {
+        when (it.status) {
+            ResourceLDSStatus.INIT,
+            ResourceLDSStatus.EMPTY -> remoteSettingsDefault
 
-    override val remoteSettingsStateFlow: StateFlow<RemoteSettings>
-        get() = TODO("Not yet implemented")
+            ResourceLDSStatus.SUCCESS -> it.requireData()
+        }
+    }.stateIn(
+        scope = this,
+        started = SharingStarted.WhileSubscribed(),
+        initialValue = remoteSettingsDefault
+    )
 
-    override val remoteSettingsStatusFlow: StateFlow<RemoteSettingsStatus>
-        get() = TODO("Not yet implemented")
+    override val remoteSettings: RemoteSettings = remoteSettingsFlow.value
 
     override fun update() {
-        TODO("Not yet implemented")
-    }
-
-    private fun fetchData() {
         launch {
             runCatching {
-                val appSettings = firestore
-                    .collection("/CurrencyConverter/Prod/AppSettings/InformationSettings")
-                    .get()
+                val appSettingsCollection = firestore
+                    .collection("/CurrencyConverter/Prod/AppSettings")
+                    .get(source = Source.SERVER) // кэш используем свой
                     .documents
-            }
-        }
 
+                // Что будет если
+                val remoteSettings = appSettingsCollection.toRemoteSettings(
+                    default = remoteSettingsDefault
+                )
+            }.onFailure {
+                log(it, REMOTE_SETTINGS_DEBUG_TAG)
+            }
+
+        }
     }
+
+    private fun List<DocumentSnapshot>.toRemoteSettings(default: RemoteSettings): RemoteSettings {
+        return default // TODO мапинг буду делать когда смогу дебажить
+    }
+
 
 }

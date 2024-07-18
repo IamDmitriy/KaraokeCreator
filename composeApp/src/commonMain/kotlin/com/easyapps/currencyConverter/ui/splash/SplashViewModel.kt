@@ -52,6 +52,7 @@ class SplashViewModel(
     private var isCycleShown: Boolean = false
 
     private val hasDataFlow = MutableStateFlow(false)
+
     private var phaseStateFlow: MutableStateFlow<Phase> = MutableStateFlow(
         value = Phase.START_WAITING_DATA
     )
