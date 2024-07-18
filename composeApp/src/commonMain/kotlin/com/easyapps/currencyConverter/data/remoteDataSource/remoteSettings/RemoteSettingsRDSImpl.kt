@@ -12,6 +12,7 @@ import dev.gitlive.firebase.firestore.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
@@ -58,9 +59,12 @@ class RemoteSettingsRDSImpl(
                 )
 
                 if (appSettingsDocumentsFromServer.isEmpty()) {
-                    remoteSettingsResourceFlow.value = Resource.error(
-                        throwable = Exception("Documents is empty. Default data")
-                    )
+                    remoteSettingsResourceFlow.update {
+
+                        it.error(//TODO тут не забудь закинуть данные из кэша
+                            throwable = Exception("Documents is empty. Default data")
+                        )
+                    }
                 } else {
                     remoteSettingsResourceFlow.value = Resource.success(
                         data = appSettingsDocumentsFromCache.toRemoteSettings(
