@@ -25,10 +25,9 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import kotlin.coroutines.CoroutineContext
 
-@OptIn(ExperimentalCoroutinesApi::class, ExperimentalResourceApi::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class RatesViewModel(
     private val ratesRepository: RatesRepository
 ) : RatesScreenListener, CoroutineScope {
@@ -126,8 +125,6 @@ class RatesViewModel(
         )
 
     init {
-        loadData()
-
         val mainCoroutineScope = CoroutineScope(
             context = Dispatchers.Main + Job()
         )

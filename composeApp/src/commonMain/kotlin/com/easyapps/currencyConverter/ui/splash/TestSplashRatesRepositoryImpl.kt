@@ -38,7 +38,7 @@ class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
     }
 
     override fun loadData() {
-        TODO("Not yet implemented")
+        //TODO("Not yet implemented")
     }
 
     override fun setOrder(currencyCode: String, newOrder: Int) {

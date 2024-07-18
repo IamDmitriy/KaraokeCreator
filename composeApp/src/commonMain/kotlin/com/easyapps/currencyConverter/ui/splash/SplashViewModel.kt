@@ -137,7 +137,6 @@ class SplashViewModel(
         )
 
         ratesRepository.loadData()
-
         remoteSettingsRepository.update()
 
         start()
