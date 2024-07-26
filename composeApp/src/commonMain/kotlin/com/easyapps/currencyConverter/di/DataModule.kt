@@ -8,8 +8,6 @@ import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSe
 import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
-import com.easyapps.currencyConverter.data.remoteDataSource.remoteSettings.RemoteSettingsRDS
-import com.easyapps.currencyConverter.data.remoteDataSource.remoteSettings.RemoteSettingsRDSImpl
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
@@ -76,11 +74,6 @@ private val remoteDataSourceModule = module {
         )
     }
 
-    single<RemoteSettingsRDS> {
-        RemoteSettingsRDSImpl(
-            firestore = get()
-        )
-    }
 }
 
 private val repositoryModule = module {
@@ -116,7 +109,7 @@ private val repositoryModule = module {
 
     single<RemoteSettingsRepository> {
         RemoteSettingsRepositoryImpl(
-            rds = get()
+            firestore = get()
         )
     }
 }

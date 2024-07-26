@@ -1,7 +1,7 @@
 package com.easyapps.currencyConverter.core.common.resource
 
 
-class Resource<T> private constructor(
+data class Resource<T>(
     val data: T?,
     val error: Throwable?,
     val status: ResourceStatus
@@ -45,3 +45,4 @@ class Resource<T> private constructor(
         }
     }
 }
+
