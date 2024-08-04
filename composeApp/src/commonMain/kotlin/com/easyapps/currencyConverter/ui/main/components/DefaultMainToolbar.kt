@@ -1,6 +1,5 @@
 package com.easyapps.currencyConverter.ui.main.components
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,15 +27,21 @@ fun DefaultMainToolbar(
         modifier = Modifier
             .fillMaxWidth(),
         title = {
-            AnimatedContent(
-                targetState = text
-            ) {
-                Text(
-                    text = text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            Text(
+                text = text,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            /*       AnimatedContent(
+                       targetState = text
+                   ) {
+                       Text(
+                           text = text,
+                           maxLines = 1,
+                           overflow = TextOverflow.Ellipsis
+                       )
+                   }*/
         },
         navigationIcon = {
             NavigationButton(

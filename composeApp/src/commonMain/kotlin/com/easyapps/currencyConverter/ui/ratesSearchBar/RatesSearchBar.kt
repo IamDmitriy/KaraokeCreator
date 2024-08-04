@@ -1,15 +1,19 @@
 package com.easyapps.currencyConverter.ui.ratesSearchBar
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SearchBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.textField.InputUIState
 import com.easyapps.currencyConverter.ui.main.components.NavigationButton
+import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_search
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -40,6 +44,9 @@ fun RatesSearchBarContent(
     val searchInputUIState = searchInputUIStateState.value
 
     SearchBar(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = SpaceNormal),
         query = searchInputUIState.value,
         onQueryChange = listener::onSearchQueryChanged,
         active = false,

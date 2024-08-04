@@ -1,6 +1,9 @@
 package com.easyapps.currencyConverter.ui.main.components
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -24,6 +27,7 @@ import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
+import com.easyapps.currencyConverter.model.TOOLBAR_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.MainDestination
 import com.easyapps.currencyConverter.ui.main.MainListener
 import com.easyapps.currencyConverter.ui.main.MainToolbar
@@ -87,8 +91,11 @@ fun MainScreenContent(
 
                 val mainToolBar = destination.mainToolBar
 
+                log("mainToolBar = $mainToolBar", TOOLBAR_DEBUG_TAG)
+
                 AnimatedContent(
-                    targetState = mainToolBar.type
+                    targetState = mainToolBar.type,
+                    transitionSpec = { fadeIn() togetherWith fadeOut() }
                 ) {
                     when (mainToolBar.type) {
                         MainToolbar.Type.DEFAULT -> DefaultMainToolbar(
