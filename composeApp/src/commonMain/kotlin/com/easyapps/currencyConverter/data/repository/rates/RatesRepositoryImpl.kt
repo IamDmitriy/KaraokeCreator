@@ -37,7 +37,7 @@ class RatesRepositoryImpl(
         value = Resource.loading()
     )
 
-    private val searchQueryFlow = MutableStateFlow(value = "")
+    override val searchQueryFlow = MutableStateFlow(value = "")
 
     @Suppress("UNCHECKED_CAST")
     override val rateInfoResourceFlow: StateFlow<Resource<RatesInfoData>> = combine(
@@ -135,6 +135,11 @@ class RatesRepositoryImpl(
     }
 
     override fun setBaseCurrencyCode(currencyCode: String) {
+        ratesLDS.baseCurrencyCodeFlow.value?.let {
+            ratesLDS.savePreviousCurrencyCode(
+                currencyCode = it
+            )
+        }
         ratesLDS.saveBaseCurrencyCode(code = currencyCode)
     }
 
@@ -148,6 +153,13 @@ class RatesRepositoryImpl(
 
     override fun pinCurrency(code: String) {
         ratesLDS.switchPinCurrency(code = code)
+    }
+
+    override fun setPreviousCurrency() {
+        val previousCode = ratesLDS.previousBaseCurrencyCodeFlow.value.data ?: return
+        setBaseCurrencyCode(
+            currencyCode = previousCode
+        )
     }
 
     override fun hasData(): Boolean {

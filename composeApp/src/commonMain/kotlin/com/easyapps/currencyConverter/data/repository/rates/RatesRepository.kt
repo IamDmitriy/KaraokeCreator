@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 interface RatesRepository {
     val successRatesInfoData: RatesInfoData?
     val rateInfoResourceFlow: StateFlow<Resource<RatesInfoData>>
+    val searchQueryFlow: StateFlow<String>
 
     fun hasData(): Boolean
     fun loadData()
@@ -17,4 +18,5 @@ interface RatesRepository {
     fun newBaseCurrencyValue(newValue: Double)
     fun newSearchQuery(newValue: String)
     fun pinCurrency(code: String)
+    fun setPreviousCurrency()
 }

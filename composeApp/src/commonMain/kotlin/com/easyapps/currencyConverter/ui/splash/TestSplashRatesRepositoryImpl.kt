@@ -7,6 +7,7 @@ import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlin.coroutines.CoroutineContext
 
 class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
@@ -18,6 +19,8 @@ class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
     override val rateInfoResourceFlow: MutableStateFlow<Resource<RatesInfoData>> =
         // MutableStateFlow(Resource.loading())
         MutableStateFlow(Resource.success(RatesInfoData.default))
+    override val searchQueryFlow: StateFlow<String>
+        get() = TODO("Not yet implemented")
 
     init {
         start()
@@ -62,6 +65,10 @@ class TestSplashRatesRepositoryImpl : RatesRepository, CoroutineScope {
     }
 
     override fun pinCurrency(code: String) {
+        TODO("Not yet implemented")
+    }
+
+    override fun setPreviousCurrency() {
         TODO("Not yet implemented")
     }
 

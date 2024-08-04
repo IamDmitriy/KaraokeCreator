@@ -3,6 +3,7 @@ package com.easyapps.currencyConverter.data.localDataSource.rates
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.core.data.resourceLDS.ResourceLDS
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.RateSavableModel
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
 import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
@@ -40,10 +41,31 @@ class RatesLDSImpl(
     private val baseCurrencyCodeStore: KStore<String> = storeOf(
         file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyCode").toPath(),
     )
+    private val previousBaseCurrencyCodeStore: KStore<String> = storeOf(
+        file = (storageDirProvider.storageDir + "/RatesLDSImpl_previousBaseCurrencyCode").toPath(),
+    )
     private val baseCurrencyValueStore: KStore<Double> = storeOf(
         file = (storageDirProvider.storageDir + "/RatesLDSImpl_baseCurrencyValueStore").toPath(),
         default = 1.0
     )
+
+    override val previousBaseCurrencyCodeFlow: StateFlow<ResourceLDS<String>> =
+        previousBaseCurrencyCodeStore
+            .updates
+            .map { value ->
+                if (value != null) {
+                    ResourceLDS.success(
+                        data = value
+                    )
+                } else {
+                    ResourceLDS.empty()
+                }
+            }.stateIn(
+                scope = this,
+                started = SharingStarted.WhileSubscribed(),
+                initialValue = ResourceLDS.init()
+            )
+
 
     override val rateSavableModelList: Flow<List<RateSavableModel>> = rateSavableModelsStore
         .updatesOrEmpty
@@ -82,6 +104,12 @@ class RatesLDSImpl(
 
     override fun saveBaseCurrencyCode(code: String) {
         launch { baseCurrencyCodeStore.set(value = code) }
+    }
+
+    override fun savePreviousCurrencyCode(currencyCode: String) {
+        launch {
+            previousBaseCurrencyCodeStore.set(value = currencyCode)
+        }
     }
 
     override fun saveRateInfoRemote(rateInfoRemote: RateInfoRemote) {

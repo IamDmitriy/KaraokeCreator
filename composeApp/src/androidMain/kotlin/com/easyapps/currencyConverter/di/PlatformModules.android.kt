@@ -7,9 +7,9 @@ import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepos
 import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
+import com.easyapps.currencyConverter.ui.rates2.RatesViewModel2
 import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
-import com.easyapps.currencyConverter.ui.splash.TestSplashRatesRepositoryImpl
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -19,7 +19,7 @@ import org.koin.dsl.module
 actual val platformViewModelModule: Module = module {
     viewModel {
         SplashViewModel(
-            ratesRepository = TestSplashRatesRepositoryImpl(),//TODO get()
+            ratesRepository = get(),
             appRepository = get(),
             remoteSettingsRepository = get()
         )
@@ -51,7 +51,15 @@ actual val platformViewModelModule: Module = module {
     }
 
     viewModel {
-        RatesSearchBarViewModel()
+        RatesSearchBarViewModel(
+            ratesRepository = get()
+        )
+    }
+
+    viewModel {
+        RatesViewModel2(
+            ratesRepository = get()
+        )
     }
 }
 actual val platformLocalDataSourceModule: Module = module {
