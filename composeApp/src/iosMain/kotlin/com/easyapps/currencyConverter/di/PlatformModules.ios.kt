@@ -4,6 +4,7 @@ import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProviderIosImpl
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryIOSImpl
+import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
@@ -16,7 +17,8 @@ actual val platformViewModelModule: Module = module {
     single {
         SplashViewModel(
             ratesRepository = TestSplashRatesRepositoryImpl(),
-            appRepository = get()
+            appRepository = get(),
+            remoteSettingsRepository = get()
         )
     }
 
@@ -36,6 +38,12 @@ actual val platformViewModelModule: Module = module {
     single {
         LanguageSettingsViewModel(
             languageRepository = get()
+        )
+    }
+
+    single {
+        InformationViewModel(
+            remoteSettingsRepository = get()
         )
     }
 

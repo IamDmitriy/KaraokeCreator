@@ -2,12 +2,12 @@ package com.easyapps.currencyConverter.ui.main.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.easyapps.currencyConverter.ui.information.InformationScreen
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsScreen
 import com.easyapps.currencyConverter.ui.main.InformationDestination
 import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
@@ -20,8 +20,7 @@ import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 @Composable
 fun MainGraph(
     modifier: Modifier = Modifier,
-    navController: NavHostController,
-    scrollBehavior: TopAppBarScrollBehavior
+    navController: NavHostController
 ) {
     NavHost(
         modifier = modifier,
@@ -56,7 +55,14 @@ fun MainGraph(
         composable(
             route = InformationDestination.route
         ) {
-            Text("InformationDestination")
+            InformationScreen(
+                onUrlButtonClicked = {
+                    /* todo */
+                },
+                onNavToPremiumClicked = {
+                    /* todo */
+                }
+            )
         }
     }
 }

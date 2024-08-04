@@ -4,6 +4,7 @@ import com.easyapps.currencyConverter.core.common.utils.StorageDirAndroidImpl
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryAndroidImpl
+import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
@@ -39,6 +40,12 @@ actual val platformViewModelModule: Module = module {
     viewModel {
         LanguageSettingsViewModel(
             languageRepository = get()
+        )
+    }
+
+    viewModel {
+        InformationViewModel(
+            remoteSettingsRepository = get()
         )
     }
 }

@@ -3,6 +3,7 @@
     <string name="app_name">QuickCurrency</string>
     <string name="by_company">by QuickApps</string>
 
+    <!-- Menu-->
     <string name="converter">Конвертер</string>
     <string name="language">Язык</string>
     <string name="theme_and_colors">Темы и цвета</string>
@@ -10,12 +11,17 @@
     <string name="disable_ads">Отключить рекламу</string>
     <string name="premium">Премиум</string>
     <string name="information">Информация</string>
-
     <string name="version">Версия %1$s</string>
 
+    <!-- Theme -->
     <string name="dark_mode">Ночной режим</string>
     <string name="colors">Цвета</string>
     <string name="dynamics">Динамические</string>
     <string name="my_colors">Мои цвета</string>
+
+    <!-- Information -->
+    <string name="premium_button_text">Currency Converter Pro</string>
+    <string name="terms_of_use">Условия использования</string>
+    <string name="privacy_policy">Политика конфеденциальности</string>
 
 </resources>

@@ -178,8 +178,7 @@ fun MainScreenContent(
                     .fillMaxSize()
                     .padding(paddingValues = paddingValues)
                     .background(color = MaterialTheme.colorScheme.background),
-                navController = navController,
-                scrollBehavior = scrollBehavior
+                navController = navController
             )
         }
     }
