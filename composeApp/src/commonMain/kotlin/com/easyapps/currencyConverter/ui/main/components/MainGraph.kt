@@ -1,6 +1,5 @@
 package com.easyapps.currencyConverter.ui.main.components
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,7 +15,7 @@ import com.easyapps.currencyConverter.ui.main.RatesDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun MainGraph(
     modifier: Modifier = Modifier,
@@ -25,7 +24,7 @@ fun MainGraph(
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = ThemeSettingsDestination.route // TODO потом сделать курсы
+        startDestination = InformationDestination.route // TODO потом сделать курсы
     ) {
 
         composable(

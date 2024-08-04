@@ -1,21 +1,23 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings
 
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettings
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettingsRemote
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettings
+import com.easyapps.currencyConverter.model.REMOTE_SETTINGS_DEBUG_TAG
 import dev.gitlive.firebase.firestore.DocumentSnapshot
 
 fun List<DocumentSnapshot>.toRemoteSettings(default: RemoteSettings): RemoteSettings {
-    val map = this.associateBy { it.id }
+    val documentsMap = this.associateBy { it.id }
 
-    RemoteSettings(
+    log("documentsMap = $documentsMap", REMOTE_SETTINGS_DEBUG_TAG)
+
+    return RemoteSettings(
         informationSettings = createInformationSettings(
-            documentSnapshot = map["InformationSettings"],
+            documentSnapshot = documentsMap["InformationSettings"],
             default = default.informationSettings
         )
     )
-
-    return default // TODO мапинг буду делать когда смогу дебажить
 }
 
 private fun createInformationSettings(
@@ -25,6 +27,8 @@ private fun createInformationSettings(
     documentSnapshot ?: return default
 
     val informationSettingsRemote = documentSnapshot.data<InformationSettingsRemote>()
+
+    log("informationSettingsRemote = $informationSettingsRemote", REMOTE_SETTINGS_DEBUG_TAG)
 
     val textBlockRemote = informationSettingsRemote.textBlock
     val defaultTextBlock = default.textBlock
