@@ -42,7 +42,7 @@ fun RatesSearchBarContent(
     SearchBar(
         query = searchInputUIState.value,
         onQueryChange = listener::onSearchQueryChanged,
-        active = true,
+        active = false,
         leadingIcon = {
             NavigationButton(
                 onClicked = onOpenMenuClicked

@@ -57,7 +57,7 @@ fun NavigationButton(
         onClick = onClicked
     ) {
         Icon(
-            painter = painterResource(resource = Res.drawable.ic_menu),
+            painter = painterResource(resource = iconRes),
             contentDescription = null
         )
     }

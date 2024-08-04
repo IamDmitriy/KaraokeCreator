@@ -26,7 +26,7 @@ import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.MainDestination
 import com.easyapps.currencyConverter.ui.main.MainListener
-import com.easyapps.currencyConverter.ui.main.MainToolbarType
+import com.easyapps.currencyConverter.ui.main.MainToolbar
 import com.easyapps.currencyConverter.ui.main.MainUIState
 import com.easyapps.currencyConverter.ui.main.defaultMainDestination
 import com.easyapps.currencyConverter.ui.main.mainDestinations
@@ -85,19 +85,19 @@ fun MainScreenContent(
                     } ?: defaultMainDestination
                 }
 
-                val toolbarType = destination.toolbarType
+                val mainToolBar = destination.mainToolBar
 
                 AnimatedContent(
-                    targetState = toolbarType
+                    targetState = mainToolBar.type
                 ) {
-                    when (toolbarType) {
-                        is MainToolbarType.Default -> DefaultMainToolbar(
-                            text = stringResource(toolbarType.title),
+                    when (mainToolBar.type) {
+                        MainToolbar.Type.DEFAULT -> DefaultMainToolbar(
+                            text = mainToolBar.title?.let { stringResource(it) } ?: "",
                             onOpenMenuClicked = onOpenMenuClicked,
                             scrollBehavior = scrollBehavior
                         )
 
-                        MainToolbarType.RatesSearchBar -> RatesSearchBar(
+                        MainToolbar.Type.RATES_SEARCH_BAR -> RatesSearchBar(
                             onOpenMenuClicked = onOpenMenuClicked
                         )
                     }
