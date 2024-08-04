@@ -1,21 +1,16 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings
 
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettings
+import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettingsRemote
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettings
 import dev.gitlive.firebase.firestore.DocumentSnapshot
-
-const val INFORMATION_SETTINGS_KEY = "InformationSettings"
-const val INFORMATION_SETTINGS_KEY = "text_block"
-const val INFORMATION_SETTINGS_KEY = "body_lang_map"
-const val INFORMATION_SETTINGS_KEY = "title_lang_map"
-const val INFORMATION_SETTINGS_KEY = "title_lang_map"
 
 fun List<DocumentSnapshot>.toRemoteSettings(default: RemoteSettings): RemoteSettings {
     val map = this.associateBy { it.id }
 
     RemoteSettings(
         informationSettings = createInformationSettings(
-            documentSnapshot = map[INFORMATION_SETTINGS_KEY],
+            documentSnapshot = map["InformationSettings"],
             default = default.informationSettings
         )
     )
@@ -29,8 +24,28 @@ private fun createInformationSettings(
 ): InformationSettings {
     documentSnapshot ?: return default
 
-    documentSnapshot.get("")
+    val informationSettingsRemote = documentSnapshot.data<InformationSettingsRemote>()
 
-    return default
+    val textBlockRemote = informationSettingsRemote.textBlock
+    val defaultTextBlock = default.textBlock
+
+    val rulesBlockRemote = informationSettingsRemote.rulesBlock
+    val defaultRulesBlock = default.rulesBlock
+    return InformationSettings(
+        textBlock = InformationSettings.TextBlock(
+            isVisible = textBlockRemote?.isVisible ?: defaultTextBlock.isVisible,
+            bodyLangMap = textBlockRemote?.bodyLangMap ?: defaultTextBlock.bodyLangMap,
+            titleLangMap = textBlockRemote?.titleLangMap ?: defaultTextBlock.titleLangMap,
+            isButtonVisible = textBlockRemote?.isButtonVisible ?: defaultTextBlock.isButtonVisible
+        ),
+        rulesBlock = InformationSettings.RulesBlock(
+            isVisible = rulesBlockRemote?.isVisible ?: defaultRulesBlock.isVisible,
+            termsOfServiceUrlLangMap = rulesBlockRemote?.termsOfServiceUrlLangMap
+                ?: defaultRulesBlock.termsOfServiceUrlLangMap,
+            privacyPolicyUrlLangMap = rulesBlockRemote?.privacyPolicyUrlLangMap
+                ?: defaultRulesBlock.privacyPolicyUrlLangMap
+        )
+    )
 
 }
+
