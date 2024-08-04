@@ -9,6 +9,7 @@ import androidx.compose.runtime.snapshotFlow
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.core.ui.BaseViewModel
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
@@ -30,7 +31,7 @@ import kotlin.coroutines.CoroutineContext
 @OptIn(ExperimentalCoroutinesApi::class)
 class RatesViewModel(
     private val ratesRepository: RatesRepository
-) : RatesScreenListener, CoroutineScope {
+) : RatesScreenListener, CoroutineScope, BaseViewModel() {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 

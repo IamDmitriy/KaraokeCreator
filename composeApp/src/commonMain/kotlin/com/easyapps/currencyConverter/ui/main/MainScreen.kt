@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.ui.main
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,11 +17,13 @@ import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -149,28 +152,18 @@ fun MainScreenContent(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                CenterAlignedTopAppBar(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    title = {
-                        Text(
-                            text = "test",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(
-                            onClick = onOpenMenuClicked
-                        ) {
-                            Icon(
-                                painter = painterResource(resource = Res.drawable.ic_menu),
-                                contentDescription = null
-                            )
-                        }
-                    },
-                    scrollBehavior = scrollBehavior
-                )
+                val backStackEntry by navController.currentBackStackEntryAsState()
+                val destination = derivedStateOf {
+                    destinations.find {
+                        it.route == backStackEntry?.destination?.route
+                    } ?: defaultDestination
+                }
+
+                AnimatedContent(
+                    targetState = destination
+                ) {
+
+                }
             }
         ) { paddingValues ->
             MainGraph(
@@ -182,5 +175,40 @@ fun MainScreenContent(
             )
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalResourceApi::class)
+@Composable
+fun DefaultMainToolbar(
+    text: String,
+    onOpenMenuClicked: () -> Unit,
+    scrollBehavior: TopAppBarScrollBehavior
+) {
+    CenterAlignedTopAppBar(
+        modifier = Modifier
+            .fillMaxWidth(),
+        title = {
+            AnimatedContent(
+                targetState = text
+            ) {
+                Text(
+                    text = "test",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        },
+        navigationIcon = {
+            IconButton(
+                onClick = onOpenMenuClicked
+            ) {
+                Icon(
+                    painter = painterResource(resource = Res.drawable.ic_menu),
+                    contentDescription = null
+                )
+            }
+        },
+        scrollBehavior = scrollBehavior
+    )
 }
 
