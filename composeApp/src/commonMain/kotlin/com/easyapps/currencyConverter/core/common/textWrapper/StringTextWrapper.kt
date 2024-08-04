@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class StringText(private val text: String) : TextWrapper() {
+data class StringTextWrapper(private val text: String) : TextWrapper() {
 
     @Composable
     override fun unwrap(): String {

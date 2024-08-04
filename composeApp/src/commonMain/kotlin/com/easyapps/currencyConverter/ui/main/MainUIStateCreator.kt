@@ -19,7 +19,7 @@ import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
 import currencyconverter.composeapp.generated.resources.premium
 import currencyconverter.composeapp.generated.resources.share
-import currencyconverter.composeapp.generated.resources.theme_and_colors
+import currencyconverter.composeapp.generated.resources.themes_and_colors
 import currencyconverter.composeapp.generated.resources.version
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
@@ -56,7 +56,7 @@ object MainUIStateCreator {
                 MenuItem(
                     itemId = ThemeSettingsDestination.route,
                     icon = Res.drawable.ic_pallete,
-                    label = Res.string.theme_and_colors,
+                    label = Res.string.themes_and_colors,
                     isSelected = ThemeSettingsDestination.route == selectedRoute,
                     menuItemEvent = MainScreenEvent.OnNavigate(
                         route = ThemeSettingsDestination.route
