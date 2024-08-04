@@ -60,7 +60,9 @@ fun MainGraph(
                     /* todo */
                 },
                 onNavToPremiumClicked = {
-                    /* todo */
+                    navController.navigate(
+                        route = PremiumDestination.route
+                    )
                 }
             )
         }
