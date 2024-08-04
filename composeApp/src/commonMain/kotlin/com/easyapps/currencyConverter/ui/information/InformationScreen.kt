@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import com.easyapps.currencyConverter.core.common.language.getLanguageValue
 import com.easyapps.currencyConverter.core.di.koinViewModel
@@ -30,16 +31,19 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun InformationScreen(
-    onNavToPremiumClicked: () -> Unit,
-    onUrlButtonClicked: (url: String) -> Unit
+    onNavToPremiumClicked: () -> Unit
 ) {
+
+    val localUriHandler = LocalUriHandler.current
 
     val viewModel: InformationViewModel = koinViewModel()
 
     InformationScreenContent(
         uiState = viewModel.uiStateFlow.collectAsState().value,
         onNavToPremiumClicked = onNavToPremiumClicked,
-        onUrlButtonClicked = onUrlButtonClicked
+        onUrlButtonClicked = {
+            localUriHandler.openUri(it)
+        }
     )
 }
 

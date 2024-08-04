@@ -55,9 +55,6 @@ fun MainGraph(
             route = InformationDestination.route
         ) {
             InformationScreen(
-                onUrlButtonClicked = {
-                    /* todo */
-                },
                 onNavToPremiumClicked = {
                     navController.navigate(
                         route = PremiumDestination.route
