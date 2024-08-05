@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.ui.rates2.components
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,7 +26,8 @@ import org.jetbrains.compose.resources.painterResource
 fun RatesScreen2SuccessContent(
     inputUIStateState: State<InputUIState>,
     listener: RatesScreenListener2,
-    uiState: RatesUIState2.Success
+    uiState: RatesUIState2.Success,
+    paddingValues: PaddingValues
 ) {
     val scaffoldState = rememberBottomSheetScaffoldState()
     BottomSheetScaffold(
@@ -56,7 +58,9 @@ fun RatesScreen2SuccessContent(
         sheetDragHandle = null
     ) { innerPadding ->
         RateItemList(
-            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues,
+            modifier = Modifier
+                .fillMaxSize(),
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },
             onItemSwiped = { listener.onItemSwiped(it) },

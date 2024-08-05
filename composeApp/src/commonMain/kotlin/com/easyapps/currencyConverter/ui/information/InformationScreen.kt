@@ -31,7 +31,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun InformationScreen(
-    onNavToPremiumClicked: () -> Unit
+    onNavToPremiumClicked: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
 
     val localUriHandler = LocalUriHandler.current
@@ -39,6 +40,7 @@ fun InformationScreen(
     val viewModel: InformationViewModel = koinViewModel()
 
     InformationScreenContent(
+        modifier = modifier,
         uiState = viewModel.uiStateFlow.collectAsState().value,
         onNavToPremiumClicked = onNavToPremiumClicked,
         onUrlButtonClicked = {
@@ -49,12 +51,13 @@ fun InformationScreen(
 
 @Composable
 fun InformationScreenContent(
+    modifier: Modifier,
     uiState: InformationUIState,
     onNavToPremiumClicked: () -> Unit,
     onUrlButtonClicked: (url: String) -> Unit
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = SpaceNormal)
             .verticalScroll(state = rememberScrollState()),

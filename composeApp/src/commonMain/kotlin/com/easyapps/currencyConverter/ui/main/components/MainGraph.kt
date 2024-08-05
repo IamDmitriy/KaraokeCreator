@@ -1,5 +1,7 @@
 package com.easyapps.currencyConverter.ui.main.components
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,7 +22,8 @@ import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 @Composable
 fun MainGraph(
     modifier: Modifier = Modifier,
-    navController: NavHostController
+    navController: NavHostController,
+    paddingValues: PaddingValues
 ) {
     NavHost(
         modifier = modifier,
@@ -31,23 +34,29 @@ fun MainGraph(
         composable(
             route = RatesDestination.route
         ) {
-            RatesScreen2()
+            RatesScreen2(paddingValues = paddingValues)
         }
 
         composable(
             route = ThemeSettingsDestination.route
         ) {
-            ThemeSettingsScreen()
+            ThemeSettingsScreen(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues)
+            )
         }
 
         composable(
             route = LanguageSettingsDestination.route
         ) {
-            LanguageSettingsScreen()
+            LanguageSettingsScreen(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues)
+            )
         }
 
         composable(
-            route = PremiumDestination.route
+            route = PremiumDestination.route,
         ) {
             Text("PremiumDestination")
         }
@@ -56,6 +65,8 @@ fun MainGraph(
             route = InformationDestination.route
         ) {
             InformationScreen(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues),
                 onNavToPremiumClicked = {
                     navController.navigate(
                         route = PremiumDestination.route

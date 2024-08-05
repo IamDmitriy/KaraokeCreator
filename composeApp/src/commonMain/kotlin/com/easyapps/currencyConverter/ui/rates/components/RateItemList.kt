@@ -26,6 +26,7 @@ import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 
 @Composable
 fun RateItemList(
+    contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
     items: List<BaseListItem>,
     onItemClicked: (item: RateItemUiState) -> Unit = {},
@@ -130,7 +131,7 @@ fun RateItemList(
             .reorderable(rememberReorderableLazyListState),
         state = rememberReorderableLazyListState.listState,
         verticalArrangement = Arrangement.spacedBy(space = SpaceSmall),
-        contentPadding = PaddingValues(all = SpaceSmall)
+        contentPadding = contentPadding
     ) {
         items(
             items = innerItems,

@@ -55,13 +55,16 @@ import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
-fun ThemeSettingsScreen() {
+fun ThemeSettingsScreen(
+    modifier: Modifier = Modifier
+) {
 
     val viewModel: ThemeSettingsViewModel = koinViewModel()
 
     ThemeSettingsScreenContent(
         uiState = viewModel.uiStateFlow.collectAsState().value,
-        listener = viewModel
+        listener = viewModel,
+        modifier = modifier
     )
 
 }
@@ -69,11 +72,12 @@ fun ThemeSettingsScreen() {
 @OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun ThemeSettingsScreenContent(
+    modifier: Modifier,
     uiState: ThemeSettingsUIState,
     listener: ThemeSettingsScreenListener
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(horizontal = SpaceNormal)
             .verticalScroll(state = rememberScrollState())

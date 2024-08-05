@@ -27,7 +27,6 @@ import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
-import com.easyapps.currencyConverter.model.TOOLBAR_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.MainDestination
 import com.easyapps.currencyConverter.ui.main.MainListener
 import com.easyapps.currencyConverter.ui.main.MainToolbar
@@ -75,8 +74,30 @@ fun MainScreenContent(
             }
         }
     ) {
-        val scrollBehavior =
-            TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+        val destination: MainDestination by derivedStateOf {
+            mainDestinations.find {
+                it.route == navBackStackEntry?.destination?.route
+            } ?: defaultMainDestination
+        }
+
+        val mainToolBar = destination.mainToolBar
+        val mainToolbarType = mainToolBar.type
+
+        val topAppBarState = when (mainToolbarType) {
+            MainToolbar.Type.DEFAULT -> rememberTopAppBarState()
+
+            MainToolbar.Type.RATES_SEARCH_BAR -> rememberTopAppBarState()
+        }
+
+        val scrollBehavior = when (mainToolbarType) {
+            MainToolbar.Type.DEFAULT -> TopAppBarDefaults.pinnedScrollBehavior(
+                topAppBarState
+            )
+
+            MainToolbar.Type.RATES_SEARCH_BAR -> TopAppBarDefaults.enterAlwaysScrollBehavior(
+                topAppBarState
+            )
+        }
 
         Scaffold(
             modifier = Modifier
@@ -84,16 +105,6 @@ fun MainScreenContent(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                val destination: MainDestination by derivedStateOf {
-                    mainDestinations.find {
-                        it.route == navBackStackEntry?.destination?.route
-                    } ?: defaultMainDestination
-                }
-
-                val mainToolBar = destination.mainToolBar
-
-                log("mainToolBar = $mainToolBar", TOOLBAR_DEBUG_TAG)
-
                 AnimatedContent(
                     targetState = mainToolBar.type,
                     transitionSpec = { fadeIn() togetherWith fadeOut() }
@@ -106,7 +117,8 @@ fun MainScreenContent(
                         )
 
                         MainToolbar.Type.RATES_SEARCH_BAR -> RatesSearchBar(
-                            onOpenMenuClicked = onOpenMenuClicked
+                            onOpenMenuClicked = onOpenMenuClicked,
+                            scrollBehavior = scrollBehavior
                         )
                     }
 
@@ -116,9 +128,9 @@ fun MainScreenContent(
             MainGraph(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues = paddingValues)
                     .background(color = MaterialTheme.colorScheme.background),
-                navController = navController
+                navController = navController,
+                paddingValues = paddingValues
             )
         }
     }

@@ -14,23 +14,27 @@ import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 
 @Composable
-fun LanguageSettingsScreen() {
+fun LanguageSettingsScreen(
+    modifier: Modifier = Modifier
+) {
     val viewModel: LanguageSettingsViewModel = koinViewModel()
     val uiState by viewModel.uiStateFlow.collectAsState()
 
     LanguageSettingsScreenContent(
         uiState = uiState,
-        listener = viewModel
+        listener = viewModel,
+        modifier = modifier
     )
 }
 
 @Composable
 private fun LanguageSettingsScreenContent(
+    modifier: Modifier,
     uiState: LanguageSettingsUIState,
     listener: LanguageScreenListener
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
     ) {
         BaseLazyColumn(

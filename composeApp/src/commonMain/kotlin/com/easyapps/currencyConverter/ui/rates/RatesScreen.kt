@@ -3,6 +3,7 @@ package com.easyapps.currencyConverter.ui.rates
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.CircularProgressIndicator
@@ -17,6 +18,7 @@ import com.easyapps.currencyConverter.ui.rates.components.RateItemList
 import com.easyapps.currencyConverter.ui.rates.components.RatesScreenToolbar
 import com.easyapps.currencyConverter.ui.rates.models.RatesScreenUiState
 import com.easyapps.currencyConverter.ui.rates.models.defaultRatesScreenUiState
+import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import org.koin.compose.getKoin
 
@@ -95,6 +97,7 @@ fun RatesScreenContentSuccess(
             onNewSearchQuery = { listener.onNewSearchQuery(it) }
         )
         RateItemList(
+            contentPadding = PaddingValues(all = SpaceSmall),
             modifier = Modifier.weight(weight = 1.0f),
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },
