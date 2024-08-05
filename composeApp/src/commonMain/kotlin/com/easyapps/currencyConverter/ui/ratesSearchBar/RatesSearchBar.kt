@@ -1,24 +1,36 @@
 package com.easyapps.currencyConverter.ui.ratesSearchBar
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.textField.InputUIState
+import com.easyapps.currencyConverter.model.TOOLBAR_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.components.NavigationButton
-import com.easyapps.currencyConverter.ui.theme.SpaceNormal
+import com.easyapps.currencyConverter.ui.theme.colors.palette.Red
 import currencyconverter.composeapp.generated.resources.Res
+import currencyconverter.composeapp.generated.resources.ic_cancel
 import currencyconverter.composeapp.generated.resources.ic_search
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
@@ -50,43 +62,8 @@ fun RatesSearchBarContent(
     onOpenMenuClicked: () -> Unit,
     scrollBehavior: TopAppBarScrollBehavior
 ) {
-
-
     val searchInputUIState = searchInputUIStateState.value
 
-    /*    CenterAlignedTopAppBar(
-
-        )
-
-        SearchBar(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = SpaceNormal),
-            query = searchInputUIState.value,
-            onQueryChange = listener::onSearchQueryChanged,
-            active = false,
-            leadingIcon = {
-                NavigationButton(
-                    onClicked = onOpenMenuClicked
-                )
-            },
-            trailingIcon = {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_search),
-                    // TODO - может быть стоит пройтись и прописать иконки для слабовидящих?
-                    contentDescription = null
-                )
-            },
-            onActiveChange = {},
-            onSearch = {
-                // тригре поиска, но тк он в рил тайме - просто скрывам
-            },
-            content = {
-                BaseLazyColumn(
-                    items = uiState.historyItems
-                )
-            }
-        )*/
     CenterAlignedTopAppBar(
         colors = TopAppBarColors(
             containerColor = Color.Transparent,
@@ -96,10 +73,15 @@ fun RatesSearchBarContent(
             actionIconContentColor = Color.Transparent
         ),
         title = {
+            var isFocused: Boolean by remember {
+                mutableStateOf(false)
+            }
             SearchBar(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = SpaceNormal),
+                    .onFocusChanged {
+                        isFocused = it.isFocused
+                    },
                 query = searchInputUIState.value,
                 onQueryChange = listener::onSearchQueryChanged,
                 active = false,
@@ -109,14 +91,36 @@ fun RatesSearchBarContent(
                     )
                 },
                 trailingIcon = {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_search),
-                        // TODO - может быть стоит пройтись и прописать иконки для слабовидящих?
-                        contentDescription = null
-                    )
+                    Row(
+                        modifier = Modifier
+                            .background(color = Red),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AnimatedVisibility(
+                            visible = searchInputUIState.value.isNotEmpty() && isFocused
+                        ) {
+                            IconButton(
+                                onClick = {
+                                    listener.onSearchQueryChanged(value = "")
+                                }
+                            ) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_cancel),
+                                    contentDescription = ""
+                                )
+                            }
+                        }
+
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_search),
+                            // TODO - может быть стоит пройтись и прописать иконки для слабовидящих?
+                            contentDescription = null
+                        )
+                    }
                 },
                 onActiveChange = {},
                 onSearch = {
+                    log("onSearch triggered", TOOLBAR_DEBUG_TAG)
                     // тригре поиска, но тк он в рил тайме - просто скрывам
                 },
                 content = {

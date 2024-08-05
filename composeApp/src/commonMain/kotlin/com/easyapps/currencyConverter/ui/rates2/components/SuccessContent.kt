@@ -1,7 +1,11 @@
 package com.easyapps.currencyConverter.ui.rates2.components
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -16,6 +20,7 @@ import com.easyapps.currencyConverter.core.ui.textField.InputUIState
 import com.easyapps.currencyConverter.ui.rates.components.RateItemList
 import com.easyapps.currencyConverter.ui.rates2.RatesScreenListener2
 import com.easyapps.currencyConverter.ui.rates2.RatesUIState2
+import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_repeat
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -57,10 +62,17 @@ fun RatesScreen2SuccessContent(
         },
         sheetDragHandle = null
     ) { innerPadding ->
+        val statusBarTopPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         RateItemList(
-            contentPadding = paddingValues,
+            contentPadding = PaddingValues(
+                start = SpaceNormal,
+                end = SpaceNormal,
+                top = paddingValues.calculateTopPadding() - statusBarTopPadding,
+                bottom = innerPadding.calculateBottomPadding()
+            ),
             modifier = Modifier
-                .fillMaxSize(),
+                .fillMaxSize()
+                .padding(top = statusBarTopPadding),
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },
             onItemSwiped = { listener.onItemSwiped(it) },

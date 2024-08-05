@@ -15,6 +15,7 @@ import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
 import com.easyapps.currencyConverter.ui.main.PremiumDestination
 import com.easyapps.currencyConverter.ui.main.RatesDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
+import com.easyapps.currencyConverter.ui.main.defaultMainDestination
 import com.easyapps.currencyConverter.ui.rates2.RatesScreen2
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 
@@ -28,7 +29,7 @@ fun MainGraph(
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = InformationDestination.route // TODO потом сделать курсы
+        startDestination = defaultMainDestination.route // TODO потом сделать курсы
     ) {
 
         composable(
