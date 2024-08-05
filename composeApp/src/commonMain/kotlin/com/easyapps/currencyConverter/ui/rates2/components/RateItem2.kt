@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -64,7 +65,7 @@ fun RateItem2(
     onClicked: (rateItemUiState: RateItemUIState) -> Unit = { },
     onSwiped: (rateItemUiState: RateItemUIState) -> Unit = { },
     reorderableLazyListState: ReorderableLazyListState,
-    isDragging: Boolean,
+    isDragging: Boolean
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
         positionalThreshold = { totalDistance ->
@@ -102,7 +103,7 @@ fun RateItem2(
             )
         },
     ) {
-        ItemCard(
+        RatesItemCard(
             modifier = modifier,
             uiState = uiState,
             elevation = elevation,
@@ -114,19 +115,17 @@ fun RateItem2(
 
 @Composable
 @OptIn(ExperimentalResourceApi::class)
-private fun ItemCard(
+private fun RatesItemCard(
     elevation: State<Dp>,
     modifier: Modifier,
     onClicked: (rateItemUIState: RateItemUIState) -> Unit,
     uiState: RateItemUIState,
     reorderableLazyListState: ReorderableLazyListState
 ) {
-    Surface(
-        shape = CustomTheme.shapes.medium,
-        shadowElevation = elevation.value,
-        modifier = modifier
+    Card(
+        modifier
             .clickable { onClicked(uiState) }
-            .fillMaxWidth(),
+            .fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
