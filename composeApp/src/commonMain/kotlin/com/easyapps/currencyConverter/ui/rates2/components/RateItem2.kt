@@ -35,8 +35,7 @@ import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.ui.components.SpacerHorizontalThin
 import com.easyapps.currencyConverter.ui.components.SpacerVertical
 import com.easyapps.currencyConverter.ui.components.SpacerVerticalSmall
-import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
-import com.easyapps.currencyConverter.ui.rates.models.defaultRateItemUiState
+import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.ReorderableLazyListState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.detectReorder
 import com.easyapps.currencyConverter.ui.theme.ElevationSizeMedium
@@ -61,9 +60,9 @@ private const val SWIPE_DEBUG_TAG = "SWIPE_DEBUG_TAG"
 @Composable
 fun RateItem2(
     modifier: Modifier = Modifier,
-    uiState: RateItemUiState = defaultRateItemUiState,
-    onClicked: (rateItemUiState: RateItemUiState) -> Unit = { },
-    onSwiped: (rateItemUiState: RateItemUiState) -> Unit = { },
+    uiState: RateItemUIState = RateItemUIState.default,
+    onClicked: (rateItemUiState: RateItemUIState) -> Unit = { },
+    onSwiped: (rateItemUiState: RateItemUIState) -> Unit = { },
     reorderableLazyListState: ReorderableLazyListState,
     isDragging: Boolean,
 ) {
@@ -118,8 +117,8 @@ fun RateItem2(
 private fun ItemCard(
     elevation: State<Dp>,
     modifier: Modifier,
-    onClicked: (rateItemUiState: RateItemUiState) -> Unit,
-    uiState: RateItemUiState,
+    onClicked: (rateItemUIState: RateItemUIState) -> Unit,
+    uiState: RateItemUIState,
     reorderableLazyListState: ReorderableLazyListState
 ) {
     Surface(

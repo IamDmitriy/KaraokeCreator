@@ -8,6 +8,7 @@ import com.easyapps.currencyConverter.core.ui.textField.InputViewModel
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
+import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.SharingStarted
@@ -117,13 +118,13 @@ class RatesViewModel2(
         )
     }
 
-    override fun selectNewBaseCurrency(rateItemUiState: RateItemUiState) {
-        ratesRepository.setBaseCurrencyCode(currencyCode = rateItemUiState.code)
+    override fun selectNewBaseCurrency(rateItemUIState: RateItemUIState) {
+        ratesRepository.setBaseCurrencyCode(currencyCode = rateItemUIState.code)
     }
 
-    override fun onItemSwiped(rateItemUiState: RateItemUiState) {
+    override fun onItemSwiped(rateItemUIState: RateItemUIState) {
         ratesRepository.pinCurrency(
-            code = rateItemUiState.code
+            code = rateItemUIState.code
         )
     }
 

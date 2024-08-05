@@ -27,8 +27,8 @@ fun RateItemList2(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
     items: List<BaseRatesListItem>,
-    onItemClicked: (item: RateItemUiState) -> Unit = {},
-    onItemSwiped: (item: RateItemUiState) -> Unit = {},
+    onItemClicked: (item: RateItemUIState) -> Unit = {},
+    onItemSwiped: (item: RateItemUIState) -> Unit = {},
     onItemReordered2: (startIndex: Int, endIndex: Int) -> Unit = { _, _ -> }
 ) {
 

@@ -22,6 +22,7 @@ val ElevationSizeNormal = 4.dp
 val ElevationSizeMedium = 8.dp
 
 // Icon
+val IconSizeSmall = 16.dp
 val IconSizeNormal = 24.dp
 val IconSizeMedium = 32.dp
 val IconSizeLarge = 48.dp

@@ -24,6 +24,7 @@ import com.easyapps.currencyConverter.core.ui.textField.InputUIState
 import com.easyapps.currencyConverter.ui.rates2.RatesScreenListener2
 import com.easyapps.currencyConverter.ui.rates2.RatesUIState2
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
+import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_repeat
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -89,7 +90,7 @@ fun RatesScreen2SuccessContent(
             contentPadding = PaddingValues(
                 start = SpaceNormal,
                 end = SpaceNormal,
-                top = paddingValues.calculateTopPadding() - statusBarTopPadding,
+                top = paddingValues.calculateTopPadding() - statusBarTopPadding + SpaceSmall,
                 bottom = paddingValues.calculateBottomPadding()
             ),
             modifier = Modifier

@@ -11,6 +11,8 @@ import com.easyapps.currencyConverter.ui.rates2.models.HeaderItemUIState
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.all_currencies
+import currencyconverter.composeapp.generated.resources.ic_pin_filled
+import currencyconverter.composeapp.generated.resources.ic_pin_off_outlined
 import currencyconverter.composeapp.generated.resources.last_update
 import currencyconverter.composeapp.generated.resources.pinned
 import kotlinx.datetime.Instant
@@ -67,7 +69,8 @@ class RatesContentMapper2 {
         if (hasPinned) {
             result.add(
                 HeaderItemUIState(
-                    textTW = Res.string.pinned.toTextWrapper()
+                    textTW = Res.string.pinned.toTextWrapper(),
+                    iconRes = Res.drawable.ic_pin_filled
                 )
             )
             result.addAll(pinned)
@@ -75,7 +78,8 @@ class RatesContentMapper2 {
 
         result.add(
             HeaderItemUIState(
-                textTW = Res.string.all_currencies.toTextWrapper()
+                textTW = Res.string.all_currencies.toTextWrapper(),
+                iconRes = Res.drawable.ic_pin_off_outlined
             )
         )
         result.addAll(unpinned)
