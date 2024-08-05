@@ -29,4 +29,9 @@
     <string name="information">Информация</string>
     <string name="language_selection">Выбор языка</string>
 
+    <!-- rates -->
+    <string name="all_currencies">Все валюты</string>
+    <string name="pinned">Закреплённые</string>
+    <string name="last_update">Последнее обновление: %1$s</string>
+
 </resources>

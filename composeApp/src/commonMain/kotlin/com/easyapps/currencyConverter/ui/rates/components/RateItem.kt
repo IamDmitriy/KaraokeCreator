@@ -85,7 +85,7 @@ fun RateItem(
         }
     )
 
-    log("progress = ${dismissState.progress}",SWIPE_DEBUG_TAG)
+    log("progress = ${dismissState.progress}", SWIPE_DEBUG_TAG)
 
     val elevation = animateDpAsState(
         if (isDragging) ElevationSizeMedium else ElevationSizeNormal

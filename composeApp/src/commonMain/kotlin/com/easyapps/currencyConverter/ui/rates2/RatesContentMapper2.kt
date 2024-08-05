@@ -1,18 +1,25 @@
 package com.easyapps.currencyConverter.ui.rates2
 
 import com.easyapps.currencyConverter.core.common.textWrapper.LangMapTextWrapper
+import com.easyapps.currencyConverter.core.common.textWrapper.StringResTextWrapper
+import com.easyapps.currencyConverter.core.common.textWrapper.toTextWrapper
 import com.easyapps.currencyConverter.core.ui.toUi
 import com.easyapps.currencyConverter.data.repository.rates.RateItem
 import com.easyapps.currencyConverter.data.repository.rates.RatesInfoData
-import com.easyapps.currencyConverter.ui.rates.models.BaseListItem
-import com.easyapps.currencyConverter.ui.rates.models.HeaderItemUiState
-import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
+import com.easyapps.currencyConverter.ui.rates2.models.BaseRatesListItem
+import com.easyapps.currencyConverter.ui.rates2.models.HeaderItemUIState
+import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
+import currencyconverter.composeapp.generated.resources.Res
+import currencyconverter.composeapp.generated.resources.all_currencies
+import currencyconverter.composeapp.generated.resources.last_update
+import currencyconverter.composeapp.generated.resources.pinned
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 class RatesContentMapper2 {
 
@@ -20,6 +27,7 @@ class RatesContentMapper2 {
         private val decimalNumberRegExp = Regex("\\d+(\\.\\d{0,3})?")
     }
 
+    @OptIn(ExperimentalResourceApi::class)
     fun mapSuccess(
         ratesInfoData: RatesInfoData
     ): RatesUIState2.Success {
@@ -41,43 +49,46 @@ class RatesContentMapper2 {
         }
         val dateText = instant.format(format)
 
-        val lastUpdateText = "Последнее обновление базы:${dateText} "
+        val lastUpdateText = StringResTextWrapper(
+            res = Res.string.last_update,
+            args = listOf(
+                dateText
+            )
+        )
 
-        val sourceData = "Курсы валют, API: https://www.cbr-xml-daily.ru/"
-
-        val x = ratesInfoData.rateItems.groupBy { it.isPinned }
-        val pinned = x[true]?.map { it.toUi() } ?: emptyList()
-        val unpinned = x[false]?.map { it.toUi() } ?: emptyList()
+        val (pinned, unpinned) = ratesInfoData.rateItems
+            .map { it.toUi() }
+            .partition { it.isPinned }
 
         val hasPinned = pinned.isNotEmpty()
 
-        val result = mutableListOf<BaseListItem>()
+        val result = mutableListOf<BaseRatesListItem>()
 
         if (hasPinned) {
             result.add(
-                HeaderItemUiState(
-                    text = "Закреплённые"
+                HeaderItemUIState(
+                    textTW = Res.string.pinned.toTextWrapper()
                 )
             )
             result.addAll(pinned)
         }
 
         result.add(
-            HeaderItemUiState(
-                text = "Все валюты"
+            HeaderItemUIState(
+                textTW = Res.string.all_currencies.toTextWrapper()
             )
         )
         result.addAll(unpinned)
 
         return RatesUIState2.Success(
             listItems = result,
-            baseRateItemUiState = ratesInfoData.baseRateItem.toUi(),
-            infoText = "$lastUpdateText\n$sourceData"
+            lastUpdateTW = lastUpdateText,
+            baseRateItemUiState = ratesInfoData.baseRateItem.toUi()
         )
     }
 
-    private fun RateItem.toUi(): RateItemUiState {
-        return RateItemUiState(
+    private fun RateItem.toUi(): RateItemUIState {
+        return RateItemUIState(
             code = code,
             nameTW = LangMapTextWrapper(langMap = nameLangMap),
             value = value.toUi(),

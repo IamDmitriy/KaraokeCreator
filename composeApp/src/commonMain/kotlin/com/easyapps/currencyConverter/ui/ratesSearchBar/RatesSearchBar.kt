@@ -1,7 +1,6 @@
 package com.easyapps.currencyConverter.ui.ratesSearchBar
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -20,15 +19,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.di.koinViewModel
 import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.textField.InputUIState
 import com.easyapps.currencyConverter.model.TOOLBAR_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.components.NavigationButton
-import com.easyapps.currencyConverter.ui.theme.colors.palette.Red
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_cancel
 import currencyconverter.composeapp.generated.resources.ic_search
@@ -76,12 +77,16 @@ fun RatesSearchBarContent(
             var isFocused: Boolean by remember {
                 mutableStateOf(false)
             }
+            val focusRequester = remember { FocusRequester() }
+
+            val focusManager = LocalFocusManager.current
             SearchBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onFocusChanged {
                         isFocused = it.isFocused
-                    },
+                    }
+                    .focusRequester(focusRequester = focusRequester),
                 query = searchInputUIState.value,
                 onQueryChange = listener::onSearchQueryChanged,
                 active = false,
@@ -92,8 +97,7 @@ fun RatesSearchBarContent(
                 },
                 trailingIcon = {
                     Row(
-                        modifier = Modifier
-                            .background(color = Red),
+                        modifier = Modifier,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AnimatedVisibility(
@@ -111,16 +115,27 @@ fun RatesSearchBarContent(
                             }
                         }
 
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_search),
-                            // TODO - может быть стоит пройтись и прописать иконки для слабовидящих?
-                            contentDescription = null
-                        )
+                        IconButton(
+                            onClick = {
+                                if (isFocused) {
+                                    focusManager.clearFocus()
+                                } else {
+                                    focusRequester.requestFocus()
+                                }
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(Res.drawable.ic_search),
+                                // TODO - может быть стоит пройтись и прописать иконки для слабовидящих?
+                                contentDescription = null
+                            )
+                        }
                     }
                 },
                 onActiveChange = {},
                 onSearch = {
                     log("onSearch triggered", TOOLBAR_DEBUG_TAG)
+                    focusManager.clearFocus()
                     // тригре поиска, но тк он в рил тайме - просто скрывам
                 },
                 content = {
