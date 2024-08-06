@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.ui.rates2.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -46,7 +47,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.ui.components.SpacerHorizontalThin
 import com.easyapps.currencyConverter.ui.components.SpacerVertical
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.ReorderableLazyListState
@@ -56,7 +56,6 @@ import com.easyapps.currencyConverter.ui.theme.ElevationSizeNormal
 import com.easyapps.currencyConverter.ui.theme.IconSizeNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
-import com.easyapps.currencyConverter.ui.theme.colors.palette.Red
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_pin
@@ -183,8 +182,6 @@ private fun RatesItemCard(
                     style = MaterialTheme.typography.titleMedium
                 )
 
-                SpacerHorizontalThin()
-
                 Text(
                     text = uiState.code,
                     style = MaterialTheme.typography.bodyMedium
@@ -206,42 +203,44 @@ private fun RatesItemCard(
                         .fillMaxWidth(),
                     text = uiState.value,
                     style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Start
+                    textAlign = TextAlign.Start,
+                    maxLines = 1
                 )
-
-                SpacerHorizontalThin()
 
                 Text(
                     modifier = Modifier
                         .fillMaxWidth(),
                     text = uiState.nameTW.unwrap(),
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Start
+                    textAlign = TextAlign.Start,
+                    maxLines = 1
                 )
             }
 
-            Box(
-                modifier = Modifier
-                    .padding(
-                        horizontal = SpaceNormal
-                    ).let {
-                        if (parentHeightDp != null) {
-                            it.height(height = parentHeightDp)
-                        } else {
-                            it
-                        }
-                    }.background(
-                        color = Red
-                    ),
-                contentAlignment = Alignment.Center
+            AnimatedVisibility(
+                visible = uiState.isPinned
             ) {
-                Icon(
-                    painter = painterResource(resource = Res.drawable.ic_reorder),
-                    contentDescription = null,
+                Box(
                     modifier = Modifier
-                        .size(size = IconSizeNormal)
-                        .detectReorder(state = reorderableLazyListState)
-                )
+                        .padding(
+                            horizontal = SpaceNormal
+                        ).let {
+                            if (parentHeightDp != null) {
+                                it.height(height = parentHeightDp)
+                            } else {
+                                it
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(resource = Res.drawable.ic_reorder),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(size = IconSizeNormal)
+                            .detectReorder(state = reorderableLazyListState)
+                    )
+                }
             }
         }
 
