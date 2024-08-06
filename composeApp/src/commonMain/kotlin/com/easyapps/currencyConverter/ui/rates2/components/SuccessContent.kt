@@ -99,7 +99,7 @@ fun RatesScreen2SuccessContent(
             items = uiState.listItems,
             onItemClicked = { listener.selectNewBaseCurrency(it) },
             onItemSwiped = { listener.onItemSwiped(it) },
-            onItemReordered2 = { startIndex, endIndex ->
+            onItemReordered = { startIndex, endIndex ->
                 listener.onItemReordered(startIndex, endIndex)
             }
         )

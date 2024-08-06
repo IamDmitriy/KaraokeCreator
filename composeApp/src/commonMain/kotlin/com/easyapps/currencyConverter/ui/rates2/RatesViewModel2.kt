@@ -7,7 +7,6 @@ import com.easyapps.currencyConverter.core.ui.BaseViewModel
 import com.easyapps.currencyConverter.core.ui.textField.InputViewModel
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -140,8 +139,8 @@ class RatesViewModel2(
                 } else {
                     endIndex
                 }
-                val item = uiState.listItems.getOrNull(startIndex) as? RateItemUiState ?: return
-                val insteadOf = uiState.listItems.getOrNull(endIndexFinal) as? RateItemUiState
+                val item = uiState.listItems.getOrNull(startIndex) as? RateItemUIState ?: return
+                val insteadOf = uiState.listItems.getOrNull(endIndexFinal) as? RateItemUIState
                 log(
                     "ViewModel onItemReordered2 item =$item insteadOf = $insteadOf",
                     REORDER_DEBUG_TAG

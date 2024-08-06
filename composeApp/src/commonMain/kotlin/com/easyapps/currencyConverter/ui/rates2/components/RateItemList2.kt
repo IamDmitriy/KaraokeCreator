@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.rates.models.RateItemUiState
 import com.easyapps.currencyConverter.ui.rates2.models.BaseRatesListItem
 import com.easyapps.currencyConverter.ui.rates2.models.HeaderItemUIState
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
@@ -29,7 +28,7 @@ fun RateItemList2(
     items: List<BaseRatesListItem>,
     onItemClicked: (item: RateItemUIState) -> Unit = {},
     onItemSwiped: (item: RateItemUIState) -> Unit = {},
-    onItemReordered2: (startIndex: Int, endIndex: Int) -> Unit = { _, _ -> }
+    onItemReordered: (startIndex: Int, endIndex: Int) -> Unit = { _, _ -> }
 ) {
 
     fun getItems() = items
@@ -66,7 +65,7 @@ fun RateItemList2(
             }.toList()
         },
         canDragOver = { draggedOver, _ ->
-            val item = innerItems.getOrNull(draggedOver.index) as? RateItemUiState
+            val item = innerItems.getOrNull(draggedOver.index) as? RateItemUIState
             val result = item?.isPinned == true
             result
         },
@@ -74,9 +73,9 @@ fun RateItemList2(
             if (startIndex == endIndex) {
                 log("onDragEnd startIndex == endIndex сортировка не изменилась", REORDER_DEBUG_TAG)
             }
-            val item = innerItems.getOrNull(startIndex) as? RateItemUiState
+            val item = innerItems.getOrNull(startIndex) as? RateItemUIState
                 ?: return@rememberReorderableLazyListState
-            val insteadOfItem = innerItems.getOrNull(endIndex) as? RateItemUiState
+            val insteadOfItem = innerItems.getOrNull(endIndex) as? RateItemUIState
                 ?: return@rememberReorderableLazyListState
             log(
                 """
@@ -93,7 +92,7 @@ fun RateItemList2(
             //onItemReordered(item, insteadOfItem)
             // Пришлось костылить через viewModel,
             // потому что тут неакутальный список
-            onItemReordered2(startIndex, endIndex)
+            onItemReordered(startIndex, endIndex)
         }
     )
 
