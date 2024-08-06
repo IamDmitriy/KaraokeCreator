@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
+import com.easyapps.currencyConverter.ui.rates2.components.rateItem.RateItem2
 import com.easyapps.currencyConverter.ui.rates2.models.BaseRatesListItem
 import com.easyapps.currencyConverter.ui.rates2.models.HeaderItemUIState
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
