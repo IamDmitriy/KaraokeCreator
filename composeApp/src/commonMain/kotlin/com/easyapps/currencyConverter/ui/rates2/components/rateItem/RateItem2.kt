@@ -60,7 +60,7 @@ fun RateItem2(
         enableDismissFromStartToEnd = false,
         backgroundContent = {
             RateItemBackground(
-                isPinned = isDragging,
+                isPinned = uiState.isPinned,
                 targetValue = dismissState.targetValue
             )
         },
@@ -68,8 +68,8 @@ fun RateItem2(
         RatesItemCard(
             modifier = modifier,
             uiState = uiState,
-            elevation = elevation,
             onClicked = onClicked,
+            isDragging = isDragging,
             reorderableLazyListState = reorderableLazyListState
         )
     }

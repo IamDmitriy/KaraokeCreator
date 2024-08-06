@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.runtime.Composable
@@ -22,10 +23,9 @@ import com.easyapps.currencyConverter.ui.components.SpacerVertical
 import com.easyapps.currencyConverter.ui.theme.IconSizeNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
-import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
-import currencyconverter.composeapp.generated.resources.ic_pin
 import currencyconverter.composeapp.generated.resources.ic_pin_filled
+import currencyconverter.composeapp.generated.resources.ic_pin_off_outlined
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
@@ -35,7 +35,6 @@ fun RateItemBackground(
     isPinned: Boolean,
     targetValue: SwipeToDismissBoxValue
 ) {
-
     val color by animateColorAsState(
         if (isPinned) {
             Color.Red.copy(alpha = 0.3f)
@@ -55,7 +54,7 @@ fun RateItemBackground(
         SpacerVertical(size = SpaceLarge)
         Surface(
             color = color,
-            shape = CustomTheme.shapes.medium,
+            shape = MaterialTheme.shapes.medium,
             modifier = Modifier
                 .weight(weight = 1.0f)
                 .fillMaxHeight()
@@ -70,7 +69,7 @@ fun RateItemBackground(
                     ).size(size = IconSizeNormal)
                         .scale(scale),
                     painter = painterResource(
-                        resource = if (isPinned) Res.drawable.ic_pin else Res.drawable.ic_pin_filled
+                        resource = if (isPinned) Res.drawable.ic_pin_off_outlined else Res.drawable.ic_pin_filled
                     ),
                     contentDescription = null
                 )

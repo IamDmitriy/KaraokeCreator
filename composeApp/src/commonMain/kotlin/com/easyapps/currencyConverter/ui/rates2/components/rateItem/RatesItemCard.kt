@@ -18,7 +18,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.ReorderableLazyListState
@@ -44,7 +42,7 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 @OptIn(ExperimentalResourceApi::class)
 fun RatesItemCard(
-    elevation: State<Dp>,
+    isDragging: Boolean,
     modifier: Modifier,
     onClicked: (rateItemUIState: RateItemUIState) -> Unit,
     uiState: RateItemUIState,
