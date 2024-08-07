@@ -19,7 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,11 +62,11 @@ fun RatesItemCard(
             mutableStateOf(null)
         }
         val density = LocalDensity.current
-        val parentHeightDp = derivedStateOf {
+        val parentHeightDp = 80.dp/* derivedStateOf { // TODO мб и выпилить эту хрень, либо другой layout использовать
             with(density) {
                 parentHeightPx?.toDp()
             }
-        }.value
+        }.value*/
 
         Row(
             modifier = Modifier
