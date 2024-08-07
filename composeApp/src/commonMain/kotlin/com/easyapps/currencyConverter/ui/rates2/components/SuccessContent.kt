@@ -145,6 +145,11 @@ fun ValueDialog(
                         text = uiState.lastUpdateTW.unwrap()
                     )
                 },
+                label = {
+                    Text(
+                        text = "${uiState.baseRateItemUiState.nameTW.unwrap()} (${uiState.baseRateItemUiState.code})"
+                    )
+                },
                 leadingIcon = {
                     IconButton(
                         onClick = listener::onPreviousClicked
