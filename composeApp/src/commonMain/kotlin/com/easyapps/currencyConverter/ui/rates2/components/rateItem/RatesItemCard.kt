@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -52,7 +53,10 @@ fun RatesItemCard(
         modifier = modifier
             .fillMaxWidth(),
         onClick = { onClicked(uiState) },
-        enabled = true
+        enabled = true,
+        shape = if (isDragging) CardDefaults.elevatedShape else CardDefaults.shape,
+        colors = if (isDragging) CardDefaults.elevatedCardColors() else CardDefaults.cardColors(),
+        elevation = if (isDragging) CardDefaults.elevatedCardElevation() else CardDefaults.cardElevation(),
     ) {
 
         var parentHeightPx: Int? by remember {
@@ -113,10 +117,11 @@ fun RatesItemCard(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                val symbol = uiState.symbol
                 Text(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    text = uiState.value,
+                    text = uiState.value + if (symbol == null) "" else " $symbol",
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Start,
                     maxLines = 1
@@ -158,45 +163,6 @@ fun RatesItemCard(
                 }
             }
         }
-
-
-        /*    Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = SpaceSmall)
-            ) {
-                Column(
-                    modifier = Modifier.weight(1.0f)
-                ) {
-                    Text(
-                        text = uiState.nameTW.unwrap(),
-                        style = CustomTheme.typography.header.smallSize.weightRegular,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    SpacerHorizontalThin()
-                    Text(
-                        text = uiState.code + " (курс: ${uiState.rate})", // TODO Перевод
-                        style = CustomTheme.typography.body.mediumSize.weightRegular,
-                    )
-                    SpacerHorizontalThin()
-                    Text(
-                        text = uiState.value,
-                        style = CustomTheme.typography.body.mediumSize.weightRegular,
-                        maxLines = 2
-                    )
-                }
-                if (uiState.isPinned) {
-                    SpacerVerticalSmall()
-                    Icon(
-                        painter = painterResource(resource = Res.drawable.ic_reorder),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(size = IconSizeNormal)
-                            .detectReorder(state = reorderableLazyListState)
-                    )
-                }
-            }*/
     }
 
 
