@@ -9,7 +9,8 @@ data class RateItemUIState(
     val value: String,
     val rate: String,
     val isPinned: Boolean,
-    val pinnedOrder: Int?
+    val pinnedOrder: Int?,
+    val symbol: String?
 ) : BaseRatesListItem() {
 
     companion object {
@@ -18,6 +19,7 @@ data class RateItemUIState(
             value = "",
             nameTW = EmptyTextWrapper,
             rate = "",
+            symbol = null,
             isPinned = false,
             pinnedOrder = null
         )

@@ -49,7 +49,8 @@ class RatesInfoMapper {
                         order = index++,
                         nameLangMap = nameLangMap,
                         value = rateValue,
-                        isPinned = false
+                        isPinned = false,
+                        symbol = staticModel?.symbol
                     )
                 )
             } else {
@@ -60,7 +61,8 @@ class RatesInfoMapper {
                         order = rateSavableModel.pinnedOrder,
                         nameLangMap = nameLangMap,
                         value = rateValue,
-                        isPinned = true
+                        isPinned = true,
+                        symbol = staticModel?.symbol
                     )
                 )
             }

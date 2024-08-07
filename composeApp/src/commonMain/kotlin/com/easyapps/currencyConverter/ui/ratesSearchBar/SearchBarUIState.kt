@@ -1,3 +1,0 @@
-package com.easyapps.currencyConverter.ui.ratesSearchBar
-
-class SearchBarUIState

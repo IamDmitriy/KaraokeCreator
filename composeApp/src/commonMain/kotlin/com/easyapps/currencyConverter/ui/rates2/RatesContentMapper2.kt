@@ -98,7 +98,8 @@ class RatesContentMapper2 {
             value = value.toUi(),
             rate = rate.toUi(),
             isPinned = isPinned,
-            pinnedOrder = if (isPinned) order else null
+            pinnedOrder = if (isPinned) order else null,
+            symbol = symbol
         )
     }
 

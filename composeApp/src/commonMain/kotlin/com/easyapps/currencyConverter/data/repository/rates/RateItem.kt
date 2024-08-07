@@ -6,7 +6,8 @@ data class RateItem(
     val order: Int,
     val value: Double,
     val nameLangMap: Map<String, String>,
-    val isPinned: Boolean
+    val isPinned: Boolean,
+    val symbol: String?
 ) {
     companion object {
         val default = RateItem(
@@ -15,7 +16,8 @@ data class RateItem(
             order = 0,
             value = 0.0,
             nameLangMap = emptyMap(),
-            isPinned = false
+            isPinned = false,
+            symbol = null
         )
     }
 }

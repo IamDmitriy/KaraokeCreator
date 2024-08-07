@@ -68,8 +68,8 @@ class RatesViewModel2(
                 // Запускаем флоу на обсёрф
                 if (!inputValueWasSet) {
                     inputValueWasSet = true
-                    newBaseCurrencyValue(
-                        newValue = successData.baseRateItemUiState.value.takeIf {
+                    onCurrencyValueChange(
+                        value = successData.baseRateItemUiState.value.takeIf {
                             it != "0"
                         } ?: ""
                     )
@@ -106,10 +106,10 @@ class RatesViewModel2(
         ratesRepository.setPreviousCurrency()
     }
 
-    override fun newBaseCurrencyValue(newValue: String) {
+    override fun onCurrencyValueChange(value: String) {
         val oldValue = inputViewModel.getValue()
         val formattedValue = mapper.mapValidDecimalInputValue(
-            newValue = newValue,
+            newValue = value,
             oldValue = oldValue
         )
         inputViewModel.onValueChanged(
