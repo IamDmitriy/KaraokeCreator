@@ -62,7 +62,7 @@ class RatesLDSImpl(
                 }
             }.stateIn(
                 scope = this,
-                started = SharingStarted.WhileSubscribed(),
+                started = SharingStarted.Eagerly,
                 initialValue = ResourceLDS.init()
             )
 

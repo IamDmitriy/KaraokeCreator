@@ -11,6 +11,7 @@ import com.easyapps.currencyConverter.data.localDataSource.rates.models.RateSava
 import com.easyapps.currencyConverter.data.localDataSource.rates.models.staticModels
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.models.RateInfoRemote
+import com.easyapps.currencyConverter.model.PREVIOUS_DEBUG_TAG
 import com.easyapps.currencyConverter.model.REORDER_DEBUG_TAG
 import com.easyapps.currencyConverter.model.STORAGE_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
@@ -135,7 +136,9 @@ class RatesRepositoryImpl(
     }
 
     override fun setBaseCurrencyCode(currencyCode: String) {
-        ratesLDS.baseCurrencyCodeFlow.value?.let {
+        ratesLDS.baseCurrencyCodeFlow.value.apply {
+            log("baseCurrencyCode = $this", PREVIOUS_DEBUG_TAG)
+        }?.let {
             ratesLDS.savePreviousCurrencyCode(
                 currencyCode = it
             )
@@ -156,7 +159,9 @@ class RatesRepositoryImpl(
     }
 
     override fun setPreviousCurrency() {
-        val previousCode = ratesLDS.previousBaseCurrencyCodeFlow.value.data ?: return
+        val previousCode = ratesLDS.previousBaseCurrencyCodeFlow.value.data.apply {
+            log("previousCode = $this", PREVIOUS_DEBUG_TAG)
+        } ?: return
         setBaseCurrencyCode(
             currencyCode = previousCode
         )
