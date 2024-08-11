@@ -1,10 +1,10 @@
 package com.easyapps.currencyConverter.core.common.utils
 
 import android.util.Log
-import com.easyapps.currencyConverter.BuildConfig
+import com.easyapps.currencyConverter.core.common.isDebug
 
 actual fun log(message: Any?, tag: String) {
-    if (!BuildConfig.DEBUG) return
+    if (!isDebug()) return
 
     val messageAsString = if (message is Throwable) {
         message.stackTraceToString()
