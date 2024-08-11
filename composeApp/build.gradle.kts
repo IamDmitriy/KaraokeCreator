@@ -1,3 +1,7 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
@@ -120,9 +124,49 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    signingConfigs {
+        val keystorePropertiesFile = rootProject.file("keystore.properties")
+        val keystoreProperties = Properties()
+        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+        create("release") {
+            storeFile = file("composeApp/QuickAppsKeystore.jks")
+            storePassword = keystoreProperties["storePassword"]?.toString()
+            keyAlias = keystoreProperties["keyAlias"]?.toString()
+            keyPassword = keystoreProperties["keyPassword"]?.toString()
+        }
+    }
+
+    val modeDimensionName = "mode"
+    flavorDimensions += listOf(modeDimensionName)
+    productFlavors {
+        create("prod") {
+            dimension = modeDimensionName
+            buildConfigField("Boolean", "IS_DEV", "false")
+        }
+        create("dev") {
+            dimension = modeDimensionName
+            applicationIdSuffix = ".dev"
+            buildConfigField("Boolean", "IS_DEV", "true")
+        }
+    }
+
     buildTypes {
-        getByName("release") {
-            isMinifyEnabled = false
+        release {
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = true
+            }
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     buildFeatures {
