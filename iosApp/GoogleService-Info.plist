@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.easyapps.currencyConverter</string>
+	<string>com.quickapps.quickcurrency.dev</string>
 	<key>PROJECT_ID</key>
 	<string>currencyconverter-4267a</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:482267256399:ios:ce93eca30fc2b37947fc3a</string>
+	<string>1:482267256399:ios:69331dc4b115aa5847fc3a</string>
 </dict>
 </plist>
