@@ -130,7 +130,7 @@ android {
         val keystoreProperties = Properties()
         keystoreProperties.load(FileInputStream(keystorePropertiesFile))
         create("release") {
-            storeFile = file("composeApp/QuickAppsKeystore.jks")
+            storeFile = file("QuickAppsKeystore.jks")
             storePassword = keystoreProperties["storePassword"]?.toString()
             keyAlias = keystoreProperties["keyAlias"]?.toString()
             keyPassword = keystoreProperties["keyPassword"]?.toString()
