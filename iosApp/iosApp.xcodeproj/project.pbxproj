@@ -15,6 +15,12 @@
 		9A117F612BE629FB0043BE2F /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9A117F602BE629FB0043BE2F /* FirebaseCrashlytics */; };
 		9A117F772BE629FB0043BE2F /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 9A117F762BE629FB0043BE2F /* FirebaseRemoteConfig */; };
 		9A117F7B2BE629FB0043BE2F /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 9A117F7A2BE629FB0043BE2F /* FirebaseStorage */; };
+		9A3691892C68F7F6007D2B3D /* FirebaseAnalyticsSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 9A3691882C68F7F6007D2B3D /* FirebaseAnalyticsSwift */; };
+		9A36918B2C68F7F6007D2B3D /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 9A36918A2C68F7F6007D2B3D /* FirebaseFirestore */; };
+		9A36918D2C68F7F6007D2B3D /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 9A36918C2C68F7F6007D2B3D /* FirebaseFirestoreCombine-Community */; };
+		9A36918F2C68F7F6007D2B3D /* FirebaseFirestoreSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 9A36918E2C68F7F6007D2B3D /* FirebaseFirestoreSwift */; };
+		9A3691912C68F7F6007D2B3D /* FirebaseRemoteConfigSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 9A3691902C68F7F6007D2B3D /* FirebaseRemoteConfigSwift */; };
+		9A3691932C68F7F6007D2B3D /* FirebaseStorageCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 9A3691922C68F7F6007D2B3D /* FirebaseStorageCombine-Community */; };
 		9A89AC1A2BE6876600724F1C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9A89AC192BE6876600724F1C /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -36,8 +42,14 @@
 			files = (
 				9A117F512BE629FB0043BE2F /* FirebaseAnalytics in Frameworks */,
 				9A117F612BE629FB0043BE2F /* FirebaseCrashlytics in Frameworks */,
+				9A3691932C68F7F6007D2B3D /* FirebaseStorageCombine-Community in Frameworks */,
 				9A117F7B2BE629FB0043BE2F /* FirebaseStorage in Frameworks */,
+				9A3691912C68F7F6007D2B3D /* FirebaseRemoteConfigSwift in Frameworks */,
 				9A117F772BE629FB0043BE2F /* FirebaseRemoteConfig in Frameworks */,
+				9A3691892C68F7F6007D2B3D /* FirebaseAnalyticsSwift in Frameworks */,
+				9A36918B2C68F7F6007D2B3D /* FirebaseFirestore in Frameworks */,
+				9A36918D2C68F7F6007D2B3D /* FirebaseFirestoreCombine-Community in Frameworks */,
+				9A36918F2C68F7F6007D2B3D /* FirebaseFirestoreSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,6 +132,12 @@
 				9A117F602BE629FB0043BE2F /* FirebaseCrashlytics */,
 				9A117F762BE629FB0043BE2F /* FirebaseRemoteConfig */,
 				9A117F7A2BE629FB0043BE2F /* FirebaseStorage */,
+				9A3691882C68F7F6007D2B3D /* FirebaseAnalyticsSwift */,
+				9A36918A2C68F7F6007D2B3D /* FirebaseFirestore */,
+				9A36918C2C68F7F6007D2B3D /* FirebaseFirestoreCombine-Community */,
+				9A36918E2C68F7F6007D2B3D /* FirebaseFirestoreSwift */,
+				9A3691902C68F7F6007D2B3D /* FirebaseRemoteConfigSwift */,
+				9A3691922C68F7F6007D2B3D /* FirebaseStorageCombine-Community */,
 			);
 			productName = iosApp;
 			productReference = 7555FF7B242A565900829871 /* CurrencyConverter.app */;
@@ -330,10 +348,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
-				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				DEVELOPMENT_TEAM = LLH85P29J6;
 				ENABLE_PREVIEWS = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)\n$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
@@ -362,10 +381,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
-				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				DEVELOPMENT_TEAM = LLH85P29J6;
 				ENABLE_PREVIEWS = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)\n$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
@@ -444,6 +464,36 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
+		};
+		9A3691882C68F7F6007D2B3D /* FirebaseAnalyticsSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsSwift;
+		};
+		9A36918A2C68F7F6007D2B3D /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		9A36918C2C68F7F6007D2B3D /* FirebaseFirestoreCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFirestoreCombine-Community";
+		};
+		9A36918E2C68F7F6007D2B3D /* FirebaseFirestoreSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestoreSwift;
+		};
+		9A3691902C68F7F6007D2B3D /* FirebaseRemoteConfigSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfigSwift;
+		};
+		9A3691922C68F7F6007D2B3D /* FirebaseStorageCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A117F4F2BE629FB0043BE2F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseStorageCombine-Community";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
