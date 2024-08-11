@@ -1,6 +1,7 @@
 package com.easyapps.currencyConverter.ui.rates2.components.rateItem
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.ui.rates2.models.RateItemUIState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.ReorderableLazyListState
 import com.easyapps.currencyConverter.ui.test.reorder.reorderable.detectReorder
+import com.easyapps.currencyConverter.ui.theme.ElevationSizeMedium
 import com.easyapps.currencyConverter.ui.theme.IconSizeNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import currencyconverter.composeapp.generated.resources.Res
@@ -48,14 +49,17 @@ fun RatesItemCard(
     uiState: RateItemUIState,
     reorderableLazyListState: ReorderableLazyListState
 ) {
+
+    // TODO как изменить состояние карточки на dragged?
+    val elevation = animateDpAsState(
+        if (isDragging) ElevationSizeMedium else 0.dp
+    )
+
     Card(
         modifier = modifier
             .fillMaxWidth(),
         onClick = { onClicked(uiState) },
-        enabled = true,
-        shape = if (isDragging) CardDefaults.elevatedShape else CardDefaults.shape,
-        colors = if (isDragging) CardDefaults.elevatedCardColors() else CardDefaults.cardColors(),
-        elevation = if (isDragging) CardDefaults.elevatedCardElevation() else CardDefaults.cardElevation(),
+        enabled = true
     ) {
 
         var parentHeightPx: Int? by remember {
@@ -84,7 +88,7 @@ fun RatesItemCard(
                             it
                         }
                     }.background(
-                        color = MaterialTheme.colorScheme.outlineVariant,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         shape = RoundedCornerShape(
                             topStart = MaterialTheme.shapes.medium.topStart,
                             bottomStart = MaterialTheme.shapes.medium.bottomStart,

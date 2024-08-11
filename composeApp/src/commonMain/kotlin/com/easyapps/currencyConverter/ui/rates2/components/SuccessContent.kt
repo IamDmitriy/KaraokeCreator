@@ -35,17 +35,15 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.ui.textField.InputUIState
 import com.easyapps.currencyConverter.ui.rates2.RatesScreenListener2
 import com.easyapps.currencyConverter.ui.rates2.RatesUIState2
+import com.easyapps.currencyConverter.ui.theme.ElevationSizeMedium
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_cancel
@@ -81,7 +79,8 @@ fun RatesScreen2SuccessContent(
         RateItemList2(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding(),
+                .statusBarsPadding()
+                .padding(bottom = (dialogHeight ?: 0.dp) / 3),
             contentPadding = PaddingValues(
                 top = paddingValues.calculateTopPadding() - statusBarTopPadding,
                 bottom = (dialogHeight ?: 0.dp) + SpaceNormal,
@@ -96,7 +95,7 @@ fun RatesScreen2SuccessContent(
             }
         )
 
-        ValueDialog(
+        CurrencyValueDialog(
             modifier = Modifier
                 .align(
                     alignment = Alignment.BottomCenter
@@ -114,7 +113,7 @@ fun RatesScreen2SuccessContent(
 
 @OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun ValueDialog(
+fun CurrencyValueDialog(
     modifier: Modifier = Modifier,
     inputUIStateState: State<InputUIState>,
     listener: RatesScreenListener2,
@@ -134,7 +133,8 @@ fun ValueDialog(
             },
         shape = BottomSheetDefaults.ExpandedShape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shadowElevation = BottomSheetDefaults.Elevation,
+        shadowElevation = ElevationSizeMedium,
+        tonalElevation = BottomSheetDefaults.Elevation
     ) {
         Column(
             modifier = Modifier
@@ -224,21 +224,5 @@ fun ValueDialog(
                 )
             )
         }
-    }
-}
-
-class CurrencyVisualTransformation(private val currencySymbol: String) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val transformedText = AnnotatedString("${text.text} $currencySymbol")
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int {
-                return offset
-            }
-
-            override fun transformedToOriginal(offset: Int): Int {
-                return offset.coerceAtMost(transformedText.length - currencySymbol.length - 1)
-            }
-        }
-        return TransformedText(transformedText, offsetMapping)
     }
 }
