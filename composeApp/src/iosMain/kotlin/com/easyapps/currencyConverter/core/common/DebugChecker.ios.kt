@@ -6,3 +6,7 @@ import kotlin.experimental.ExperimentalNativeApi
 actual fun isDebug(): Boolean {
     return Platform.isDebugBinary
 }
+
+actual fun isDev(): Boolean {
+    return true //TODO
+}

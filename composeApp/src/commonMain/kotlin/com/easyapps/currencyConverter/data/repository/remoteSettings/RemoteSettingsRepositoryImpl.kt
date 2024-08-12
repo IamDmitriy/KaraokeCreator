@@ -1,6 +1,7 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
+import com.easyapps.currencyConverter.core.common.isDev
 import com.easyapps.currencyConverter.core.common.resource.Resource
 import com.easyapps.currencyConverter.core.common.resource.error
 import com.easyapps.currencyConverter.core.common.resource.loading
@@ -26,6 +27,12 @@ class RemoteSettingsRepositoryImpl(
     private val firestore: FirebaseFirestore
 ) : RemoteSettingsRepository, CoroutineScope {
 
+    private val collectionPath = if (isDev()) {
+        "/CurrencyConverter/Dev/AppSettings"
+    } else {
+        "/CurrencyConverter/Prod/AppSettings"
+    }
+
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
     override val remoteSettingsResourceFlow: MutableStateFlow<Resource<RemoteSettings>?> =
@@ -50,7 +57,7 @@ class RemoteSettingsRepositoryImpl(
 
                 // Достаём данные из кэша для скорости
                 val appSettingsDocumentsFromCache = firestore
-                    .collection("/CurrencyConverter/Prod/AppSettings")
+                    .collection(collectionPath)
                     .get(source = Source.CACHE)
                     .documents
 
@@ -69,7 +76,7 @@ class RemoteSettingsRepositoryImpl(
 
                 // Обновляем данные от сервака
                 val appSettingsDocumentsFromServer = firestore
-                    .collection("/CurrencyConverter/Prod/AppSettings")
+                    .collection(collectionPath)
                     .get(source = Source.SERVER) // кэш используем свой
                     .documents
 
@@ -95,7 +102,6 @@ class RemoteSettingsRepositoryImpl(
         }
 
     }
-
 
 
 }
