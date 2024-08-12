@@ -1,3 +1,4 @@
+import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import java.io.FileInputStream
 import java.util.Properties
@@ -124,6 +125,13 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    buildFeatures {
+        buildConfig = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
 
     signingConfigs {
         val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -169,13 +177,37 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
     }
-    buildFeatures {
-        buildConfig = true
+    applicationVariants.all variant@{
+        outputs.all output@{
+            if (this@output is BaseVariantOutputImpl) {
+                val buildTypePart = if (
+                    this@variant.baseName.contains(
+                        other = "debug",
+                        ignoreCase = true
+                    )
+                ) {
+                    "_debug"
+                } else {
+                    "_release"
+                }
+
+                val flavourPart = if (this@variant.baseName.contains(
+                        other = "dev",
+                        ignoreCase = true
+                    )
+                ) {
+                    "_dev"
+                } else {
+                    "_prod"
+                }
+
+                this.outputFileName =
+                    "QuickCurrency_${this@variant.versionName}_${this@variant.versionCode}$flavourPart$buildTypePart.apk"
+            }
+        }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
+
+
     dependencies {
         debugImplementation(libs.compose.ui.tooling)
     }

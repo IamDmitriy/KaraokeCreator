@@ -1,9 +1,9 @@
 package com.example.updaterandroidapp.remoteDataSource.firebase
 
-import LocalConstants
 import com.easyapps.updaterModule.remoteDataSource.firebase.FirebaseRDS
 import com.easyapps.updaterModule.remoteDataSource.firebase.toRateInfoDto
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.models.RateInfoRemote
+import com.example.updaterandroidapp.LocalConstants
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.serialization.ExperimentalSerializationApi

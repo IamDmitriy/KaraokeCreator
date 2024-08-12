@@ -1,6 +1,6 @@
 package com.easyapps.updaterModule.remoteDataSource.rateCurrencyApiImpl.builder
 
-import LocalConstants
+import com.easyapps.updaterModule.LocalConstants
 import com.easyapps.updaterModule.remoteDataSource.rateCurrencyApiImpl.impl.RatesRDSCurApiImpl
 import com.easyapps.updaterModule.remoteDataSource.ratesInterface.RatesRDS
 import io.ktor.client.HttpClient
