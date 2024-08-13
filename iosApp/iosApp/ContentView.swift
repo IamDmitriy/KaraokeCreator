@@ -4,7 +4,10 @@ import ComposeApp
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController()
+        
+        let isDev = (Bundle.main.infoDictionary?["isDev"] as? Bool) ?? false
+
+        return MainViewControllerKt.MainViewController(isDev: isDev)
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}

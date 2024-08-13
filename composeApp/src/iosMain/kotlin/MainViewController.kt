@@ -1,9 +1,13 @@
 import androidx.compose.ui.window.ComposeUIViewController
 import com.easyapps.currencyConverter.app.initAppIOS
+import com.easyapps.currencyConverter.core.common.utils.log
 
-fun MainViewController() = ComposeUIViewController(
+var isDevIOS: Boolean = false
+
+fun MainViewController(isDev: Boolean) = ComposeUIViewController(
     configure = {
-        // TODO тут по идее можно проинить как минимум койн
+        isDevIOS = isDev
+        log("isDevIOS = $isDev")
         initAppIOS()
     }
 ) {
