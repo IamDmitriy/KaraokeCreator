@@ -1,6 +1,8 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings
 
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.data.repository.remoteSettings.models.AdsSettings
+import com.easyapps.currencyConverter.data.repository.remoteSettings.models.AdsSettingsRemote
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettings
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.InformationSettingsRemote
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettings
@@ -16,7 +18,25 @@ fun List<DocumentSnapshot>.toRemoteSettings(default: RemoteSettings): RemoteSett
         informationSettings = createInformationSettings(
             documentSnapshot = documentsMap["InformationSettings"],
             default = default.informationSettings
+        ),
+        adsSettings = createAdsSettings(
+            documentSnapshot = documentsMap["AdsSettings"],
+            default = default.adsSettings
         )
+    )
+}
+
+private fun createAdsSettings(
+    documentSnapshot: DocumentSnapshot?,
+    default: AdsSettings
+): AdsSettings {
+    documentSnapshot ?: return default
+
+    val adsSettingsRemote = documentSnapshot.data<AdsSettingsRemote>()
+    log("adsSettingsRemote = $adsSettingsRemote", REMOTE_SETTINGS_DEBUG_TAG)
+
+    return AdsSettings(
+        isEnabled = adsSettingsRemote.isEnabled ?: default.isEnabled
     )
 }
 

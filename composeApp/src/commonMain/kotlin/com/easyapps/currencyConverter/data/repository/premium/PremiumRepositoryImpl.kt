@@ -10,7 +10,7 @@ class PremiumRepositoryImpl : PremiumRepository, CoroutineScope {
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
-    override val isPremiumStateFlow: MutableStateFlow<Boolean> = MutableStateFlow(value = true)
+    override val isPremiumStateFlow: MutableStateFlow<Boolean> = MutableStateFlow(value = false)
 
     override val isPremium: Boolean
         get() = isPremiumStateFlow.value

@@ -15,6 +15,7 @@ bignum = "0.3.8"
 kotlinSerialization = "1.6.3"
 loggingNapier = "2.7.1"
 multiplatformSettings = "1.1.1"
+yandexAds = "7.3.0"
 
 # todo надо будет попробовать мигрировать основной проект на 17 вместо 11
 # пока используем только для админской прилы
@@ -108,6 +109,7 @@ firebase-android-storage = { module = "com.google.firebase:firebase-storage" }
 firebase-android-auth = { module = "com.google.firebase:firebase-auth" }
 
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
+yandex-ads = { group = "com.yandex.android", name = "mobileads", version.ref = "yandexAds" }
 
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }

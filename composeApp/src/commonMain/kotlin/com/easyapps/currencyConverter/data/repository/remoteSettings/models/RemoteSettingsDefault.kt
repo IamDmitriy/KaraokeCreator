@@ -23,5 +23,8 @@ val remoteSettingsDefault: RemoteSettings = RemoteSettings(
                 "en" to "https://firebasestorage.googleapis.com/v0/b/currencyconverter-4267a.appspot.com/o/documents%2F%D0%A3%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8.html?alt=media&token=1ffe34a4-a94b-49c9-81c5-239c1f575481"
             ),
         )
+    ),
+    adsSettings = AdsSettings(
+        isEnabled = true
     )
 )

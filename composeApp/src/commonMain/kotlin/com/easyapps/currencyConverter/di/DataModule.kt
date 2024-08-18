@@ -1,5 +1,7 @@
 package com.easyapps.currencyConverter.di
 
+import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDS
+import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDS
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
@@ -8,6 +10,8 @@ import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSe
 import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
+import com.easyapps.currencyConverter.data.repository.ads.AdsRepository
+import com.easyapps.currencyConverter.data.repository.ads.AdsRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
@@ -28,7 +32,6 @@ import dev.gitlive.firebase.remoteconfig.FirebaseRemoteConfig
 import dev.gitlive.firebase.remoteconfig.remoteConfig
 import dev.gitlive.firebase.storage.FirebaseStorage
 import dev.gitlive.firebase.storage.storage
-import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 private val otherModule = module {
@@ -52,7 +55,9 @@ private val localDataSourceModule = module {
         )
     }
 
-    singleOf<Settings>(::Settings)
+    single<Settings> {
+        Settings()
+    }
 
     single<AppLDS> {
         AppLDSImpl(
@@ -62,6 +67,12 @@ private val localDataSourceModule = module {
 
     single<ThemeSettingsLDS> {
         ThemeSettingsLDSImpl(
+            settings = get()
+        )
+    }
+
+    single<AdsLDS> {
+        AdsLDSImpl(
             settings = get()
         )
     }
@@ -110,6 +121,14 @@ private val repositoryModule = module {
     single<RemoteSettingsRepository> {
         RemoteSettingsRepositoryImpl(
             firestore = get()
+        )
+    }
+
+    single<AdsRepository> {
+        AdsRepositoryImpl(
+            adsLDS = get(),
+            premiumRepository = get(),
+            remoteSettingsRepository = get()
         )
     }
 }

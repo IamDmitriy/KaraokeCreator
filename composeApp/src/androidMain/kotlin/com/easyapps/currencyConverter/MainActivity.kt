@@ -11,10 +11,14 @@ import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // TODO вынести в инит прилы андроида?
         val code = KoinHelper.getLanguageRepository().getCurLanguage().code
         if (Locale.getDefault().language.equals(other = code, ignoreCase = true)) {
             Locale.setDefault(Locale(code))
         }
+
+        KoinHelper.getAdsRepository().touch()
+
         super.onCreate(savedInstanceState)
 
         setContent {

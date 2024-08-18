@@ -98,6 +98,8 @@ kotlin {
             implementation(libs.firebase.android.analytics)
             implementation(libs.firebase.android.crashlytics)
 
+            implementation(libs.yandex.ads)
+
         }
 
         iosMain.dependencies {
