@@ -14,9 +14,11 @@ import com.easyapps.currencyConverter.ui.main.InformationDestination
 import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
 import com.easyapps.currencyConverter.ui.main.PremiumDestination
 import com.easyapps.currencyConverter.ui.main.RatesDestination
+import com.easyapps.currencyConverter.ui.main.TestYandexAdsDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
 import com.easyapps.currencyConverter.ui.main.defaultMainDestination
 import com.easyapps.currencyConverter.ui.rates2.RatesScreen2
+import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsScreen
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 
 
@@ -60,6 +62,15 @@ fun MainGraph(
             route = PremiumDestination.route,
         ) {
             Text("PremiumDestination")
+        }
+
+        composable(
+            route = TestYandexAdsDestination.route,
+        ) {
+            TestYandexAdsScreen(
+                modifier = Modifier
+                    .padding(paddingValues = paddingValues)
+            )
         }
 
         composable(

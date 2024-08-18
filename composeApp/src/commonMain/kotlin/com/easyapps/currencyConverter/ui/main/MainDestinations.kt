@@ -5,6 +5,7 @@ import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
 import currencyconverter.composeapp.generated.resources.premium
+import currencyconverter.composeapp.generated.resources.test_yandex_ads
 import currencyconverter.composeapp.generated.resources.themes_and_colors
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.StringResource
@@ -65,6 +66,16 @@ data object InformationDestination : MainDestination {
     )
 }
 
+data object TestYandexAdsDestination : MainDestination {
+    override val route: String = "test_yandex_ads"
+
+    @OptIn(ExperimentalResourceApi::class)
+    override val mainToolBar: MainToolbar = MainToolbar(
+        title = Res.string.test_yandex_ads,
+        type = MainToolbar.Type.DEFAULT
+    )
+}
+
 data class MainToolbar @OptIn(ExperimentalResourceApi::class) constructor(
     val title: StringResource?,
     val type: Type
@@ -82,7 +93,8 @@ val mainDestinations: List<MainDestination> = listOf(
     LanguageSettingsDestination,
     ThemeSettingsDestination,
     PremiumDestination,
-    InformationDestination
+    InformationDestination,
+    TestYandexAdsDestination
 )
 
 val defaultMainDestination = RatesDestination

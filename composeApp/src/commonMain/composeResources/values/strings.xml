@@ -12,6 +12,7 @@
     <string name="premium">Премиум</string>
     <string name="information">Информация</string>
     <string name="version">Версия %1$s</string>
+    <string name="test_yandex_ads">Test Yandex Ads</string>
 
     <!-- Theme -->
     <string name="dark_mode">Ночной режим</string>

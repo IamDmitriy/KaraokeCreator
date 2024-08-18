@@ -1,6 +1,7 @@
 package com.easyapps.currencyConverter.data.repository.ads
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
+import com.easyapps.currencyConverter.core.common.isAnyTestVersion
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDS
 import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
@@ -79,7 +80,8 @@ class AdsRepositoryImpl(
                 onCompeted = {
                     sdkInitializedFlow.value = true
                     log("sdk was Initialized", ADS_DEBUG_TAG)
-                }
+                },
+                debugIndicatorEnabled = isAnyTestVersion
             )
         }
     }
@@ -87,5 +89,6 @@ class AdsRepositoryImpl(
 }
 
 expect fun platformInitYandexAdsSdk(
-    onCompeted: () -> Unit
+    onCompeted: () -> Unit,
+    debugIndicatorEnabled: Boolean
 )

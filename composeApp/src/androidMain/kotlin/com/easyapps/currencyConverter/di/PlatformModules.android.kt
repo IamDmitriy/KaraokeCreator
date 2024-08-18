@@ -10,6 +10,7 @@ import com.easyapps.currencyConverter.ui.main.MainViewModel
 import com.easyapps.currencyConverter.ui.rates2.RatesViewModel2
 import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
+import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsViewModel
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -59,6 +60,12 @@ actual val platformViewModelModule: Module = module {
     viewModel {
         RatesViewModel2(
             ratesRepository = get()
+        )
+    }
+
+    viewModel {
+        TestYandexAdsViewModel(
+            adsRepository = get()
         )
     }
 }

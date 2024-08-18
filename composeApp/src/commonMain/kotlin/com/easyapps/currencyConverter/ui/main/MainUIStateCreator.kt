@@ -1,5 +1,6 @@
 package com.easyapps.currencyConverter.ui.main
 
+import com.easyapps.currencyConverter.core.common.isAnyTestVersion
 import com.easyapps.currencyConverter.core.common.textWrapper.StringResTextWrapper
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersion
 import com.easyapps.currencyConverter.ui.main.components.menuItem.DividerMenuItem
@@ -19,6 +20,7 @@ import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
 import currencyconverter.composeapp.generated.resources.premium
 import currencyconverter.composeapp.generated.resources.share
+import currencyconverter.composeapp.generated.resources.test_yandex_ads
 import currencyconverter.composeapp.generated.resources.themes_and_colors
 import currencyconverter.composeapp.generated.resources.version
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -31,7 +33,7 @@ object MainUIStateCreator {
         appVersion: AppVersion
     ): MainUIState {
         return MainUIState(
-            menuItems = listOf(
+            menuItems = listOfNotNull(
                 HeadlineMenuItem(
                     textTW = StringResTextWrapper(Res.string.app_name)
                 ),
@@ -80,6 +82,15 @@ object MainUIStateCreator {
                         route = PremiumDestination.route
                     )
                 ),
+                if (isAnyTestVersion) MenuItem(
+                    itemId = TestYandexAdsDestination.route,
+                    icon = Res.drawable.ic_info,
+                    label = Res.string.test_yandex_ads,
+                    isSelected = TestYandexAdsDestination.route == selectedRoute,
+                    menuItemEvent = MainScreenEvent.OnNavigate(
+                        route = TestYandexAdsDestination.route
+                    )
+                ) else null,
                 MenuItem(
                     itemId = InformationDestination.route,
                     icon = Res.drawable.ic_info,
@@ -89,6 +100,7 @@ object MainUIStateCreator {
                         route = InformationDestination.route
                     )
                 ),
+
                 DividerMenuItem(
                     itemId = 0
                 ),
