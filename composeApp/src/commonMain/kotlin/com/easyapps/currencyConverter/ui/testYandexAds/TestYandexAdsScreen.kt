@@ -1,30 +1,21 @@
 package com.easyapps.currencyConverter.ui.testYandexAds
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easyapps.currencyConverter.core.di.koinViewModel
+import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
+import com.easyapps.currencyConverter.data.repository.ads.AdsConstants
+import com.easyapps.currencyConverter.ui.components.SpacerHorizontalNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 
 @Composable
@@ -44,9 +35,9 @@ fun TestYandexAdsScreenContent(
 ) {
     Column(
         modifier = modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .fillMaxSize()
             .padding(all = SpaceNormal)
+            .background(color = Color.Green)
     ) {
         Text(
             modifier = Modifier
@@ -54,54 +45,31 @@ fun TestYandexAdsScreenContent(
             text = "isAdsAvailable = ${uiState.isAdsAvailable}"
         )
 
-        var pxSize by remember { mutableStateOf(value = "") }
-        Text("pxSize = $pxSize")
-
-        Box(
+        Text(
             modifier = Modifier
-                .height(50.dp)
-                .width(200.dp)
-                .background(color = Color.Green)
-        ) {
-            Canvas(
-                Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                pxSize = this.size.toString()
-            }
+                .fillMaxWidth(),
+            text = "Баннер вне списка"
+        )
 
-        }
-
-        val density = LocalDensity.current
-        var widthDp: Dp? by remember {
-            mutableStateOf(null)
-        }
-        val maxHeight = 600.dp
-
-        Box(
+        YandexInlineBanner(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(maxHeight)
-                .padding(horizontal = SpaceNormal)
-                .background(color = Color.Red)
-                .onSizeChanged {
-                    widthDp = with(density) {
-                        it.width.toDp()
-                    }
-                }
-        ) {
-            val curWidthDp = widthDp ?: return
+                .height(200.dp)
+                .background(
+                    color = Color.Red
+                ),
+            adUnitId = AdsConstants.TEST_BANNER_ID,//"R-M-11600573-1",
+            inLazyList = false
+        )
 
-            YandexInlineBanner(
-                modifier = Modifier.fillMaxWidth(),
-                adUnitId = "demo-banner-yandex",//"R-M-11600573-1",
-                maxHeightDp = 50.dp,
-                widthDp = 200.dp,
-                inLazyList = false
-            )
-        }
+        SpacerHorizontalNormal()
 
+        BaseLazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = Color.Blue),
+            items = uiState.items
+        )
     }
 }
 
@@ -109,8 +77,6 @@ fun TestYandexAdsScreenContent(
 expect fun YandexInlineBanner(
     modifier: Modifier,
     adUnitId: String,
-    maxHeightDp: Dp,
-    widthDp: Dp,
     inLazyList: Boolean
 )
 
