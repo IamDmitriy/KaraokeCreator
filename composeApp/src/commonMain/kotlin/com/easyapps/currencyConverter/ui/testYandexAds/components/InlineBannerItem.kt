@@ -14,7 +14,6 @@ class InlineBannerItem(
     private val adUnitId: String
 ) : BaseListItem() {
 
-
     @Composable
     override fun Component(callback: BaseListCallback?, modifier: Modifier) {
         YandexInlineBanner(
