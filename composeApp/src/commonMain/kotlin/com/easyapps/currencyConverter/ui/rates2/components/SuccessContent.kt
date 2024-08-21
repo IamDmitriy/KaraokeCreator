@@ -24,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,10 +41,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.core.ui.textField.InputUIState
+import com.easyapps.currencyConverter.model.ADS_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.rates2.RatesScreenListener2
 import com.easyapps.currencyConverter.ui.rates2.RatesUIState2
 import com.easyapps.currencyConverter.ui.theme.ElevationSizeMedium
+import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_cancel
@@ -63,27 +67,29 @@ fun RatesScreen2SuccessContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(
-                // Сверху рут занимает всё пространство
-                top = 0.dp,
-                // Снизу рут учитывает отступ от клавы
-                bottom = paddingValues.calculateBottomPadding(),
-                start = 0.dp,
-                end = 0.dp
-            )
+
     ) {
+
         var dialogHeight: Dp? by remember {
             mutableStateOf(null)
+        }
+
+        LaunchedEffect(dialogHeight) {
+            log("dialogHeight = $dialogHeight", ADS_DEBUG_TAG)
         }
 
         RateItemList2(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .padding(bottom = (dialogHeight ?: 0.dp) / 3),
+                .statusBarsPadding() // не залезаем за статус бар
+                .padding(
+                    bottom = dialogHeight?.let {
+                        if (it > SpaceNormal) it - SpaceNormal else it
+                    } ?: 0.dp
+                ),
             contentPadding = PaddingValues(
                 top = paddingValues.calculateTopPadding() - statusBarTopPadding,
-                bottom = (dialogHeight ?: 0.dp) + SpaceNormal,
+                bottom = SpaceLarge,
                 start = SpaceNormal,
                 end = SpaceNormal
             ),
@@ -105,7 +111,8 @@ fun RatesScreen2SuccessContent(
             inputUIStateState = inputUIStateState,
             onHeightKnown = {
                 dialogHeight = it
-            }
+            },
+            paddingValues = paddingValues
         )
     }
 
@@ -114,6 +121,7 @@ fun RatesScreen2SuccessContent(
 @OptIn(ExperimentalResourceApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun CurrencyValueDialog(
+    paddingValues: PaddingValues,
     modifier: Modifier = Modifier,
     inputUIStateState: State<InputUIState>,
     listener: RatesScreenListener2,
@@ -139,6 +147,14 @@ fun CurrencyValueDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(
+                    PaddingValues(
+                        top = SpaceNormal,
+                        bottom = paddingValues.calculateBottomPadding(),
+                        start = SpaceNormal,
+                        end = SpaceNormal
+                    )
+                )
                 .padding(all = SpaceNormal)
         ) {
             val inputUIState = inputUIStateState.value

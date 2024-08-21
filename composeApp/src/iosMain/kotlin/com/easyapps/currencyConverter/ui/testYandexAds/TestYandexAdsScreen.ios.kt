@@ -15,3 +15,14 @@ actual fun YandexInlineBanner(
         text = "YandexInlineBanner iOS"
     )
 }
+
+@Composable
+actual fun YandexStickyBanner(
+    modifier: Modifier,
+    adUnitId: String
+) {
+    Text(
+        modifier = modifier,
+        text = "YandexStickyBanner iOS"
+    )
+}

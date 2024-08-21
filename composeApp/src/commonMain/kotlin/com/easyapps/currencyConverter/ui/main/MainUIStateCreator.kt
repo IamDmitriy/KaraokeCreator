@@ -30,9 +30,11 @@ object MainUIStateCreator {
 
     fun create(
         selectedRoute: String,
-        appVersion: AppVersion
+        appVersion: AppVersion,
+        bannerId: String?
     ): MainUIState {
         return MainUIState(
+            bannerId = bannerId,
             menuItems = listOfNotNull(
                 HeadlineMenuItem(
                     textTW = StringResTextWrapper(Res.string.app_name)

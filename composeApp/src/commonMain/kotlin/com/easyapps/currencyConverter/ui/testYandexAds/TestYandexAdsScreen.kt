@@ -58,7 +58,7 @@ fun TestYandexAdsScreenContent(
                 .background(
                     color = Color.Red
                 ),
-            adUnitId = AdsConstants.TEST_BANNER_ID,//"R-M-11600573-1",
+            adUnitId = AdsConstants.TEST_BANNER_ID,
             inLazyList = false
         )
 
@@ -78,5 +78,11 @@ expect fun YandexInlineBanner(
     modifier: Modifier,
     adUnitId: String,
     inLazyList: Boolean
+)
+
+@Composable
+expect fun YandexStickyBanner(
+    modifier: Modifier,
+    adUnitId: String
 )
 

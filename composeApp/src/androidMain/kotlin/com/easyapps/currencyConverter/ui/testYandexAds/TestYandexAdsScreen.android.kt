@@ -2,6 +2,7 @@ package com.easyapps.currencyConverter.ui.testYandexAds
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -11,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.viewinterop.AndroidView
 import com.easyapps.currencyConverter.core.common.utils.log
@@ -75,27 +77,27 @@ actual fun YandexInlineBanner(
                     setBannerAdEventListener(
                         object : BannerAdEventListener {
                             override fun onAdClicked() {
-                                log("onAdClicked", ADS_DEBUG_TAG)
+                                log("$this onAdClicked", ADS_DEBUG_TAG)
                             }
 
                             override fun onAdFailedToLoad(error: AdRequestError) {
-                                log("onAdFailedToLoad error = $error", ADS_DEBUG_TAG)
+                                log("$this onAdFailedToLoad error = $error", ADS_DEBUG_TAG)
                             }
 
                             override fun onAdLoaded() {
-                                log("onAdLoaded", ADS_DEBUG_TAG)
+                                log("$this onAdLoaded", ADS_DEBUG_TAG)
                             }
 
                             override fun onImpression(impressionData: ImpressionData?) {
-                                log("onImpression = $impressionData", ADS_DEBUG_TAG)
+                                log("$this onImpression = $impressionData", ADS_DEBUG_TAG)
                             }
 
                             override fun onLeftApplication() {
-                                log("onLeftApplication", ADS_DEBUG_TAG)
+                                log("$this onLeftApplication", ADS_DEBUG_TAG)
                             }
 
                             override fun onReturnedToApplication() {
-                                log("onReturnedToApplication", ADS_DEBUG_TAG)
+                                log("$this onReturnedToApplication", ADS_DEBUG_TAG)
                             }
                         }
                     )
@@ -107,6 +109,77 @@ actual fun YandexInlineBanner(
             onReset = if (inLazyList) {
                 { /*empty fun */ }
             } else null
+        )
+    }
+}
+
+@Composable
+actual fun YandexStickyBanner(
+    modifier: Modifier,
+    adUnitId: String
+) {
+    var widthDp: Dp? by remember {
+        mutableStateOf(value = null)
+    }
+    val density = LocalDensity.current
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .onSizeChanged {
+                widthDp = with(density) {
+                    it.width.toDp()
+                }
+            },
+    ) {
+        val w = widthDp ?: return
+
+        AndroidView(
+            modifier = Modifier
+                .fillMaxWidth(),
+            factory = { context ->
+                BannerAdView(
+                    context = context
+                ).apply {
+                    setAdUnitId(adUnitId)
+                    setAdSize(
+                        BannerAdSize.stickySize(
+                            context = context,
+                            width = w.toPx(context).toInt()
+                        )
+                    )
+                    setBannerAdEventListener(
+                        object : BannerAdEventListener {
+                            override fun onAdClicked() {
+                                log("$this onAdClicked", ADS_DEBUG_TAG)
+                            }
+
+                            override fun onAdFailedToLoad(error: AdRequestError) {
+                                log("$this onAdFailedToLoad error = $error", ADS_DEBUG_TAG)
+                            }
+
+                            override fun onAdLoaded() {
+                                log("$this onAdLoaded", ADS_DEBUG_TAG)
+                            }
+
+                            override fun onImpression(impressionData: ImpressionData?) {
+                                log("$this onImpression = $impressionData", ADS_DEBUG_TAG)
+                            }
+
+                            override fun onLeftApplication() {
+                                log("$this onLeftApplication", ADS_DEBUG_TAG)
+                            }
+
+                            override fun onReturnedToApplication() {
+                                log("$this onReturnedToApplication", ADS_DEBUG_TAG)
+                            }
+                        }
+                    )
+                    loadAd(
+                        adRequest = AdRequest.Builder().build()
+                    )
+                }
+            }
         )
     }
 }

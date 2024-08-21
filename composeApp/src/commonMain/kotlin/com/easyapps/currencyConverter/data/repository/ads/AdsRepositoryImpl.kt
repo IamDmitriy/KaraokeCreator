@@ -2,6 +2,7 @@ package com.easyapps.currencyConverter.data.repository.ads
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.isAnyTestVersion
+import com.easyapps.currencyConverter.core.common.isDev
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDS
 import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
@@ -30,6 +31,14 @@ class AdsRepositoryImpl(
     override val coroutineContext: CoroutineContext = Job() + getDispatcherAsIO()
 
     private val sdkInitializedFlow = MutableStateFlow(value = false)
+
+    override val mainBannerId: String?
+        get() {
+            if (!isAvailableFlow.value) return null
+
+            return if (isDev()) AdsConstants.TEST_BANNER_ID else AdsConstants.PROD_BANNER_ID
+        }
+
 
     // Нужно ли в целом включать рекламу?
     private val isEnabledFlow: Flow<Boolean> = combine(

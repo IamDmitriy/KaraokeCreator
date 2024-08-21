@@ -28,6 +28,7 @@ actual val platformViewModelModule: Module = module {
 
     viewModel {
         MainViewModel(
+            adsRepository = get(),
             appVersionRepository = get()
         )
     }

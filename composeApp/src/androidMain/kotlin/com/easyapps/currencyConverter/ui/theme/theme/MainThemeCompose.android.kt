@@ -68,7 +68,7 @@ actual fun PlatformMainThemeCompose(
         } else {
             SystemBarStyle.light(
                 scrim = Color.TRANSPARENT,
-                darkScrim = Color.TRANSPARENT
+                darkScrim = Color.RED
             )
         }
 

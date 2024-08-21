@@ -3,7 +3,6 @@ package com.easyapps.currencyConverter.data.repository.remoteSettings
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.isDev
 import com.easyapps.currencyConverter.core.common.resource.Resource
-import com.easyapps.currencyConverter.core.common.resource.error
 import com.easyapps.currencyConverter.core.common.resource.loading
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.remoteSettings.models.RemoteSettings
@@ -13,6 +12,7 @@ import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.CoroutineContext
 
 
@@ -50,6 +51,7 @@ class RemoteSettingsRepositoryImpl(
         get() = remoteSettingsFlow.value
 
     override fun update() {
+        log("Вызвали update", REMOTE_SETTINGS_DEBUG_TAG)
         launch {
             runCatching {
                 // Кладём загрузку, забирая прошлые данные
@@ -74,20 +76,30 @@ class RemoteSettingsRepositoryImpl(
                     )
                 }
 
+                delay(1000)
+
                 // Обновляем данные от сервака
-                val appSettingsDocumentsFromServer = firestore
-                    .collection(collectionPath)
-                    .get(source = Source.SERVER) // кэш используем свой
-                    .documents
+                val appSettingsDocumentsFromServer = withTimeoutOrNull(2000) {
+                    try {
+                        firestore
+                            .collection(collectionPath)
+                            .get(source = Source.SERVER)
+                            .documents
+                    } catch (throwable: Throwable) {
+                        log(message = throwable, REMOTE_SETTINGS_DEBUG_TAG)
+                        null
+                    }
+                }
 
                 log(
                     "appSettingsDocumentsFromServer = $appSettingsDocumentsFromCache",
                     REMOTE_SETTINGS_DEBUG_TAG
                 )
 
-                if (appSettingsDocumentsFromServer.isEmpty()) {
+                if (appSettingsDocumentsFromServer.isNullOrEmpty()) {
                     remoteSettingsResourceFlow.update {
-                        it?.error(
+                        Resource.error(
+                            data = it?.data ?: remoteSettingsDefault,
                             throwable = Exception("Documents is empty. Default data")
                         )
                     }
@@ -98,6 +110,8 @@ class RemoteSettingsRepositoryImpl(
                         )
                     )
                 }
+            }.onFailure {
+                log(message = it, REMOTE_SETTINGS_DEBUG_TAG)
             }
         }
 

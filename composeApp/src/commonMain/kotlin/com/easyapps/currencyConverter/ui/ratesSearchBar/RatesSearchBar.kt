@@ -1,6 +1,8 @@
 package com.easyapps.currencyConverter.ui.ratesSearchBar
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -101,6 +103,8 @@ fun RatesSearchBarContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AnimatedVisibility(
+                            enter = fadeIn(),
+                            exit = fadeOut(),
                             visible = searchInputUIState.value.isNotEmpty() && isFocused
                         ) {
                             IconButton(
