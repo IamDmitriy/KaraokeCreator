@@ -29,7 +29,7 @@ import com.yandex.mobile.ads.common.ImpressionData
 actual fun YandexInlineBanner(
     modifier: Modifier,
     adUnitId: String,
-    inLazyList: Boolean
+    inLazyList: Boolean // TODO про это у меня остался вопрос, как сделать это для списка
 ) {
     val density = LocalDensity.current
     var dpSize: DpSize? by remember {
