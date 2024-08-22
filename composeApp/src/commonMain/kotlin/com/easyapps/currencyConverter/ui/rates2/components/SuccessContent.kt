@@ -150,12 +150,11 @@ fun CurrencyValueDialog(
                 .padding(
                     PaddingValues(
                         top = SpaceNormal,
-                        bottom = paddingValues.calculateBottomPadding(),
+                        bottom = paddingValues.calculateBottomPadding() + SpaceNormal,
                         start = SpaceNormal,
                         end = SpaceNormal
                     )
                 )
-                .padding(all = SpaceNormal)
         ) {
             val inputUIState = inputUIStateState.value
 

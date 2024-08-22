@@ -52,6 +52,7 @@ class MainViewModel(
 
     override fun onRouteSelected(route: String) {
         selectedRouteFlow.value = route
+        adsRepository.onMenuItemClicked()
     }
 
 }
