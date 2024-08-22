@@ -14,6 +14,10 @@ import com.easyapps.currencyConverter.data.repository.ads.AdsRepository
 import com.easyapps.currencyConverter.data.repository.ads.AdsRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
+import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepository
+import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepositoryImpl
+import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepository
+import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
@@ -24,7 +28,6 @@ import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSetti
 import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepository
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepositoryImpl
-import com.russhwolf.settings.Settings
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.firestore
@@ -53,10 +56,6 @@ private val localDataSourceModule = module {
         RatesLDSImpl(
             storageDirProvider = get()
         )
-    }
-
-    single<Settings> {
-        Settings()
     }
 
     single<AppLDS> {
@@ -128,7 +127,21 @@ private val repositoryModule = module {
         AdsRepositoryImpl(
             adsLDS = get(),
             premiumRepository = get(),
-            remoteSettingsRepository = get()
+            remoteSettingsRepository = get(),
+            appRepository = get()
+        )
+    }
+
+    single<AppOpenAdRepository> {
+        AppOpenAdRepositoryImpl(
+            appRepository = get(),
+            adsRepository = get()
+        )
+    }
+
+    single<InterstitialAdRepository> {
+        InterstitialAdRepositoryImpl(
+            adsRepository = get()
         )
     }
 }

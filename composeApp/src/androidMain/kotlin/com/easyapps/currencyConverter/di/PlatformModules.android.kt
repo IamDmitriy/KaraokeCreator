@@ -1,5 +1,7 @@
 package com.easyapps.currencyConverter.di
 
+import android.content.Context
+import android.content.SharedPreferences
 import com.easyapps.currencyConverter.core.common.utils.StorageDirAndroidImpl
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
@@ -12,6 +14,9 @@ import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsViewModel
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
+import com.russhwolf.settings.Settings
+import com.russhwolf.settings.SharedPreferencesSettings
+import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.module.Module
@@ -22,14 +27,16 @@ actual val platformViewModelModule: Module = module {
         SplashViewModel(
             ratesRepository = get(),
             appRepository = get(),
-            remoteSettingsRepository = get()
+            remoteSettingsRepository = get(),
+            appOpenAdRepository = get()
         )
     }
 
     viewModel {
         MainViewModel(
             adsRepository = get(),
-            appVersionRepository = get()
+            appVersionRepository = get(),
+            interstitialAdRepository = get()
         )
     }
 
@@ -75,6 +82,14 @@ actual val platformLocalDataSourceModule: Module = module {
         StorageDirAndroidImpl(
             context = androidContext()
         )
+    }
+
+    single<Settings> {
+        val delegate: SharedPreferences =
+            androidApplication()
+                .getSharedPreferences("app_shared_prefs", Context.MODE_PRIVATE)
+        val settings: Settings = SharedPreferencesSettings(delegate)
+        settings
     }
 }
 actual val platformRepositoryModule: Module = module {

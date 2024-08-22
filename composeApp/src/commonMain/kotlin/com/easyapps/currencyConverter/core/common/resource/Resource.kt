@@ -2,7 +2,7 @@ package com.easyapps.currencyConverter.core.common.resource
 
 
 data class Resource<T>(
-    val data: T?,
+    var data: T?,
     val error: Throwable?,
     val status: ResourceStatus
 ) {

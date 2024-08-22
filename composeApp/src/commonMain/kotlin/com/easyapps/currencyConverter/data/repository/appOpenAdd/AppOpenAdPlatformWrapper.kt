@@ -1,0 +1,3 @@
+package com.easyapps.currencyConverter.data.repository.appOpenAdd
+
+expect class AppOpenAdPlatformWrapper

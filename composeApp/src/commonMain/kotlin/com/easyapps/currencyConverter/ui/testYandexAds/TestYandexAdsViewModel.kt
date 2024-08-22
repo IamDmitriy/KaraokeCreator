@@ -19,14 +19,14 @@ class TestYandexAdsViewModel(
 
     val uiStateFlow = adsRepository.isAvailableFlow.map {
         TestYandexAdsUIState(
-            isAdsAvailable = it,
+            isAdsAvailable = it == true,
             items = list
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(),
         initialValue = TestYandexAdsUIState(
-            isAdsAvailable = adsRepository.isAvailableFlow.value,
+            isAdsAvailable = adsRepository.isAvailableFlow.value == true,
             items = list
         )
     )

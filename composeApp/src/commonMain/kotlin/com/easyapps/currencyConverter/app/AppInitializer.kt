@@ -1,5 +1,9 @@
 package com.easyapps.currencyConverter.app
 
-fun initCommonApp() {
+import com.easyapps.currencyConverter.di.KoinHelper
 
+fun initCommonApp(isFirstOnCreate: Boolean) {
+    if (isFirstOnCreate) {
+        KoinHelper.getAppRepository().incrementLaunchCount()
+    }
 }

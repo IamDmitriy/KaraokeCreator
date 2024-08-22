@@ -2,8 +2,11 @@ package com.easyapps.currencyConverter.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.ads.AdsRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
+import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepository
+import com.easyapps.currencyConverter.model.INTERSTITIAL_AD_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.main.components.menuItem.MenuItem
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,10 +15,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class MainViewModel(
     private val adsRepository: AdsRepository,
+    private val interstitialAdRepository: InterstitialAdRepository,
     private val appVersionRepository: AppVersionRepository
 ) : ViewModel(), MainListener {
 
@@ -51,8 +56,13 @@ class MainViewModel(
     }
 
     override fun onRouteSelected(route: String) {
-        selectedRouteFlow.value = route
-        adsRepository.onMenuItemClicked()
+        selectedRouteFlow.update {
+            if (it != route) {
+                log("route was changed", INTERSTITIAL_AD_DEBUG_TAG)
+                interstitialAdRepository.onMenuItemClicked()
+            }
+            route
+        }
     }
 
 }

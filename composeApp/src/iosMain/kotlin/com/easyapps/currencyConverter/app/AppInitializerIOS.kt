@@ -14,5 +14,6 @@ fun initAppIOS() {
     Firebase.initialize()
     Firebase.crashlytics.setCrashlyticsCollectionEnabled(true)
 
-    initCommonApp()
+    // TODO check it
+    initCommonApp(isFirstOnCreate = true)
 }

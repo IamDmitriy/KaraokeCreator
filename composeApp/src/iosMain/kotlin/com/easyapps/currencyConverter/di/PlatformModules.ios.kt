@@ -12,21 +12,27 @@ import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
 import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsViewModel
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
+import com.russhwolf.settings.NSUserDefaultsSettings
+import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
 import org.koin.dsl.module
+import platform.Foundation.NSUserDefaults
 
 actual val platformViewModelModule: Module = module {
     single {
         SplashViewModel(
             ratesRepository = get(),
             appRepository = get(),
-            remoteSettingsRepository = get()
+            remoteSettingsRepository = get(),
+            appOpenAdRepository = get()
         )
     }
 
     single {
         MainViewModel(
-            appVersionRepository = get()
+            appVersionRepository = get(),
+            adsRepository = get(),
+            interstitialAdRepository = get()
         )
     }
 
@@ -70,6 +76,12 @@ actual val platformViewModelModule: Module = module {
 actual val platformLocalDataSourceModule: Module = module {
     single<StorageDirProvider> {
         StorageDirProviderIosImpl()
+    }
+
+    single<Settings> {
+        val delegate: NSUserDefaults = NSUserDefaults.standardUserDefaults
+        val settings: Settings = NSUserDefaultsSettings(delegate)
+        settings
     }
 }
 

@@ -8,13 +8,16 @@ import org.koin.core.context.startKoin
 import java.util.Locale
 
 
-fun initAndroidApp(application: Application) {
+fun initAndroidApp(
+    isFirstOnCreate: Boolean,
+    application: Application
+) {
     startKoin {
         androidContext(application)
         modules(appModules)
     }
 
-    initCommonApp()
+    initCommonApp(isFirstOnCreate = isFirstOnCreate)
 }
 
 fun setAppLocale(

@@ -3,6 +3,7 @@ package com.easyapps.currencyConverter.data.repository.ads
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.di.AndroidKoinHelper
 import com.easyapps.currencyConverter.model.ADS_DEBUG_TAG
+import com.easyapps.currencyConverter.model.INTERSTITIAL_AD_DEBUG_TAG
 import com.yandex.mobile.ads.common.AdRequestConfiguration
 import com.yandex.mobile.ads.common.AdRequestError
 import com.yandex.mobile.ads.interstitial.InterstitialAd
@@ -38,18 +39,22 @@ actual class InterstitialAdLoaderPlatformWrapper actual constructor() {
     }
 
     actual fun clearAndReloadInterstitialAd(interstitialAdId: String) {
-        interstitialAd?.setAdEventListener(null)
-        interstitialAd = null
+        clear()
 
         val adRequestConfiguration = AdRequestConfiguration.Builder(interstitialAdId).build()
         MainScope().launch {
             runCatching {
                 adLoader.loadAd(adRequestConfiguration)
             }.onFailure {
-                log("adLoader.loadAd throwable = $it", ADS_DEBUG_TAG)
+                log("adLoader.loadAd throwable = $it", INTERSTITIAL_AD_DEBUG_TAG)
             }
         }
 
+    }
+
+    actual fun clear() {
+        interstitialAd?.setAdEventListener(null)
+        interstitialAd = null
     }
 
     actual fun getInterstitialAdPlatformWrapper(): InterstitialAdPlatformWrapper? {

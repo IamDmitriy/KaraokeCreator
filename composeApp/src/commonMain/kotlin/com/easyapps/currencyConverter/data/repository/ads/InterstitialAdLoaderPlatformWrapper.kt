@@ -7,6 +7,8 @@ expect class InterstitialAdLoaderPlatformWrapper() {
 
     fun clearAndReloadInterstitialAd(interstitialAdId: String)
 
+    fun clear()
+
     fun getInterstitialAdPlatformWrapper(): InterstitialAdPlatformWrapper?
 
 }
