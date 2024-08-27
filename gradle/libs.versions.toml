@@ -15,7 +15,6 @@ bignum = "0.3.8"
 kotlinSerialization = "1.6.3"
 loggingNapier = "2.7.1"
 multiplatformSettings = "1.1.1"
-yandexAds = "7.3.0"
 
 # todo надо будет попробовать мигрировать основной проект на 17 вместо 11
 # пока используем только для админской прилы
@@ -41,6 +40,8 @@ androidx-core-ktx = "1.13.1"
 androidx-espresso-core = "3.6.1"
 androidx-material = "1.12.0"
 androidx-test-junit = "1.2.1"
+yandexAds = "7.3.0"
+googleBilling = "7.0.0"
 
 # Desktop
 firebaseAdmin = "9.2.0"
@@ -111,6 +112,9 @@ firebase-android-auth = { module = "com.google.firebase:firebase-auth" }
 
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
 yandex-ads = { group = "com.yandex.android", name = "mobileads", version.ref = "yandexAds" }
+
+googleBilling = { module = "com.android.billingclient:billing", version.ref = "googleBilling" }
+googleBillingKtx = { module = "com.android.billingclient:billing-ktx", version.ref = "googleBilling" }
 
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }

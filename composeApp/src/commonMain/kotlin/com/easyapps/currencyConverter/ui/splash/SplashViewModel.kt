@@ -54,9 +54,9 @@ class SplashViewModel(
     private var isCycleShown: Boolean = false
 
     private val remoteSettingsAllowed = remoteSettingsRepository.remoteSettingsResourceFlow.map {
-        when (it?.status) {
+        when (it.status) {
             ResourceStatus.LOADING,
-            null -> false
+            ResourceStatus.INIT -> false
 
             ResourceStatus.ERROR,
             ResourceStatus.SUCCESS -> true
@@ -69,7 +69,8 @@ class SplashViewModel(
             ResourceStatus.ERROR,
             ResourceStatus.SUCCESS -> true
 
-            ResourceStatus.LOADING -> it.data != null
+            ResourceStatus.LOADING,
+            ResourceStatus.INIT -> it.data != null
         }
     }
 

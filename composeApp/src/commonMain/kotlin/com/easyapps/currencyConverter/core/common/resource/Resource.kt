@@ -43,6 +43,14 @@ data class Resource<T>(
                 error = null
             )
         }
+
+        fun <T> init(data: T? = null): Resource<T> {
+            return Resource(
+                status = ResourceStatus.SUCCESS,
+                data = data,
+                error = null
+            )
+        }
     }
 }
 

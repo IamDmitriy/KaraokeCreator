@@ -50,7 +50,7 @@ class AdsRepositoryImpl(
     private val isEnabledFlow: Flow<Boolean?> = combine(
         flow = premiumRepository.isPremiumStateFlow,
         flow2 = remoteSettingsRepository.remoteSettingsResourceFlow.map {
-            it?.data?.adsSettings?.isEnabled
+            it.data?.adsSettings?.isEnabled
         },
         flow3 = isAvailableByLaunchAppOffsetFlow
     ) { isPremium, isAdsRemoteEnabled, isAvailableByLaunchAppOffset ->

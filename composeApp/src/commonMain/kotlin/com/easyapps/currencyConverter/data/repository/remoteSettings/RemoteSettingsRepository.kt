@@ -8,7 +8,7 @@ interface RemoteSettingsRepository {
 
     val remoteSettings: RemoteSettings
     val remoteSettingsFlow: StateFlow<RemoteSettings>
-    val remoteSettingsResourceFlow: StateFlow<Resource<RemoteSettings>?>
+    val remoteSettingsResourceFlow: StateFlow<Resource<RemoteSettings>>
 
     fun update()
 

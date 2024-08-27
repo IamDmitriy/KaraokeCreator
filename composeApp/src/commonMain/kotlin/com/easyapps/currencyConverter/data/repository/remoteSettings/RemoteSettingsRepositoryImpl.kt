@@ -36,11 +36,11 @@ class RemoteSettingsRepositoryImpl(
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
-    override val remoteSettingsResourceFlow: MutableStateFlow<Resource<RemoteSettings>?> =
-        MutableStateFlow(value = null)
+    override val remoteSettingsResourceFlow: MutableStateFlow<Resource<RemoteSettings>> =
+        MutableStateFlow(value = Resource.init())
 
     override val remoteSettingsFlow: StateFlow<RemoteSettings> = remoteSettingsResourceFlow.map {
-        it?.data ?: remoteSettingsDefault
+        it.data ?: remoteSettingsDefault
     }.stateIn(
         scope = this,
         started = SharingStarted.WhileSubscribed(),
@@ -55,7 +55,7 @@ class RemoteSettingsRepositoryImpl(
         launch {
             runCatching {
                 // Кладём загрузку, забирая прошлые данные
-                remoteSettingsResourceFlow.update { resource -> resource?.loading() }
+                remoteSettingsResourceFlow.update { resource -> resource.loading() }
 
                 // Достаём данные из кэша для скорости
                 val appSettingsDocumentsFromCache = firestore
@@ -99,7 +99,7 @@ class RemoteSettingsRepositoryImpl(
                 if (appSettingsDocumentsFromServer.isNullOrEmpty()) {
                     remoteSettingsResourceFlow.update {
                         Resource.error(
-                            data = it?.data ?: remoteSettingsDefault,
+                            data = it.data ?: remoteSettingsDefault,
                             throwable = Exception("Documents is empty. Default data")
                         )
                     }

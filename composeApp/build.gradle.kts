@@ -100,6 +100,9 @@ kotlin {
 
             implementation(libs.yandex.ads)
 
+            implementation(libs.googleBilling)
+            implementation(libs.googleBillingKtx)
+
         }
 
         iosMain.dependencies {
