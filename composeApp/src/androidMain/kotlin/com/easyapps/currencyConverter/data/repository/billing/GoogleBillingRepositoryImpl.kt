@@ -3,58 +3,74 @@ package com.easyapps.currencyConverter.data.repository.billing
 import android.app.Activity
 import android.app.Application
 import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClient.BillingResponseCode
+import com.android.billingclient.api.BillingClient.ProductType
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
-import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.queryProductDetails
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.Resource
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
+import com.easyapps.currencyConverter.core.common.resource.error
+import com.easyapps.currencyConverter.core.common.resource.loading
+import com.easyapps.currencyConverter.core.common.resource.successData
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.data.localDataSource.billing.BillingLDS
 import com.easyapps.currencyConverter.data.repository.billing.model.BillingData
-import com.easyapps.currencyConverter.data.repository.billing.model.PurchasesSummary
-import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepository
+import com.easyapps.currencyConverter.data.repository.billing.model.BillingException
+import com.easyapps.currencyConverter.data.repository.billing.model.SubscriptionType
 import com.easyapps.currencyConverter.model.BILLING_DEBUG_TAG
-import com.notmind.easynotes.repository.billingRepository.model.BillingException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
-class GoogleBillingRepositoryImpl2(
+class GoogleBillingRepositoryImpl(
     application: Application,
-    remoteSettingsRepository: RemoteSettingsRepository
-) : CoroutineScope {
+    billingLDS: BillingLDS
+) : BillingRepository, CoroutineScope {
 
     companion object {
-        const val MONTH_SUBSCRIPTION_PURCHASE_ID = "month_subscription"
-        const val YEAR_SUBSCRIPTION_PURCHASE_ID = "year_subscription"
-        const val ALWAYS_SUBSCRIPTION_PURCHASE_ID = "always_subscription"
+        const val MONTH_SUBSCRIPTION_PRODUCT_ID = "month_subscription"
+        const val YEAR_SUBSCRIPTION_PRODUCT_ID = "year_subscription"
+        const val ALWAYS_SUBSCRIPTION_PRODUCT_ID = "always_subscription"
     }
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
-    val billingDataResourceStateFlow: MutableStateFlow<Resource<BillingData>> = MutableStateFlow(
-        value = Resource.init()
-    )
+    override val startBillingEvent: MutableSharedFlow<String> = MutableSharedFlow()
 
-    private var billingClient = BillingClient.newBuilder(application)
+    override val billingDataResourceStateFlow: MutableStateFlow<Resource<BillingData>> =
+        MutableStateFlow(
+            value = Resource.init(
+                data = BillingData(
+                    subscriptionType = billingLDS.subscriptionType,
+                    productDetailsList = emptyList(),
+                    purchaseList = emptyList()
+                )
+            )
+        )
+
+    private val billingClient = BillingClient.newBuilder(application)
         .setListener { billingResult, purchases ->
             log(
                 "setListener billingResult = $billingResult, purchases = $purchases ",
                 BILLING_DEBUG_TAG
             )
-            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+
+            if (billingResult.responseCode == BillingResponseCode.OK && purchases != null) {
                 val billingDataResource = billingDataResourceStateFlow.value
                 when (billingDataResource.status) {
                     ResourceStatus.INIT -> {
                         // TODO тут наверное кто-то должен трегирнуть
+                        log("init", BILLING_DEBUG_TAG)
                     }
 
                     ResourceStatus.ERROR -> {
@@ -68,20 +84,12 @@ class GoogleBillingRepositoryImpl2(
 
                     ResourceStatus.SUCCESS -> {
                         val currentBillingData: BillingData = billingDataResource.requireData()
-                        if (billingDataResource.data == null) {
-                            // TODO обнвоить данные тк ещё не подгружали
-                        } else {
-                            billingDataResourceStateFlow.value = Resource.success(
-                                BillingData(
-                                    productDetails = currentBillingData.productDetails,
-                                    purchaseList = purchases,
-                                    purchasesSummary = handleNewPurchaseList(purchaseList = purchases)
-                                )
-                            )
-                        }
+                        BillingData(
+                            productDetailsList = currentBillingData.productDetailsList,
+                            purchaseList = purchases,
+                            subscriptionType = findSubscription(purchaseList = purchases)
+                        )
                     }
-
-
                 }
             } else {
                 billingDataResourceStateFlow.value = Resource.error(
@@ -94,148 +102,146 @@ class GoogleBillingRepositoryImpl2(
         }
         .build()
 
+    override fun setConnectionAndLoadData() {
+        billingDataResourceStateFlow.update { it.loading() }
 
-    private fun handleNewPurchaseList(
-        purchaseList: List<Purchase>
-    ): PurchasesSummary {
-        for (purchase in purchaseList) {
-            val orderId: String = purchase.orderId ?: continue
-            val subscribeType = when (orderId) {
-                MONTH_SUBSCRIPTION_PURCHASE_ID -> PurchasesSummary.SubscribeType.MONTH
-                YEAR_SUBSCRIPTION_PURCHASE_ID -> PurchasesSummary.SubscribeType.YEAR
-                ALWAYS_SUBSCRIPTION_PURCHASE_ID -> PurchasesSummary.SubscribeType.ALWAYS
-                else -> null
-            }
-
-            if (subscribeType != null) {
-                return PurchasesSummary(
-                    subscribeType = subscribeType
-                )
-            }
-        }
-
-        return PurchasesSummary(
-            subscribeType = PurchasesSummary.SubscribeType.NON
-        )
-    }
-}
-
-class GoogleBillingRepositoryImpl(
-    application: Application
-) : CoroutineScope {
-    override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
-
-    private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases ->
-        // To be implemented in a later section.
-        log(
-            "purchasesUpdatedListener billingResult = $billingResult, purchases = $purchases",
-            BILLING_DEBUG_TAG
-        )
-
-        if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
-            for (purchase in purchases) {
-                handlePurchase(purchase)
-            }
-        } else if (billingResult.responseCode == BillingResponseCode.USER_CANCELED) {
-            // Handle an error caused by a user cancelling the purchase flow.
-        } else {
-            // Handle any other error codes.
-        }
-    }
-
-    private var billingClient = BillingClient.newBuilder(application)
-        .setListener(purchasesUpdatedListener)
-        // Configure other settings.
-        .build()
-
-    fun startConnection() {
         billingClient.startConnection(
             object : BillingClientStateListener {
                 override fun onBillingServiceDisconnected() {
-                    log(
-                        "BillingClientStateListener onBillingServiceDisconnected",
-                        BILLING_DEBUG_TAG
-                    )
-                    // Тут нужно сделать реконекты
+                    val throwable = BillingException(message = "onBillingServiceDisconnected")
+                    billingDataResourceStateFlow.update { it.error(throwable = throwable) }
                 }
 
                 override fun onBillingSetupFinished(billingResult: BillingResult) {
-                    log(
-                        "BillingClientStateListener onBillingSetupFinished billingResult = $billingResult",
-                        BILLING_DEBUG_TAG
-                    )
-                    if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                        // The BillingClient is ready. You can query purchases here.
-                        // Клиент готов, тут можно делать покупочки
-                        log(
-                            "BillingClientStateListener billingResult.responseCode ==  BillingClient.BillingResponseCode.OK",
-                            BILLING_DEBUG_TAG
+                    if (billingResult.responseCode == BillingResponseCode.OK) {
+                        refreshData()
+                    } else {
+                        val throwable = BillingException(
+                            billingResponseCode = billingResult.responseCode,
+                            message = "onBillingSetupFinished responseCode != OK"
                         )
+                        billingDataResourceStateFlow.update { it.error(throwable = throwable) }
                     }
                 }
-
             }
         )
     }
 
-    fun buy(productDetailsList: List<ProductDetails>, activity: Activity) {
-        MainScope().launch {
-            val productDetails = productDetailsList[10]
-            val offerToken = productDetails.subscriptionOfferDetails?.first()?.offerToken!!
-
-            val productDetailsParamsList = listOf(
-                BillingFlowParams.ProductDetailsParams.newBuilder()
-                    .setProductDetails(productDetailsList[10])
-                    //Для одноразового продукта не следует вызывать метод "установить токен предложения".
-                    // Для подписки, чтобы получить токен предложения,
-                    // вызовите Product Details.subscription Offer Details()
-                    // для получения списка предложений, доступных пользователю.
-                    .setOfferToken(offerToken)
-                    .build()
-            )
-
-            val billingFlowParams = BillingFlowParams.newBuilder()
-                .setProductDetailsParamsList(productDetailsParamsList)
-                .build()
-
-            val billingResult = billingClient.launchBillingFlow(activity, billingFlowParams)
-
-            log("billingResult.responseCode = ${billingResult.responseCode}", BILLING_DEBUG_TAG)
-
+    override fun launchBilling(productId: String) {
+        launch {
+            startBillingEvent.emit(productId)
         }
     }
 
-    fun getPurchaseList() {
+    fun launchBilling(productId: String, activity: Activity) {
+        val productDetails = billingDataResourceStateFlow.successData?.productDetailsList?.find {
+            it.productId == productId
+        }
+
+        if (productDetails == null) {
+            log("productDetails = null", BILLING_DEBUG_TAG)
+            return
+        }
+
+        val productDetailsParamsList = listOf(
+            BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(productDetails)
+                .let { builder ->
+                    if (productDetails.productType == ProductType.SUBS) {
+                        val offerToken =
+                            productDetails.subscriptionOfferDetails?.firstOrNull()?.offerToken
+                        if (offerToken != null) {
+                            builder.setOfferToken(offerToken)
+                        } else {
+                            builder
+                        }
+                    } else {
+                        builder
+                    }
+                }.build()
+        )
+
+        val billingFlowParams = BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(productDetailsParamsList)
+            .build()
+
+        val billingResult = billingClient.launchBillingFlow(activity, billingFlowParams)
+
+        log("billingResult.responseCode = ${billingResult.responseCode}", BILLING_DEBUG_TAG)
+    }
+
+    private fun findSubscription(
+        purchaseList: List<Purchase>
+    ): SubscriptionType {
+        for (purchase in purchaseList) {
+            val orderId: String = purchase.orderId ?: continue
+            when (orderId) {
+                MONTH_SUBSCRIPTION_PRODUCT_ID -> SubscriptionType.MONTH
+                YEAR_SUBSCRIPTION_PRODUCT_ID -> SubscriptionType.YEAR
+                ALWAYS_SUBSCRIPTION_PRODUCT_ID -> SubscriptionType.ALWAYS
+                else -> null
+            }?.let { return it }
+        }
+
+        return SubscriptionType.NON
+    }
+
+    private suspend fun loadProductDetailsList(): List<ProductDetails> {
+        log("queryProductDetailsList", BILLING_DEBUG_TAG)
         val productList = listOf(
             QueryProductDetailsParams.Product.newBuilder()
-                .setProductId("product_id_example")
-                .setProductType(BillingClient.ProductType.SUBS)
+                .setProductId(MONTH_SUBSCRIPTION_PRODUCT_ID)
+                .setProductType(ProductType.SUBS)
+                .build(),
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(YEAR_SUBSCRIPTION_PRODUCT_ID)
+                .setProductType(ProductType.SUBS)
+                .build(),
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(ALWAYS_SUBSCRIPTION_PRODUCT_ID)
+                .setProductType(ProductType.INAPP)
                 .build()
         )
+
         val params = QueryProductDetailsParams.newBuilder()
         params.setProductList(productList)
 
-        launch {
-            runCatching {
-                log(
-                    "getPurchaseList",
-                    BILLING_DEBUG_TAG
-                )
-                billingClient.queryProductDetails(params.build())
-            }.onSuccess {
-                log(
-                    "getPurchaseList onSuccess = $it",
-                    BILLING_DEBUG_TAG
-                )
-                //it.productDetailsList?.let { it1 -> buy(it1) }
+        return try {
+            val result = billingClient.queryProductDetails(params.build())
 
-            }.onFailure {
-                log(
-                    "getPurchaseList onSuccess",
-                    BILLING_DEBUG_TAG
-                )
+            if (result.billingResult.responseCode != BillingResponseCode.OK) {
+                throw BillingException(billingResponseCode = result.billingResult.responseCode)
             }
+            val productDetailsList = result.productDetailsList
+                ?: throw BillingException(message = "result.productDetailsList == null")
+
+            productDetailsList
+        } catch (throwable: Throwable) {
+            log(throwable = throwable, tag = BILLING_DEBUG_TAG)
+            throw throwable
         }
     }
 
+    private fun refreshData() {
+        launch {
+            runCatching {
+                billingDataResourceStateFlow.update { it.loading() }
+                val productDetailsList = loadProductDetailsList()
+
+                BillingData(
+                    productDetailsList = productDetailsList,
+                    purchaseList = emptyList(),//TODO вероятно это всё стоит хранить отдельно тк данные ,
+                    subscriptionType = SubscriptionType.NON // TODO тут нужно
+                )
+            }.onSuccess { billingData ->
+                billingDataResourceStateFlow.update {
+                    Resource.success(data = billingData)
+                }
+            }.onFailure { throwable ->
+                billingDataResourceStateFlow.update {
+                    it.error(throwable = throwable)
+                }
+            }
+        }
+    }
 }

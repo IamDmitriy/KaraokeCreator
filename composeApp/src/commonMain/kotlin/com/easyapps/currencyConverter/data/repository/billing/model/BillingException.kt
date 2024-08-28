@@ -1,4 +1,4 @@
-package com.notmind.easynotes.repository.billingRepository.model
+package com.easyapps.currencyConverter.data.repository.billing.model
 
 class BillingException(
     val billingResponseCode: Int? = null,

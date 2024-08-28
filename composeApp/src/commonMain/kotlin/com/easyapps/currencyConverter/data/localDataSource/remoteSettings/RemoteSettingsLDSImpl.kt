@@ -28,13 +28,7 @@ class RemoteSettingsLDSImpl(
     override val remoteSettingsFlow: StateFlow<ResourceLDS<RemoteSettings>> = remoteSettingsStore
         .updates
         .map { remoteSettings ->
-            if (remoteSettings != null) {
-                ResourceLDS.success(
-                    data = remoteSettings
-                )
-            } else {
-                ResourceLDS.empty()
-            }
+            ResourceLDS.success(data = remoteSettings)
         }.stateIn(
             scope = this,
             started = SharingStarted.WhileSubscribed(),

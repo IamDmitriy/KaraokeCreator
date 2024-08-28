@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 val <T> StateFlow<Resource<T>>.successData: T?
     get() = when (value.status) {
+        ResourceStatus.INIT -> null
         ResourceStatus.ERROR -> null
         ResourceStatus.LOADING -> null
         ResourceStatus.SUCCESS -> value.requireData()

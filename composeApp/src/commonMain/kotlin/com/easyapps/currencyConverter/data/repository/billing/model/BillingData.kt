@@ -4,7 +4,7 @@ import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 
 data class BillingData(
-    val productDetails: List<ProductDetails>,
+    val productDetailsList: List<ProductDetails>,
     val purchaseList: List<Purchase>,
-    val purchasesSummary: PurchasesSummary
+    val subscriptionType: SubscriptionType
 )

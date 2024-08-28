@@ -11,12 +11,7 @@ data class ResourceLDS<T>(
             status = ResourceLDSStatus.INIT
         )
 
-        fun <T> empty() = ResourceLDS<T>(
-            data = null,
-            status = ResourceLDSStatus.EMPTY
-        )
-
-        fun <T> success(data: T) = ResourceLDS(
+        fun <T> success(data: T?) = ResourceLDS(
             status = ResourceLDSStatus.SUCCESS,
             data = data
         )
