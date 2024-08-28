@@ -11,7 +11,9 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
+import com.android.billingclient.api.queryPurchasesAsync
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.core.common.resource.Resource
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
@@ -222,16 +224,36 @@ class GoogleBillingRepositoryImpl(
         }
     }
 
+    private suspend fun loadPurchases(): List<Purchase> {
+        val params = QueryPurchasesParams.newBuilder()
+            .setProductType(ProductType.SUBS)
+            .setProductType(ProductType.INAPP)
+
+        return try {
+            val result = billingClient.queryPurchasesAsync(params.build())
+
+            if (result.billingResult.responseCode != BillingResponseCode.OK) {
+                throw BillingException(billingResponseCode = result.billingResult.responseCode)
+            }
+
+            result.purchasesList
+        } catch (throwable: Throwable) {
+            log(throwable = throwable, tag = BILLING_DEBUG_TAG)
+            throw throwable
+        }
+    }
+
     private fun refreshData() {
         launch {
             runCatching {
                 billingDataResourceStateFlow.update { it.loading() }
                 val productDetailsList = loadProductDetailsList()
+                val purchases = loadPurchases()
 
                 BillingData(
                     productDetailsList = productDetailsList,
-                    purchaseList = emptyList(),//TODO вероятно это всё стоит хранить отдельно тк данные ,
-                    subscriptionType = SubscriptionType.NON // TODO тут нужно
+                    purchaseList = purchases,//TODO вероятно это всё стоит хранить отдельно тк данные ,
+                    subscriptionType = findSubscription(purchases) // TODO тут нужно
                 )
             }.onSuccess { billingData ->
                 billingDataResourceStateFlow.update {
