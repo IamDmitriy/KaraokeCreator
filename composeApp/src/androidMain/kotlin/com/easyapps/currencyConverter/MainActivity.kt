@@ -4,8 +4,6 @@ import App
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -32,11 +30,13 @@ class MainActivity : ComponentActivity() {
         KoinHelper.getInterstitialAdRepository()
     }
 
-    val openAppAdRepository = KoinHelper.getAppOpenAdRepository()
+    private val openAppAdRepository
+        get() = KoinHelper.getAppOpenAdRepository()
 
+    private val billingRepository
+        get() = KoinHelper.getBillingRepository()
 
     private var processLifecycleObserverWasInit = false
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // TODO вынести в инит прилы андроида?
@@ -57,6 +57,8 @@ class MainActivity : ComponentActivity() {
         observeInterstitialAdEvents()
 
         observeOpenAppAdEvents()
+
+        observeBillingEvents()
 
         initAppObserver()
     }
@@ -131,9 +133,10 @@ class MainActivity : ComponentActivity() {
                 state = Lifecycle.State.RESUMED
             ) {
                 interstitialAdRepository.showInterstitialEvent.collect {
-                    val interstitialAd =
-                        interstitialAdRepository.getInterstitialAd()?.interstitialAd
-                            ?: return@collect
+                    val interstitialAd = interstitialAdRepository
+                        .getInterstitialAd()
+                        ?.interstitialAd
+                        ?: return@collect
 
                     interstitialAd.setAdEventListener(
                         object : InterstitialAdEventListener {
@@ -167,10 +170,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-}
+    private fun observeBillingEvents() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(
+                state = Lifecycle.State.RESUMED
+            ) {
+                billingRepository.billingEventFlow.collect { billingEvent ->
+                    billingEvent.launchBilling(activity = this@MainActivity)
+                }
+            }
+        }
+    }
 
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
 }

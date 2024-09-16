@@ -76,7 +76,7 @@ class RatesRepositoryImpl(
                 }
             )
 
-            ResourceStatus.LOADING -> Resource.loading(
+            ResourceStatus.LOADING, ResourceStatus.INIT -> Resource.loading(
                 data = cachedRateInfoRemote?.let {
                     mapper.mapSuccessData(
                         baseCurrencyCode = baseCurrencyCode,
@@ -197,7 +197,7 @@ class RatesRepositoryImpl(
                 rateInfoRemoteFlow.emit(value = Resource.success(data = it))
             }.onFailureWithoutCancellationException {
                 rateInfoRemoteFlow.emit(value = Resource.error(throwable = it))
-                log(it)
+                log(throwable = it)
             }
         }
     }

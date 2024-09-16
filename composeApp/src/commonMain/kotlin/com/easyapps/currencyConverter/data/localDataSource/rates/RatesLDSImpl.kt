@@ -53,13 +53,9 @@ class RatesLDSImpl(
         previousBaseCurrencyCodeStore
             .updates
             .map { value ->
-                if (value != null) {
-                    ResourceLDS.success(
-                        data = value
-                    )
-                } else {
-                    ResourceLDS.empty()
-                }
+                ResourceLDS.success(
+                    data = value
+                )
             }.stateIn(
                 scope = this,
                 started = SharingStarted.Eagerly,
@@ -121,7 +117,7 @@ class RatesLDSImpl(
             runCatching {
                 cachedRateInfoRemoteStore.set(rateInfoRemote)
             }.onFailure {
-                log(it)
+                log(throwable = it)
             }
         }
     }

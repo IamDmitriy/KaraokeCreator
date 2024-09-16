@@ -3,6 +3,7 @@
 compose = "1.6.8"
 compose-plugin = "1.6.2"
 compose-navigation = "2.7.0-alpha07"
+compose-compiler = "1.5.13"
 compose-viewModel = "2.8.0"
 junit = "4.13.2"
 kotlin = "1.9.23"

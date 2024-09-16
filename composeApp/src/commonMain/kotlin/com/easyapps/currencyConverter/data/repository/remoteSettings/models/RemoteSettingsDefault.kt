@@ -1,5 +1,7 @@
 package com.easyapps.currencyConverter.data.repository.remoteSettings.models
 
+import com.easyapps.currencyConverter.core.common.conditions.conditions.Conditions
+
 val remoteSettingsDefault: RemoteSettings = RemoteSettings(
     informationSettings = InformationSettings(
         textBlock = InformationSettings.TextBlock(
@@ -26,5 +28,29 @@ val remoteSettingsDefault: RemoteSettings = RemoteSettings(
     ),
     adsSettings = AdsSettings(
         isEnabled = true
+    ),
+    premiumSettings = PremiumSettings(
+        descriptionItems = listOf(
+            PremiumSettings.DescriptionItem(
+                id = "description_item_1",
+                order = 1,
+                conditions = Conditions(enabled = true),
+                titleLangMap = mapOf(
+                    "en" to "test"
+                ),
+                descriptionLangMap = mapOf(
+                    "en" to "test"
+                )
+            ),
+            PremiumSettings.DescriptionItem(
+                id = "description_item_2",
+                order = 2,
+                conditions = Conditions(enabled = true),
+                titleLangMap = mapOf(
+                    "en" to "test2"
+                ),
+                descriptionLangMap = null
+            )
+        )
     )
 )

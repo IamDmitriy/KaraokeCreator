@@ -12,7 +12,6 @@ import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -76,8 +75,6 @@ class RemoteSettingsRepositoryImpl(
                     )
                 }
 
-                delay(1000)
-
                 // Обновляем данные от сервака
                 val appSettingsDocumentsFromServer = withTimeoutOrNull(2000) {
                     try {
@@ -86,7 +83,7 @@ class RemoteSettingsRepositoryImpl(
                             .get(source = Source.SERVER)
                             .documents
                     } catch (throwable: Throwable) {
-                        log(message = throwable, REMOTE_SETTINGS_DEBUG_TAG)
+                        log(throwable = throwable, tag = REMOTE_SETTINGS_DEBUG_TAG)
                         null
                     }
                 }
@@ -111,7 +108,7 @@ class RemoteSettingsRepositoryImpl(
                     )
                 }
             }.onFailure {
-                log(message = it, REMOTE_SETTINGS_DEBUG_TAG)
+                log(throwable = it, tag = REMOTE_SETTINGS_DEBUG_TAG)
             }
         }
 

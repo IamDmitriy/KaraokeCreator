@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.painterResource
 data class PremiumDescriptionItem(
     override val itemId: Int,
     val title: TextWrapper,
-    val subtitle: TextWrapper
+    val subtitle: TextWrapper?
 ) : BaseListItem() {
 
     @OptIn(ExperimentalResourceApi::class)

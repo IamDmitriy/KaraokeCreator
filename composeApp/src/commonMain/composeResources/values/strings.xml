@@ -1,7 +1,7 @@
 <resources>
     <string name="search">Search</string>
     <string name="app_name">QuickCurrency</string>
-    <string name="by_company">by QuickApps</string>
+    <string name="by_company">by QuickApplications</string>
 
     <!-- Menu-->
     <string name="converter">Конвертер</string>
@@ -13,6 +13,7 @@
     <string name="information">Информация</string>
     <string name="version">Версия %1$s</string>
     <string name="test_yandex_ads">Test Yandex Ads</string>
+    <string name="test_billing">Test Billing</string>
 
     <!-- Theme -->
     <string name="dark_mode">Ночной режим</string>

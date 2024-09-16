@@ -3,6 +3,7 @@ package com.easyapps.currencyConverter.di
 import com.easyapps.currencyConverter.data.repository.ads.AdsRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepository
+import com.easyapps.currencyConverter.data.repository.billing.BillingRepository
 import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepository
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
@@ -50,6 +51,11 @@ object KoinHelper : KoinComponent {
 
     fun getAppRepository(): AppRepository {
         val instance: AppRepository by inject()
+        return instance
+    }
+
+    fun getBillingRepository(): BillingRepository {
+        val instance: BillingRepository by inject()
         return instance
     }
 

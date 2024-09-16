@@ -44,7 +44,7 @@ class RatesViewModel(
 
     val uiStateFlow: StateFlow<RatesScreenUiState> =
         ratesRepository.rateInfoResourceFlow.map { ratesInfoResource ->
-            log(ratesInfoResource)
+            log(ratesInfoResource.toString())
 
             when (ratesInfoResource.status) {
                 ResourceStatus.ERROR -> {
@@ -71,7 +71,7 @@ class RatesViewModel(
 
                 }
 
-                ResourceStatus.LOADING -> {
+                ResourceStatus.LOADING, ResourceStatus.INIT -> {
                     if (ratesInfoResource.data == null) {
                         return@map RatesScreenUiState.Loading
                     }

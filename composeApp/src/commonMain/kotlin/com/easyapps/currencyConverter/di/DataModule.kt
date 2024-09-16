@@ -1,9 +1,14 @@
 package com.easyapps.currencyConverter.di
 
+import com.easyapps.currencyConverter.core.common.conditions.conditions.ConditionsCheckParamsProvider
 import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDS
 import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDS
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDSImpl
+import com.easyapps.currencyConverter.data.localDataSource.billing.BillingLDS
+import com.easyapps.currencyConverter.data.localDataSource.billing.BillingLDSImpl
+import com.easyapps.currencyConverter.data.localDataSource.premium.PremiumLDS
+import com.easyapps.currencyConverter.data.localDataSource.premium.PremiumLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDS
@@ -75,6 +80,16 @@ private val localDataSourceModule = module {
             settings = get()
         )
     }
+
+    single<BillingLDS> {
+        BillingLDSImpl()
+    }
+
+    single<PremiumLDS> {
+        PremiumLDSImpl(
+            settings = get()
+        )
+    }
 }
 
 private val remoteDataSourceModule = module {
@@ -114,7 +129,10 @@ private val repositoryModule = module {
     }
 
     single<PremiumRepository> {
-        PremiumRepositoryImpl()
+        PremiumRepositoryImpl(
+            premiumLDS = get(),
+            billingRepository = get()
+        )
     }
 
     single<RemoteSettingsRepository> {
@@ -142,6 +160,12 @@ private val repositoryModule = module {
     single<InterstitialAdRepository> {
         InterstitialAdRepositoryImpl(
             adsRepository = get()
+        )
+    }
+
+    single {
+        ConditionsCheckParamsProvider(
+            appVersionRepository = get()
         )
     }
 }

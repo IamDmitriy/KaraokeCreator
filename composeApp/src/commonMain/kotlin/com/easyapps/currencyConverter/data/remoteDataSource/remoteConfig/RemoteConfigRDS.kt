@@ -54,7 +54,7 @@ class RemoteConfigRDSImpl : RemoteConfigRDS, CoroutineScope {
                     log(it.value.asString(), FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
                 }
             }.onFailure {
-                log(it, FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
+                log(throwable = it, tag = FIREBASE_REMOTE_CONFIG_DEBUG_TAG)
             }
         }
     }

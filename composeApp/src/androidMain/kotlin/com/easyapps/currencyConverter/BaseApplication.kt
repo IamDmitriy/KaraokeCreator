@@ -5,14 +5,21 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.easyapps.currencyConverter.app.initAndroidApp
+import com.easyapps.currencyConverter.core.common.isDebug
+import com.easyapps.currencyConverter.core.common.utils.MyAntilog
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.model.APP_OPEN_AD_DEBUG_TAG
+import io.github.aakira.napier.Napier
 
 var isFirstOnCreateGlobal = false
 
 class BaseApplication : Application() {
 
     override fun onCreate() {
+        if (isDebug()) {
+            Napier.base(MyAntilog())
+        }
+
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {
                 override fun onCreate(owner: LifecycleOwner) {
@@ -23,7 +30,6 @@ class BaseApplication : Application() {
             }
         )
         super.onCreate()
-
 
         val isFirstOnCreate = isFirstOnCreateGlobal
         log(

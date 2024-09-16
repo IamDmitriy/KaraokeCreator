@@ -58,7 +58,7 @@ actual class AppOpenAdPlatformLoader actual constructor() {
                 _hasAdFlow.value = Resource.loading()
                 appOpenAdLoader.loadAd(adRequestConfiguration)
             }.onFailure {
-                log(it, APP_OPEN_AD_DEBUG_TAG)
+                log(it.toString(), APP_OPEN_AD_DEBUG_TAG)
                 _hasAdFlow.value = Resource.error(it)
             }
         }

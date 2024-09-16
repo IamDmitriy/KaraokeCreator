@@ -73,6 +73,7 @@ class AppOpenAdRepositoryImpl(
         isAdsAvailable ?: return@combine true
 
         when (hasAd.status) {
+            ResourceStatus.INIT -> true
             ResourceStatus.ERROR -> false
             ResourceStatus.SUCCESS -> {
                 if (hasAd.data == true) {

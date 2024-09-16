@@ -20,6 +20,7 @@ import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
 import currencyconverter.composeapp.generated.resources.premium
 import currencyconverter.composeapp.generated.resources.share
+import currencyconverter.composeapp.generated.resources.test_billing
 import currencyconverter.composeapp.generated.resources.test_yandex_ads
 import currencyconverter.composeapp.generated.resources.themes_and_colors
 import currencyconverter.composeapp.generated.resources.version
@@ -93,6 +94,15 @@ object MainUIStateCreator {
                         route = TestYandexAdsDestination.route
                     )
                 ) else null,
+                if (isAnyTestVersion) MenuItem(
+                    itemId = TestBillingDestination.route,
+                    icon = Res.drawable.ic_info,
+                    label = Res.string.test_billing,
+                    isSelected = TestBillingDestination.route == selectedRoute,
+                    menuItemEvent = MainScreenEvent.OnNavigate(
+                        route = TestBillingDestination.route
+                    )
+                ) else null,
                 MenuItem(
                     itemId = InformationDestination.route,
                     icon = Res.drawable.ic_info,
@@ -102,7 +112,6 @@ object MainUIStateCreator {
                         route = InformationDestination.route
                     )
                 ),
-
                 DividerMenuItem(
                     itemId = 0
                 ),

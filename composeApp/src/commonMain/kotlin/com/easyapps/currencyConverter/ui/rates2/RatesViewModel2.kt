@@ -35,7 +35,7 @@ class RatesViewModel2(
     val uiStateFlow: StateFlow<RatesUIState2> = ratesRepository
         .rateInfoResourceFlow
         .map { ratesInfoResource ->
-            log(ratesInfoResource)
+            log(ratesInfoResource.toString())
 
             when (ratesInfoResource.status) {
                 ResourceStatus.ERROR -> {
@@ -57,6 +57,7 @@ class RatesViewModel2(
                 }
 
                 ResourceStatus.SUCCESS -> Unit
+                ResourceStatus.INIT -> RatesUIState2.Loading // TODO check it
             }
 
             val data = ratesInfoResource.data

@@ -4,12 +4,16 @@ import com.easyapps.currencyConverter.core.common.utils.StorageDirProvider
 import com.easyapps.currencyConverter.core.common.utils.StorageDirProviderIosImpl
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryIOSImpl
+import com.easyapps.currencyConverter.data.repository.billing.BillingRepository
+import com.easyapps.currencyConverter.data.repository.billing.MockBillingRepositoryImpl
 import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
+import com.easyapps.currencyConverter.ui.premium.PremiumScreenViewModel
 import com.easyapps.currencyConverter.ui.rates2.RatesViewModel2
 import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
 import com.easyapps.currencyConverter.ui.splash.SplashViewModel
+import com.easyapps.currencyConverter.ui.testBilling.TestBillingViewModel
 import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsViewModel
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsViewModel
 import com.russhwolf.settings.NSUserDefaultsSettings
@@ -72,6 +76,20 @@ actual val platformViewModelModule: Module = module {
             adsRepository = get()
         )
     }
+
+    single {
+        PremiumScreenViewModel(
+            billingRepository = get(),
+            remoteSettingRepository = get(),
+            conditionsCheckParamsProvider = get()
+        )
+    }
+
+    single {
+        TestBillingViewModel(
+            billingRepository = get()
+        )
+    }
 }
 actual val platformLocalDataSourceModule: Module = module {
     single<StorageDirProvider> {
@@ -89,4 +107,11 @@ actual val platformRepositoryModule: Module = module {
     single<AppVersionRepository> {
         AppVersionRepositoryIOSImpl()
     }
+
+    single<BillingRepository> {
+        MockBillingRepositoryImpl()
+    }
+}
+actual val platformRemoteDataSourceModule: Module = module {
+
 }

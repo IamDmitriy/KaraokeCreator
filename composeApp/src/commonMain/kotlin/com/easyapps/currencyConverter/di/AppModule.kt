@@ -5,4 +5,5 @@ val appModules = uiModule +
         dataModules +
         platformViewModelModule +
         platformRepositoryModule +
-        platformLocalDataSourceModule
+        platformLocalDataSourceModule +
+        platformRemoteDataSourceModule

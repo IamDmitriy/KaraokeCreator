@@ -46,7 +46,7 @@ data class Resource<T>(
 
         fun <T> init(data: T? = null): Resource<T> {
             return Resource(
-                status = ResourceStatus.SUCCESS,
+                status = ResourceStatus.INIT,
                 data = data,
                 error = null
             )
