@@ -13,6 +13,7 @@ val SpaceZero = 0.dp
 val SpaceTwo = 2.dp
 val SpaceThin = 4.dp
 val SpaceSmall = 8.dp
+val SpaceMiddle = 12.dp
 val SpaceNormal = 16.dp
 val SpaceMedium = 24.dp
 val SpaceLarge = 32.dp

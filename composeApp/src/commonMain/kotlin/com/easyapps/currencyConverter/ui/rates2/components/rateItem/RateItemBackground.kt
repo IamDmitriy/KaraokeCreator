@@ -18,11 +18,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import com.easyapps.currencyConverter.ui.components.SpacerVertical
 import com.easyapps.currencyConverter.ui.theme.IconSizeNormal
 import com.easyapps.currencyConverter.ui.theme.SpaceLarge
 import com.easyapps.currencyConverter.ui.theme.SpaceNormal
+import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.ic_pin_filled
 import currencyconverter.composeapp.generated.resources.ic_pin_off_outlined
@@ -37,9 +37,9 @@ fun RateItemBackground(
 ) {
     val color by animateColorAsState(
         if (isPinned) {
-            Color.Red.copy(alpha = 0.3f)
+            CustomTheme.colors.negative
         } else {
-            Color.Green.copy(alpha = 0.3f)
+            CustomTheme.colors.positive
         }
     )
 

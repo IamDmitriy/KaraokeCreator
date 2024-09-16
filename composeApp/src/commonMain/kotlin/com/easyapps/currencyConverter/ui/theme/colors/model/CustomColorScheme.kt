@@ -8,6 +8,9 @@ import com.easyapps.currencyConverter.core.ui.animateColor
 @Immutable
 data class CustomColorScheme(
     val isDark: Boolean,
+    val positive: Color,
+    val negative: Color,
+    val premium: Color,
     val primary: Color,
     val primaryDark: Color,
     val accentColor: Color,

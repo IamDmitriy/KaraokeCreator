@@ -7,6 +7,7 @@ import com.easyapps.currencyConverter.ui.theme.colors.palette.BlueDark
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Gray
 import com.easyapps.currencyConverter.ui.theme.colors.palette.GrayLight
 import com.easyapps.currencyConverter.ui.theme.colors.palette.GrayLight2
+import com.easyapps.currencyConverter.ui.theme.colors.palette.Green
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Red
 import com.easyapps.currencyConverter.ui.theme.colors.palette.White
 import com.easyapps.currencyConverter.ui.theme.colors.palette.Yellow
@@ -23,7 +24,10 @@ val customDarkColorScheme: CustomColorScheme = CustomColorScheme(
     error = Red,
     onPrimary = White,
     onBackground = White,
-    onSurface = White
+    onSurface = White,
+    positive = Green,
+    negative = Red,
+    premium = Yellow
 )
 
 val customLightColorScheme: CustomColorScheme = CustomColorScheme(
@@ -38,5 +42,8 @@ val customLightColorScheme: CustomColorScheme = CustomColorScheme(
     error = Red,
     onPrimary = White,
     onBackground = Black,
-    onSurface = Black
+    onSurface = Black,
+    positive = Green,
+    negative = Red,
+    premium = Yellow
 )

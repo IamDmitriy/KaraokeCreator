@@ -14,6 +14,3 @@ val Black = Color(0xFF000000)
 val Red = Color(0XFFAC2424)
 val Yellow = Color(0XFFF7FF16)
 val Green = Color(0XFF29A36A)
-
-
-// Green Material Palette
