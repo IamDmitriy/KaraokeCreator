@@ -26,6 +26,44 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:482267256399:android:ad73493db4dc78c947fc3a",
+        "android_client_info": {
+          "package_name": "com.quickapplications.quickcurrency"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:482267256399:android:2ce1add1a001a61e47fc3a",
+        "android_client_info": {
+          "package_name": "com.quickapplications.quickcurrency.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:482267256399:android:79e03e948b725acf47fc3a",
         "android_client_info": {
           "package_name": "com.quickapps.quickcurrency"
