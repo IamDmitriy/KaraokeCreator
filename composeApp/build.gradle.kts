@@ -16,7 +16,7 @@ kotlin {
     androidTarget {
         compilations.all {
             kotlinOptions {
-                jvmTarget = "11"
+                jvmTarget = libs.versions.java.get()
             }
         }
     }
@@ -103,6 +103,7 @@ kotlin {
             implementation(libs.googleBilling)
             implementation(libs.googleBillingKtx)
 
+            implementation(libs.androidx.lifecycle.process)
         }
 
         iosMain.dependencies {
@@ -140,9 +141,10 @@ android {
         kotlinCompilerExtensionVersion = libs.versions.compose.compiler.get()
     }
 
+    val javaVersion = JavaVersion.toVersion(libs.versions.java.get())
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = javaVersion
+        targetCompatibility = javaVersion
     }
 
     signingConfigs {
@@ -158,7 +160,9 @@ android {
     }
 
     val modeDimensionName = "mode"
-    flavorDimensions += listOf(modeDimensionName)
+    val storeDimensionName = "store"
+
+    flavorDimensions += listOf(storeDimensionName, modeDimensionName)
     productFlavors {
         create("prod") {
             dimension = modeDimensionName
@@ -168,6 +172,15 @@ android {
             dimension = modeDimensionName
             applicationIdSuffix = ".dev"
             buildConfigField("Boolean", "IS_DEV", "true")
+        }
+        create("apk") {
+            dimension = storeDimensionName
+        }
+        create("googleplay") {
+            dimension = storeDimensionName
+        }
+        create("rustore") {
+            dimension = storeDimensionName
         }
     }
 
@@ -192,39 +205,20 @@ android {
     applicationVariants.all variant@{
         outputs.all output@{
             if (this@output is BaseVariantOutputImpl) {
-                val buildTypePart = if (
-                    this@variant.baseName.contains(
-                        other = "debug",
-                        ignoreCase = true
-                    )
-                ) {
-                    "_debug"
-                } else {
-                    "_release"
-                }
+                println(this@variant.baseName)
 
-                val flavourPart = if (this@variant.baseName.contains(
-                        other = "dev",
-                        ignoreCase = true
-                    )
-                ) {
-                    "_dev"
-                } else {
-                    "_prod"
-                }
+                val array = baseName.split("-")
+                val storePart = array[0]
+                val devPart = array[1]
+                val buildTypePart = array[2]
 
                 this.outputFileName =
-                    "QuickCurrency_${this@variant.versionName}_${this@variant.versionCode}$flavourPart$buildTypePart.apk"
+                    "QuickCurrency_${this@variant.versionName}_${this@variant.versionCode}_${storePart}_${devPart}_${buildTypePart}.apk"
             }
         }
     }
-
 
     dependencies {
         debugImplementation(libs.compose.ui.tooling)
     }
 }
-dependencies {
-    implementation(libs.androidx.lifecycle.process)
-}
-
