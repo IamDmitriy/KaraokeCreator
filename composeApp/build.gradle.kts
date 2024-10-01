@@ -98,10 +98,8 @@ kotlin {
 
             implementation(libs.yandex.ads)
 
-            implementation(libs.googleBilling)
-            implementation(libs.googleBillingKtx)
-
             implementation(libs.androidx.lifecycle.process)
+
         }
 
         iosMain.dependencies {
@@ -217,6 +215,8 @@ android {
     }
 
     dependencies {
+        "googleplayImplementation"(libs.googleBilling)
+        "googleplayImplementation"(libs.googleBillingKtx)
         debugImplementation(libs.compose.ui.tooling)
     }
 }
