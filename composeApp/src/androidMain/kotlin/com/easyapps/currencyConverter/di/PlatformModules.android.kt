@@ -9,6 +9,7 @@ import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepos
 import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
+import com.easyapps.currencyConverter.ui.mainActivity.MainActivityViewModel
 import com.easyapps.currencyConverter.ui.premium.PremiumScreenViewModel
 import com.easyapps.currencyConverter.ui.rates2.RatesViewModel2
 import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBarViewModel
@@ -90,6 +91,16 @@ actual val platformViewModelModule: Module = module {
     viewModel {
         TestBillingViewModel(
             billingRepository = get()
+        )
+    }
+
+    viewModel {
+        MainActivityViewModel(
+            androidBillingRepository = get(),
+            appOpenAdRepository = get(),
+            interstitialAdRepository = get(),
+            languageRepository = get(),
+            adsRepository = get()
         )
     }
 }
