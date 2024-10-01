@@ -1,3 +1,3 @@
 package com.easyapps.currencyConverter.data.repository.billing
 
-expect class BillingEvent
+expect interface BillingEvent

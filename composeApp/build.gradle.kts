@@ -42,9 +42,7 @@ kotlin {
             implementation(compose.animation)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
-            implementation(compose.uiUtil)  // вроде были проблемы что прилошлось отдельную версию сделать  implementation("org.jetbrains.compose.ui:ui-util:1.5.2")
-
-            // implementation("org.jetbrains.kotlin:kotlin-stdlib-common") ? нужна вообще она
+            implementation(compose.uiUtil)
 
             implementation(libs.compose.navigation)
             implementation(libs.compose.viewModel)

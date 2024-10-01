@@ -9,3 +9,5 @@ expect val platformLocalDataSourceModule: Module
 expect val platformRemoteDataSourceModule: Module
 
 expect val platformRepositoryModule: Module
+
+expect val platformFlavorModule: Module

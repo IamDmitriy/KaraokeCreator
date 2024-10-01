@@ -27,6 +27,7 @@ import com.easyapps.currencyConverter.data.remoteDataSource.googleBilling.models
 import com.easyapps.currencyConverter.data.remoteDataSource.googleBilling.models.ProductTypeRemote
 import com.easyapps.currencyConverter.data.remoteDataSource.googleBilling.models.PurchaseRemote
 import com.easyapps.currencyConverter.data.repository.billing.BillingEvent
+import com.easyapps.currencyConverter.data.repository.billing.GoogleBillingEvent
 import com.easyapps.currencyConverter.data.repository.billing.model.BillingException
 import com.easyapps.currencyConverter.model.BILLING_DEBUG_TAG
 import kotlinx.coroutines.CoroutineScope
@@ -151,7 +152,7 @@ class GoogleBillingRDSImpl(
             return
         }
 
-        BillingEvent(
+        GoogleBillingEvent(
             productRemote = productRemote,
             offerToken = offerToken
         )

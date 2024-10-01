@@ -115,3 +115,7 @@ actual val platformRepositoryModule: Module = module {
 actual val platformRemoteDataSourceModule: Module = module {
 
 }
+
+actual val platformFlavorModule: Module = module {
+
+}
