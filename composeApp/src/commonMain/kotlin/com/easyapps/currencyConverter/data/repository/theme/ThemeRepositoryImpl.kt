@@ -19,6 +19,8 @@ class ThemeRepositoryImpl(
 
     override val coroutineContext: CoroutineContext = getDispatcherAsIO() + Job()
 
+    override var isRealDarkTheme: Boolean? = null
+
     override val isDynamicColorAvailable: Boolean = isDynamicColorAvailablePlatform
 
     override val isDynamicColorEnabledStateFlow = lds.isDynamicColorEnabledStateFlow

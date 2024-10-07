@@ -1,7 +1,9 @@
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.core.ui.isDarkTheme
 import com.easyapps.currencyConverter.di.KoinHelper
 import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
 import com.easyapps.currencyConverter.ui.root.RootScreen
@@ -22,6 +24,12 @@ fun App() {
         isDynamicColor = $isDynamicColor
     """.trimIndent(), THEME_DEBUG_TAG
     )
+
+    val isDarkTheme = darkMode.isDarkTheme()
+
+    LaunchedEffect(isDarkTheme) {
+        themeRepository.isRealDarkTheme = isDarkTheme
+    }
 
     PlatformMainThemeCompose(
         darkMode = darkMode,

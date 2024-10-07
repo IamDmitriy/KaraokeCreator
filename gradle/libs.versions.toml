@@ -1,5 +1,6 @@
 [versions]
 # Common
+rustore-bom = "6.1.0"
 compose = "1.6.8"
 compose-plugin = "1.6.2"
 compose-navigation = "2.7.0-alpha07"
@@ -116,6 +117,9 @@ yandex-ads = { group = "com.yandex.android", name = "mobileads", version.ref = "
 
 googleBilling = { module = "com.android.billingclient:billing", version.ref = "googleBilling" }
 googleBillingKtx = { module = "com.android.billingclient:billing-ktx", version.ref = "googleBilling" }
+
+rustore-bom = { module = "ru.rustore.sdk:bom", version.ref = "rustore-bom" }
+rustore-billingclient = { module = "ru.rustore.sdk:billingclient" }
 
 # IOS
 ktor-client-ios = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor-client" }

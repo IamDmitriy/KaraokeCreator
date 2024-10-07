@@ -5,7 +5,7 @@ import com.easyapps.currencyConverter.core.common.utils.StorageDirProviderIosImp
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepository
 import com.easyapps.currencyConverter.data.repository.appVersion.AppVersionRepositoryIOSImpl
 import com.easyapps.currencyConverter.data.repository.billing.BillingRepository
-import com.easyapps.currencyConverter.data.repository.billing.MockBillingRepositoryImpl
+import com.easyapps.currencyConverter.data.repository.billing.MockIosBillingRepositoryImpl
 import com.easyapps.currencyConverter.ui.information.InformationViewModel
 import com.easyapps.currencyConverter.ui.languageSettings.LanguageSettingsViewModel
 import com.easyapps.currencyConverter.ui.main.MainViewModel
@@ -109,7 +109,7 @@ actual val platformRepositoryModule: Module = module {
     }
 
     single<BillingRepository> {
-        MockBillingRepositoryImpl()
+        MockIosBillingRepositoryImpl()
     }
 }
 actual val platformRemoteDataSourceModule: Module = module {

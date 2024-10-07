@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface ThemeRepository {
 
+    var isRealDarkTheme: Boolean?
+
     val isDynamicColorAvailable: Boolean
 
     var isDynamicColorEnabled: Boolean

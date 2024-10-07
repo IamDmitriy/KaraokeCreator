@@ -143,11 +143,14 @@ android {
         targetCompatibility = javaVersion
     }
 
+    val keystorePropertiesFile = rootProject.file("keystore.properties")
+    val keystoreProperties = Properties()
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+
+    val signingConfigReleaseName = "release"
+
     signingConfigs {
-        val keystorePropertiesFile = rootProject.file("keystore.properties")
-        val keystoreProperties = Properties()
-        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-        create("release") {
+        create(signingConfigReleaseName) {
             storeFile = file("QuickAppsKeystore.jks")
             storePassword = keystoreProperties["storePassword"]?.toString()
             keyAlias = keystoreProperties["keyAlias"]?.toString()
@@ -177,6 +180,12 @@ android {
         }
         create("rustore") {
             dimension = storeDimensionName
+
+            buildConfigField(
+                "String",
+                "RU_STORE_APP_ID",
+                "\"${keystoreProperties["ruStoreAppId"]?.toString()}\"" // TODO поменять на актуальные
+            )
         }
     }
 
@@ -195,7 +204,11 @@ android {
                 "proguard-rules.pro"
             )
 
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName(signingConfigReleaseName)
+        }
+
+        debug {
+            signingConfig = signingConfigs.getByName(signingConfigReleaseName)
         }
     }
     applicationVariants.all variant@{
@@ -217,6 +230,10 @@ android {
     dependencies {
         "googleplayImplementation"(libs.googleBilling)
         "googleplayImplementation"(libs.googleBillingKtx)
+
+        "rustoreImplementation"(platform(libs.rustore.bom))
+        "rustoreImplementation"(libs.rustore.billingclient)
+
         debugImplementation(libs.compose.ui.tooling)
     }
 }

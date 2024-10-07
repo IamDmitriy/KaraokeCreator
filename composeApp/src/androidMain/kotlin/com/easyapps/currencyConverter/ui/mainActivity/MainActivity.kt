@@ -1,6 +1,7 @@
-package com.easyapps.currencyConverter
+package com.easyapps.currencyConverter.ui.mainActivity
 
 import App
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,7 +12,6 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.di.KoinHelper
 import com.easyapps.currencyConverter.model.APP_OPEN_AD_DEBUG_TAG
 import com.easyapps.currencyConverter.model.INTERSTITIAL_AD_DEBUG_TAG
 import com.yandex.mobile.ads.appopenad.AppOpenAdEventListener
@@ -19,39 +19,29 @@ import com.yandex.mobile.ads.common.AdError
 import com.yandex.mobile.ads.common.ImpressionData
 import com.yandex.mobile.ads.interstitial.InterstitialAdEventListener
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
 
-    private val appOpenAdRepository by lazy {
-        KoinHelper.getAppOpenAdRepository()
-    }
-    private val interstitialAdRepository by lazy {
-        KoinHelper.getInterstitialAdRepository()
-    }
-
-    private val openAppAdRepository
-        get() = KoinHelper.getAppOpenAdRepository()
-
-    private val billingRepository
-        get() = KoinHelper.getBillingRepository()
-
     private var processLifecycleObserverWasInit = false
+
+    private val viewModel: MainActivityViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // TODO вынести в инит прилы андроида?
-        val code = KoinHelper.getLanguageRepository().getCurLanguage().code
+        val code = viewModel.getLanguageCode()
         if (Locale.getDefault().language.equals(other = code, ignoreCase = true)) {
             Locale.setDefault(Locale(code))
         }
 
-        val adsRepository = KoinHelper.getAdsRepository()
-        adsRepository.touch()
-
         super.onCreate(savedInstanceState)
 
-        setContent {
-            App()
+        setContent { App() }
+
+        // Можно в биллин репо передать чтобы закрыть конкретику в активити
+        if (savedInstanceState == null) {
+            viewModel.handleNewIntent(intent = intent)
         }
 
         observeInterstitialAdEvents()
@@ -63,6 +53,11 @@ class MainActivity : ComponentActivity() {
         initAppObserver()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        viewModel.handleNewIntent(intent = intent)
+    }
+
     private fun initAppObserver() {
         if (processLifecycleObserverWasInit) return
         processLifecycleObserverWasInit = true
@@ -72,7 +67,7 @@ class MainActivity : ComponentActivity() {
                 override fun onStart(owner: LifecycleOwner) {
                     super.onResume(owner)
                     log("ProcessLifecycleOwner 2 onStart", APP_OPEN_AD_DEBUG_TAG)
-                    openAppAdRepository.onAppCameFromBackground()
+                    viewModel.appOpenAdRepository.onAppCameFromBackground()
                 }
 
                 override fun onCreate(owner: LifecycleOwner) {
@@ -91,6 +86,8 @@ class MainActivity : ComponentActivity() {
     private fun observeOpenAppAdEvents() {
         lifecycleScope.launch {
             repeatOnLifecycle(state = Lifecycle.State.CREATED) {
+
+                val appOpenAdRepository = viewModel.appOpenAdRepository
                 appOpenAdRepository.showAddEvent.collect {
                     appOpenAdRepository.getAd()?.appOpenAd?.let {
                         it.setAdEventListener(
@@ -132,6 +129,7 @@ class MainActivity : ComponentActivity() {
             repeatOnLifecycle(
                 state = Lifecycle.State.RESUMED
             ) {
+                val interstitialAdRepository = viewModel.interstitialAdRepository
                 interstitialAdRepository.showInterstitialEvent.collect {
                     val interstitialAd = interstitialAdRepository
                         .getInterstitialAd()
@@ -175,7 +173,7 @@ class MainActivity : ComponentActivity() {
             repeatOnLifecycle(
                 state = Lifecycle.State.RESUMED
             ) {
-                billingRepository.billingEventFlow.collect { billingEvent ->
+                viewModel.androidBillingRepository.billingEventFlow.collect { billingEvent ->
                     billingEvent.launchBilling(activity = this@MainActivity)
                 }
             }
