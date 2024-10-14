@@ -102,7 +102,7 @@ class RemoteSettingsRepositoryImpl(
                     }
                 } else {
                     remoteSettingsResourceFlow.value = Resource.success(
-                        data = appSettingsDocumentsFromCache.toRemoteSettings(
+                        data = appSettingsDocumentsFromServer.toRemoteSettings(
                             default = remoteSettingsDefault
                         )
                     )
