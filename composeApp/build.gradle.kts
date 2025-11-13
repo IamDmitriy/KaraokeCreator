@@ -96,8 +96,6 @@ kotlin {
             implementation(libs.firebase.android.analytics)
             implementation(libs.firebase.android.crashlytics)
 
-            implementation(libs.yandex.ads)
-
             implementation(libs.androidx.lifecycle.process)
 
         }
@@ -178,6 +176,9 @@ android {
         create("googleplay") {
             dimension = storeDimensionName
         }
+        create("googlePlayLite") {
+            dimension = storeDimensionName
+        }
         create("rustore") {
             dimension = storeDimensionName
 
@@ -233,6 +234,11 @@ android {
 
         "rustoreImplementation"(platform(libs.rustore.bom))
         "rustoreImplementation"(libs.rustore.billingclient)
+
+        // Yandex Ads только для apk, googleplay и rustore (не для googlePlayLite)
+        "apkImplementation"(libs.yandex.ads)
+        "googleplayImplementation"(libs.yandex.ads)
+        "rustoreImplementation"(libs.yandex.ads)
 
         debugImplementation(libs.compose.ui.tooling)
     }
