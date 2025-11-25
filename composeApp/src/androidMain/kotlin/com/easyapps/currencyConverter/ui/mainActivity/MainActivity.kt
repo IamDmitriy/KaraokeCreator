@@ -6,19 +6,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.DefaultLifecycleObserver
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.easyapps.currencyConverter.core.common.utils.log
+import com.easyapps.currencyConverter.mainActivity.observeInterstitialAdEvents
+import com.easyapps.currencyConverter.mainActivity.observeOpenAppAdEvents
 import com.easyapps.currencyConverter.model.APP_OPEN_AD_DEBUG_TAG
-import com.easyapps.currencyConverter.model.INTERSTITIAL_AD_DEBUG_TAG
-import com.yandex.mobile.ads.appopenad.AppOpenAdEventListener
-import com.yandex.mobile.ads.common.AdError
-import com.yandex.mobile.ads.common.ImpressionData
-import com.yandex.mobile.ads.interstitial.InterstitialAdEventListener
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
 
@@ -84,100 +77,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun observeOpenAppAdEvents() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(state = Lifecycle.State.CREATED) {
-
-                val appOpenAdRepository = viewModel.appOpenAdRepository
-                appOpenAdRepository.showAddEvent.collect {
-                    appOpenAdRepository.getAd()?.appOpenAd?.let {
-                        it.setAdEventListener(
-                            appOpenAdEventListener = object : AppOpenAdEventListener {
-                                override fun onAdShown() {
-                                    // Called when ad is shown.
-                                }
-
-                                override fun onAdFailedToShow(adError: AdError) {
-                                    // Called when ad failed to show.
-                                }
-
-                                override fun onAdDismissed() {
-                                    // Called when ad is dismissed.
-                                    // Clean resources after dismiss and preload new ad.
-                                    appOpenAdRepository.clearAndReload()
-                                }
-
-                                override fun onAdClicked() {
-                                    // Called when a click is recorded for an ad.
-                                }
-
-                                override fun onAdImpression(impressionData: ImpressionData?) {
-                                    // Called when an impression is recorded for an ad.
-                                    // Get Impression Level Revenue Data in argument.
-                                }
-                            }
-                        )
-                        log("appOpenAdRepository.showAddEvent.collect", APP_OPEN_AD_DEBUG_TAG)
-                        it.show(this@MainActivity)
-                    }
-                }
-            }
-        }
+        observeOpenAppAdEvents(
+            viewModel = viewModel,
+            mainActivity = this
+        )
     }
 
     private fun observeInterstitialAdEvents() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(
-                state = Lifecycle.State.RESUMED
-            ) {
-                val interstitialAdRepository = viewModel.interstitialAdRepository
-                interstitialAdRepository.showInterstitialEvent.collect {
-                    val interstitialAd = interstitialAdRepository
-                        .getInterstitialAd()
-                        ?.interstitialAd
-                        ?: return@collect
+        observeInterstitialAdEvents(
+            viewModel = viewModel,
+            mainActivity = this
+        )
 
-                    interstitialAd.setAdEventListener(
-                        object : InterstitialAdEventListener {
-                            override fun onAdClicked() {
-                                log("onAdClicked", INTERSTITIAL_AD_DEBUG_TAG)
-                            }
-
-                            override fun onAdDismissed() {
-                                log("onAdDismissed", INTERSTITIAL_AD_DEBUG_TAG)
-                                interstitialAdRepository.clearAndReloadInterstitialAd()
-                            }
-
-                            override fun onAdFailedToShow(adError: AdError) {
-                                log("adError = $adError", INTERSTITIAL_AD_DEBUG_TAG)
-                                interstitialAdRepository.clearAndReloadInterstitialAd()
-                            }
-
-                            override fun onAdImpression(impressionData: ImpressionData?) {
-                                log("onAdImpression = $impressionData", INTERSTITIAL_AD_DEBUG_TAG)
-                            }
-
-                            override fun onAdShown() {
-                                log("onAdShown", INTERSTITIAL_AD_DEBUG_TAG)
-                            }
-                        }
-                    )
-
-                    interstitialAd.show(this@MainActivity)
-                }
-            }
-        }
     }
 
     private fun observeBillingEvents() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(
-                state = Lifecycle.State.RESUMED
-            ) {
-                viewModel.androidBillingRepository.billingEventFlow.collect { billingEvent ->
-                    billingEvent.launchBilling(activity = this@MainActivity)
-                }
-            }
-        }
+
     }
 
 }
