@@ -11,14 +11,12 @@ import currencyconverter.composeapp.generated.resources.Res
 import currencyconverter.composeapp.generated.resources.app_name
 import currencyconverter.composeapp.generated.resources.converter
 import currencyconverter.composeapp.generated.resources.ic_cash
-import currencyconverter.composeapp.generated.resources.ic_crown
 import currencyconverter.composeapp.generated.resources.ic_info
 import currencyconverter.composeapp.generated.resources.ic_pallete
 import currencyconverter.composeapp.generated.resources.ic_share
 import currencyconverter.composeapp.generated.resources.ic_web
 import currencyconverter.composeapp.generated.resources.information
 import currencyconverter.composeapp.generated.resources.language
-import currencyconverter.composeapp.generated.resources.premium
 import currencyconverter.composeapp.generated.resources.share
 import currencyconverter.composeapp.generated.resources.test_billing
 import currencyconverter.composeapp.generated.resources.test_yandex_ads
@@ -76,15 +74,15 @@ object MainUIStateCreator {
                         text = "todo dynamic link from config"
                     )
                 ),
-                MenuItem(
-                    itemId = PremiumDestination.route,
-                    icon = Res.drawable.ic_crown,
-                    label = Res.string.premium,
-                    isSelected = PremiumDestination.route == selectedRoute,
-                    menuItemEvent = MainScreenEvent.OnNavigate(
-                        route = PremiumDestination.route
-                    )
-                ),
+                /*                MenuItem(
+                                    itemId = PremiumDestination.route,
+                                    icon = Res.drawable.ic_crown,
+                                    label = Res.string.premium,
+                                    isSelected = PremiumDestination.route == selectedRoute,
+                                    menuItemEvent = MainScreenEvent.OnNavigate(
+                                        route = PremiumDestination.route
+                                    )
+                                ),*/
                 if (isAnyTestVersion) MenuItem(
                     itemId = TestYandexAdsDestination.route,
                     icon = Res.drawable.ic_info,
