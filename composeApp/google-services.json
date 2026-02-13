@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "482267256399",
-    "project_id": "currencyconverter-4267a",
-    "storage_bucket": "currencyconverter-4267a.appspot.com"
+    "project_number": "278690674769",
+    "project_id": "karaokecreator-7e238",
+    "storage_bucket": "karaokecreator-7e238.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:bca897cde26865e147fc3a",
+        "mobilesdk_app_id": "1:278690674769:android:a136060497377c26782070",
         "android_client_info": {
-          "package_name": "com.easyapps.updaterAndroidApp"
+          "package_name": "com.easyapps.karaokecreator"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
+          "current_key": "AIzaSyBNmK71lZf_7-D7ZQYTZ1MG3Qx1lHQOEN8"
         }
       ],
       "services": {
@@ -26,72 +26,15 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:ad73493db4dc78c947fc3a",
+        "mobilesdk_app_id": "1:278690674769:android:17a5d939b2f5046e782070",
         "android_client_info": {
-          "package_name": "com.quickapplications.quickcurrency"
+          "package_name": "com.easyapps.karaokecreator.dev"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:2ce1add1a001a61e47fc3a",
-        "android_client_info": {
-          "package_name": "com.quickapplications.quickcurrency.dev"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:79e03e948b725acf47fc3a",
-        "android_client_info": {
-          "package_name": "com.quickapps.quickcurrency"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:482267256399:android:f98a00b131b5a84847fc3a",
-        "android_client_info": {
-          "package_name": "com.quickapps.quickcurrency.dev"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyB_S6anda7Y32sfFhBInL7mrbaJa111j9g"
+          "current_key": "AIzaSyBNmK71lZf_7-D7ZQYTZ1MG3Qx1lHQOEN8"
         }
       ],
       "services": {
