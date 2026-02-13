@@ -1,3 +1,0 @@
-package com.easyapps.currencyConverter.data.repository.ads
-
-actual class InterstitialAdPlatformWrapper

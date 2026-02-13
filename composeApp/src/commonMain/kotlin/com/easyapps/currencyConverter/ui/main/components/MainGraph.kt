@@ -14,14 +14,9 @@ import com.easyapps.currencyConverter.ui.main.InformationDestination
 import com.easyapps.currencyConverter.ui.main.LanguageSettingsDestination
 import com.easyapps.currencyConverter.ui.main.PremiumDestination
 import com.easyapps.currencyConverter.ui.main.RatesDestination
-import com.easyapps.currencyConverter.ui.main.TestBillingDestination
-import com.easyapps.currencyConverter.ui.main.TestYandexAdsDestination
 import com.easyapps.currencyConverter.ui.main.ThemeSettingsDestination
 import com.easyapps.currencyConverter.ui.main.defaultMainDestination
-import com.easyapps.currencyConverter.ui.premium.PremiumScreen
 import com.easyapps.currencyConverter.ui.rates2.RatesScreen2
-import com.easyapps.currencyConverter.ui.testBilling.TestBillingScreen
-import com.easyapps.currencyConverter.ui.testYandexAds.TestYandexAdsScreen
 import com.easyapps.currencyConverter.ui.themeSettings.ThemeSettingsScreen
 
 
@@ -62,15 +57,6 @@ fun MainGraph(
         }
 
         composable(
-            route = PremiumDestination.route,
-        ) {
-            PremiumScreen(
-                modifier = Modifier
-                    .padding(paddingValues = paddingValues)
-            )
-        }
-
-        composable(
             route = InformationDestination.route
         ) {
             InformationScreen(
@@ -85,23 +71,7 @@ fun MainGraph(
         }
 
         if (isAnyTestVersion) {
-            composable(
-                route = TestYandexAdsDestination.route,
-            ) {
-                TestYandexAdsScreen(
-                    modifier = Modifier
-                        .padding(paddingValues = paddingValues)
-                )
-            }
 
-            composable(
-                route = TestBillingDestination.route
-            ) {
-                TestBillingScreen(
-                    modifier = Modifier
-                        .padding(paddingValues = paddingValues)
-                )
-            }
         }
     }
 }

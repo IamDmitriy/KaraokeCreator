@@ -2,18 +2,14 @@ package com.easyapps.currencyConverter.data.repository.theme
 
 import com.easyapps.currencyConverter.core.common.getDispatcherAsIO
 import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDS
-import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
 import com.easyapps.currencyConverter.ui.theme.theme.isDynamicColorAvailablePlatform
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import kotlin.coroutines.CoroutineContext
 
 class ThemeRepositoryImpl(
-    premiumRepository: PremiumRepository,
     private val lds: ThemeSettingsLDS
 ) : ThemeRepository, CoroutineScope {
 
@@ -46,12 +42,4 @@ class ThemeRepositoryImpl(
         set(value) {
             lds.themeColor = value
         }
-
-    init {
-        premiumRepository.isPremiumStateFlow.onEach { isPremium ->
-            if (!isPremium) lds.reset()
-        }.launchIn(
-            scope = this
-        )
-    }
 }

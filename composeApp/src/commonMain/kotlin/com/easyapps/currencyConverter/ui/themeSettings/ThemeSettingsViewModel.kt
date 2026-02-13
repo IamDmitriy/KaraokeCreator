@@ -2,7 +2,6 @@ package com.easyapps.currencyConverter.ui.themeSettings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
 import com.easyapps.currencyConverter.data.repository.theme.ThemeRepository
 import com.easyapps.currencyConverter.data.repository.theme.models.DarkMode
 import com.easyapps.currencyConverter.data.repository.theme.models.ThemeColor
@@ -15,12 +14,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class ThemeSettingsViewModel(
-    private val themeRepository: ThemeRepository,
-    private val premiumRepository: PremiumRepository
+    private val themeRepository: ThemeRepository
 ) : ViewModel(), ThemeSettingsScreenListener {
 
-    private val isPremium: Boolean
-        get() = premiumRepository.isPremium
+    private val isPremium: Boolean = true
 
     private val _eventFlow = MutableSharedFlow<ThemeSettingsEvent>()
     val eventFlow = _eventFlow.asSharedFlow()

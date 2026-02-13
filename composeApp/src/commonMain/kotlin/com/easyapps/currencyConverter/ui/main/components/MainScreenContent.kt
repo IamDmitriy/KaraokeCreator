@@ -5,7 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -31,11 +30,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -46,7 +42,6 @@ import com.easyapps.currencyConverter.core.ui.list.BaseLazyColumn
 import com.easyapps.currencyConverter.core.ui.systemUI.SystemUIState
 import com.easyapps.currencyConverter.model.ADS_DEBUG_TAG
 import com.easyapps.currencyConverter.model.THEME_DEBUG_TAG
-import com.easyapps.currencyConverter.ui.components.SpacerHorizontal
 import com.easyapps.currencyConverter.ui.main.MainDestination
 import com.easyapps.currencyConverter.ui.main.MainListener
 import com.easyapps.currencyConverter.ui.main.MainToolbar
@@ -54,7 +49,6 @@ import com.easyapps.currencyConverter.ui.main.MainUIState
 import com.easyapps.currencyConverter.ui.main.defaultMainDestination
 import com.easyapps.currencyConverter.ui.main.mainDestinations
 import com.easyapps.currencyConverter.ui.ratesSearchBar.RatesSearchBar
-import com.easyapps.currencyConverter.ui.testYandexAds.YandexStickyBanner
 import com.easyapps.currencyConverter.ui.theme.SpaceSmall
 import com.easyapps.currencyConverter.ui.theme.theme.CustomTheme
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -197,31 +191,6 @@ fun MainScreenContent(
                     navController = navController,
                     paddingValues = modifiedPaddings
                 )
-
-                if (uiState.bannerId != null) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .align(alignment = Alignment.BottomCenter)
-                    ) {
-
-                        val density = LocalDensity.current
-                        YandexStickyBanner(
-                            modifier = Modifier
-                                .onSizeChanged {
-                                    bannerHeightDp = with(density) {
-                                        it.height.toDp()
-                                    }
-                                },
-                            adUnitId = uiState.bannerId,
-                        )
-
-                        // Очень странно что по дефолту падинг навигейшен бара не учитывается
-                        SpacerHorizontal(
-                            size = correctedBottomPadding
-                        )
-                    }
-                }
             }
         }
     }

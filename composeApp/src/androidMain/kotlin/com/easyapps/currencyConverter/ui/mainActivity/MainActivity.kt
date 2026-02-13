@@ -9,8 +9,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.easyapps.currencyConverter.core.common.utils.log
-import com.easyapps.currencyConverter.mainActivity.observeInterstitialAdEvents
-import com.easyapps.currencyConverter.mainActivity.observeOpenAppAdEvents
 import com.easyapps.currencyConverter.model.APP_OPEN_AD_DEBUG_TAG
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
@@ -37,12 +35,6 @@ class MainActivity : ComponentActivity() {
             viewModel.handleNewIntent(intent = intent)
         }
 
-        observeInterstitialAdEvents()
-
-        observeOpenAppAdEvents()
-
-        observeBillingEvents()
-
         initAppObserver()
     }
 
@@ -60,7 +52,7 @@ class MainActivity : ComponentActivity() {
                 override fun onStart(owner: LifecycleOwner) {
                     super.onResume(owner)
                     log("ProcessLifecycleOwner 2 onStart", APP_OPEN_AD_DEBUG_TAG)
-                    viewModel.appOpenAdRepository.onAppCameFromBackground()
+                    //viewModel.appOpenAdRepository.onAppCameFromBackground()
                 }
 
                 override fun onCreate(owner: LifecycleOwner) {
@@ -74,25 +66,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         )
-    }
-
-    private fun observeOpenAppAdEvents() {
-        observeOpenAppAdEvents(
-            viewModel = viewModel,
-            mainActivity = this
-        )
-    }
-
-    private fun observeInterstitialAdEvents() {
-        observeInterstitialAdEvents(
-            viewModel = viewModel,
-            mainActivity = this
-        )
-
-    }
-
-    private fun observeBillingEvents() {
-
     }
 
 }

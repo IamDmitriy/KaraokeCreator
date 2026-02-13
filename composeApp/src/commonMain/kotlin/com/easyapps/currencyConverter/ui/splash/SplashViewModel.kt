@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.easyapps.currencyConverter.core.common.resource.ResourceStatus
 import com.easyapps.currencyConverter.core.common.utils.log
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
-import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepository
 import com.easyapps.currencyConverter.model.SPLASH_SCREEN_DEBUG_TAG
@@ -16,7 +15,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -25,7 +23,6 @@ class SplashViewModel(
     appRepository: AppRepository,
     ratesRepository: RatesRepository,
     remoteSettingsRepository: RemoteSettingsRepository,
-    private val appOpenAdRepository: AppOpenAdRepository
 ) : ViewModel(), SplashScreenListener {
 
     internal enum class Phase(
@@ -117,15 +114,14 @@ class SplashViewModel(
         combine(
             flow = hasRatesDataFlow,
             flow2 = phaseStateFlow,
-            flow3 = remoteSettingsAllowed,
-            flow4 = appOpenAdRepository.needWaitAddLoadFlow
-        ) { hasData, phase, remoteSettingsAllowed, needWaitAddLoadFlow ->
+            flow3 = remoteSettingsAllowed
+        ) { hasData, phase, remoteSettingsAllowed ->
             // Есть данные и фаза позволяет пройти дальше
             log(
                 "combine flow hasData = $hasData phase = $phase, remoteSettingsAllowed = $remoteSettingsAllowed",
                 SPLASH_SCREEN_DEBUG_TAG
             )
-            if (hasData && phase.nextAllowed && remoteSettingsAllowed && !needWaitAddLoadFlow) {
+            if (hasData && phase.nextAllowed && remoteSettingsAllowed) {
                 // Если первый запуск, проверим был ли показан хоть один цикл
                 if (isFirstLaunch) {
                     if (isCycleShown) {
@@ -143,17 +139,6 @@ class SplashViewModel(
         remoteSettingsRepository.update()
 
         start()
-
-        eventsFlow.onEach {
-            when (it) {
-                SplashScreenEvents.OnSuccess -> {
-                    log("send OnSuccess event", SPLASH_SCREEN_DEBUG_TAG)
-                    appOpenAdRepository.onSplashSuccess()
-                }
-
-                null -> return@onEach
-            }
-        }.launchIn(scope = viewModelScope)
     }
 
     private fun onSuccess() {

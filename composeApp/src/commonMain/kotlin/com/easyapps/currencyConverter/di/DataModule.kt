@@ -5,8 +5,6 @@ import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDS
 import com.easyapps.currencyConverter.data.localDataSource.ads.AdsLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDS
 import com.easyapps.currencyConverter.data.localDataSource.app.AppLDSImpl
-import com.easyapps.currencyConverter.data.localDataSource.billing.BillingLDS
-import com.easyapps.currencyConverter.data.localDataSource.billing.BillingLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.premium.PremiumLDS
 import com.easyapps.currencyConverter.data.localDataSource.premium.PremiumLDSImpl
 import com.easyapps.currencyConverter.data.localDataSource.rates.RatesLDS
@@ -15,18 +13,10 @@ import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSe
 import com.easyapps.currencyConverter.data.localDataSource.themeSettings.ThemeSettingsLDSImpl
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesInterface.RatesRDS
 import com.easyapps.currencyConverter.data.remoteDataSource.ratesStorageImpl.RatesRDSStorageBuilder
-import com.easyapps.currencyConverter.data.repository.ads.AdsRepository
-import com.easyapps.currencyConverter.data.repository.ads.AdsRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.app.AppRepository
 import com.easyapps.currencyConverter.data.repository.app.AppRepositoryImpl
-import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepository
-import com.easyapps.currencyConverter.data.repository.appOpenAdd.AppOpenAdRepositoryImpl
-import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepository
-import com.easyapps.currencyConverter.data.repository.interstitialAd.InterstitialAdRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepository
 import com.easyapps.currencyConverter.data.repository.language.LanguageRepositoryImpl
-import com.easyapps.currencyConverter.data.repository.premium.PremiumRepository
-import com.easyapps.currencyConverter.data.repository.premium.PremiumRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepository
 import com.easyapps.currencyConverter.data.repository.rates.RatesRepositoryImpl
 import com.easyapps.currencyConverter.data.repository.remoteSettings.RemoteSettingsRepository
@@ -81,10 +71,6 @@ private val localDataSourceModule = module {
         )
     }
 
-    single<BillingLDS> {
-        BillingLDSImpl()
-    }
-
     single<PremiumLDS> {
         PremiumLDSImpl(
             settings = get()
@@ -102,6 +88,13 @@ private val remoteDataSourceModule = module {
 }
 
 private val repositoryModule = module {
+
+    single<ThemeRepository> {
+        ThemeRepositoryImpl(
+            lds = get()
+        )
+    }
+
     single<RatesRepository> {
         RatesRepositoryImpl(
             ratesLDS = get(),
@@ -115,51 +108,15 @@ private val repositoryModule = module {
         )
     }
 
-    single<ThemeRepository> {
-        ThemeRepositoryImpl(
-            premiumRepository = get(),
-            lds = get()
-        )
-    }
-
     single<AppRepository> {
         AppRepositoryImpl(
             appLDS = get()
         )
     }
 
-    single<PremiumRepository> {
-        PremiumRepositoryImpl(
-            premiumLDS = get(),
-            billingRepository = get()
-        )
-    }
-
     single<RemoteSettingsRepository> {
         RemoteSettingsRepositoryImpl(
             firestore = get()
-        )
-    }
-
-    single<AdsRepository> {
-        AdsRepositoryImpl(
-            adsLDS = get(),
-            premiumRepository = get(),
-            remoteSettingsRepository = get(),
-            appRepository = get()
-        )
-    }
-
-    single<AppOpenAdRepository> {
-        AppOpenAdRepositoryImpl(
-            appRepository = get(),
-            adsRepository = get()
-        )
-    }
-
-    single<InterstitialAdRepository> {
-        InterstitialAdRepositoryImpl(
-            adsRepository = get()
         )
     }
 
